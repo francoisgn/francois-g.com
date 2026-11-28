@@ -75,8 +75,9 @@ export const creditImmo = {
     'Les résultats sont des simulations indicatives et non contractuelles. Seule une banque ou un courtier peut vous ' +
     'faire une offre de prêt.',
   support: {
-    // Kept on the app's public repository (issue forms bug / question): no email address in clear (CLAUDE.md).
-    newIssue: 'https://github.com/francoisgn/ios-app_credit-immo-pub/issues/new/choose',
+    // Issue forms of this repository (credit-immo-bug / credit-immo-question), moved from the app's former public
+    // repository on 2026-11-28: no email address in clear (CLAUDE.md).
+    newIssue: 'https://github.com/francoisgn/francois-g.com/issues/new/choose',
     faq: [
       {
         q: 'Les résultats sont-ils une offre de prêt ?',

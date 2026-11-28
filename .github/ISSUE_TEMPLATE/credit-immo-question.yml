@@ -1,0 +1,12 @@
+# Crédit Immo (App Store app) user questions, moved from francoisgn/ios-app_credit-immo-pub on 2026-11-28.
+name: "Crédit Immo : question ou idée"
+description: Une question sur l'app ou une suggestion d'amélioration.
+labels: ["app: credit-immo", "question", "status: needs-triage"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Votre question ou votre idée
+      description: N'indiquez aucune donnée personnelle (revenus, nom, adresse…).
+    validations:
+      required: true

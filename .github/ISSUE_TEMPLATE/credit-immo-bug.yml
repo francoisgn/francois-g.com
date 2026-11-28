@@ -1,0 +1,25 @@
+# Crédit Immo (App Store app) user reports, moved from francoisgn/ios-app_credit-immo-pub on 2026-11-28.
+name: "Crédit Immo : signaler un problème"
+description: Un calcul qui semble faux, un écran qui ne s'affiche pas, un plantage.
+labels: ["app: credit-immo", "type: bug", "status: needs-triage"]
+body:
+  - type: textarea
+    id: probleme
+    attributes:
+      label: Que se passe-t-il ?
+      description: Ce que vous avez fait, ce que vous attendiez, ce que l'app a affiché. Une capture d'écran aide beaucoup. N'indiquez aucune donnée personnelle.
+    validations:
+      required: true
+  - type: input
+    id: appareil
+    attributes:
+      label: Appareil et iOS
+      placeholder: iPhone 17, iOS 27.1
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version de l'app
+      description: Réglages de l'app › Version
+      placeholder: "1.1.1"
