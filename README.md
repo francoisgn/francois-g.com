@@ -15,7 +15,7 @@
 > projects by category: the Belayline agentic harness every project is built with, enterprise-grade platform tools
 > (GCA License Portal, Apigee X Explorer for Backstage), iOS apps (the SwiftHFR rewrite he leads, Crédit Immo), his
 > ArtCraft Crafting Apps contributions, and homelab-grade tools (SoHo Monitor, seed-box, SoHo-agent-relay). Static,
-> fast, served by GitHub Pages on [francois-g.com](https://francois-g.com).
+> fast, served by GitHub Pages on [www.francois-g.com](https://www.francois-g.com).
 
 **TL;DR**: an Astro static site, designed in the Liquid Glass spirit (Apple system fonts, glass cards, subtle
 gradients), built and deployed by CI from `main`. Nothing runs on a home server. Status: **v1** (one page: profile,
@@ -29,7 +29,7 @@ agentic harness, enterprise grade, iOS apps, ArtCraft, homelab grade); see the [
  src/ (Astro pages, components, project data)
    │  npm run build (CI, every push and PR)
    ▼
- dist/ ── main only ──▶ GitHub Pages ──▶ https://francois-g.com  (DNS at Gandi: apex + www → Pages)
+ dist/ ── main only ──▶ GitHub Pages ──▶ https://www.francois-g.com  (DNS at Gandi: apex + www → Pages, apex redirects to www)
 
  nas.francois-g.com / ui.francois-g.com: local names on the home network (UniFi local DNS, VPN),
  and HTTPS redirects from the Internet (QuickConnect, unifi.ui.com). No port is opened at home.
