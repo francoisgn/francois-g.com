@@ -56,3 +56,9 @@ repos:
         pass_filenames: false
         # Keep in sync with INPUTS in scripts/cv-pdf.sh.
         files: ^(src/data/cv\.ts|src/pages/cv/index\.astro|src/layouts/Layout\.astro|src/styles/global\.css|src/components/(GlassCard|Icon)\.astro|public/cv/.*|scripts/cv-pdf\.(sh|sha256))$
+      - id: credit-immo-relay
+        name: Crédit Immo relay tests (stubbed gh)
+        entry: scripts/tests/credit-immo-relay.test.sh
+        language: system
+        pass_filenames: false
+        files: ^scripts/(credit-immo-relay\.sh|tests/credit-immo-relay\.test\.sh)$

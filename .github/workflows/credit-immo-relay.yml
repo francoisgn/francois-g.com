@@ -1,0 +1,38 @@
+name: Crédit Immo relay
+
+# Copies each Crédit Immo support issue (forms of the support page, label
+# "app: credit-immo") to the app's private repository, once (#19).
+# Title and body come from anyone: the script reads them from the event file,
+# never through ${{ }} in a run step.
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions: {}
+
+jobs:
+  relay:
+    # opened, or the app label added later; runs for other labels skip the job
+    if: >-
+      contains(github.event.issue.labels.*.name, 'app: credit-immo')
+      && (github.event.action == 'opened' || github.event.label.name == 'app: credit-immo')
+    # job level: a run skipped by `if` never takes the group nor replaces a pending run
+    concurrency:
+      group: credit-immo-relay-${{ github.event.issue.number }}
+      cancel-in-progress: false   # serialised: the second run sees "status: relayed"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read   # checkout of the script
+      issues: write    # label and comment on the public issue
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/credit-immo-relay.sh
+          sparse-checkout-cone-mode: false
+      - name: Relay to the app repository
+        env:
+          SITE_TOKEN: ${{ github.token }}
+          APP_TOKEN: ${{ secrets.CREDIT_IMMO_ISSUES_TOKEN }}
+        run: scripts/credit-immo-relay.sh "$GITHUB_EVENT_PATH"
