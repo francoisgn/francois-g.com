@@ -96,7 +96,7 @@ Coding agents follow [`CLAUDE.md`](CLAUDE.md) / [`AGENTS.md`](AGENTS.md) and the
 
 Code: [MIT](LICENSE). Personal content (texts, photo, logos and images of the projects) is not covered by the licence;
 the LightCraft and PdfCraft screenshots come from the storytold repositories (MIT OR Apache-2.0), the SoHo Monitor
-icon and tiles from francoisgn/soho-monitor (MIT); the GCA License Portal and seed-box social previews from their
+icon and tiles from francoisgn/soho-monitor (MIT); the GCA License Portal, seed-box and SoHo-agent-relay social previews from their
 repositories. The vendored
 harness files in `.harness/` carry Belayline's own MIT licence.
 

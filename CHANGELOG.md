@@ -18,6 +18,7 @@ Notable changes, newest first. Entries accumulate under "Unreleased" until the f
 
 ### Added
 
+- SoHo-agent-relay card visual (2026-11-29): the repository's social preview.
 - SoHo Monitor in the apps section (#13), side by side with Crédit Immo: its Liquid Glass icon, light and dark, and
   a mosaic of the app's own tiles (disk, Claude, CPU, memory); it leaves "Other projects". The section becomes "Apps"
   and app links are optional (new `source` link) for an app that is not on the App Store.
