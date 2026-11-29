@@ -179,8 +179,8 @@ export const craft: CraftSuite = {
 };
 
 // Enterprise grade: tools for a company's cloud platform. READMEs read 2026-11-28. Visual: the GCA portal's
-// docs/social-preview.png (WebP). The Backstage plugin shows no image until its repository has a social preview
-// (maintainer, 2026-11-28).
+// docs/social-preview.png (WebP); the Apigee X Explorer plugin's: its GitHub social preview, downloaded 2026-11-29
+// (WebP).
 export const enterprise: Project[] = [
   {
     name: 'GCA License Portal',
@@ -209,6 +209,13 @@ export const enterprise: Project[] = [
       'environments, drift against your infrastructure as code, and the endpoints nobody calls any more.',
     tech: ['TypeScript', 'Backstage', 'Apigee X'],
     status: 'Pre-alpha',
+    visual: {
+      src: '/projects/backstage-apigeex-explorer.webp',
+      alt: 'backstage-apigeeX-explorer, hand-drawn: a matrix of proxies across dev, test and prod, one cell in ' +
+        'drift and two dormant; matrix, drift and dormancy, a read-only Backstage plugin.',
+      width: 1280,
+      height: 640,
+    },
     stars: 0,
   },
 ];
