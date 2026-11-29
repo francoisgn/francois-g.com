@@ -10,16 +10,16 @@ on:
 
 permissions: {}
 
-concurrency:
-  group: credit-immo-relay-${{ github.event.issue.number }}
-  cancel-in-progress: false   # serialised: the second run sees "status: relayed"
-
 jobs:
   relay:
-    # opened, or the app label added later (other labels added at creation start no run)
+    # opened, or the app label added later; runs for other labels skip the job
     if: >-
       contains(github.event.issue.labels.*.name, 'app: credit-immo')
       && (github.event.action == 'opened' || github.event.label.name == 'app: credit-immo')
+    # job level: a run skipped by `if` never takes the group nor replaces a pending run
+    concurrency:
+      group: credit-immo-relay-${{ github.event.issue.number }}
+      cancel-in-progress: false   # serialised: the second run sees "status: relayed"
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

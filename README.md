@@ -59,7 +59,10 @@ The support page (`/credit-immo/assistance/`) opens this repository's two Crédi
 set the label `app: credit-immo`. The `credit-immo-relay` workflow then copies the issue once to the app's private
 repository (`[Site #n] title`, a link back, labels `feedback` + `bug` or `question`), labels the public issue
 `status: relayed` and answers it in French. Replies to the user are written on the public issue; the private copy is
-the maintainer's tracking.
+the maintainer's tracking. Only the opening is copied: later edits and comments on the public issue are not mirrored.
+Safeguards: `@mentions` are neutralised in the copy, title and body are cut to GitHub's limits, an issue already
+copied (found among the app repository's latest `[Site #n]` issues) is only labelled, and above 10 copies in an hour
+the job refuses and fails (spam brake, `RELAY_MAX_PER_HOUR`).
 
 Setup, done once by the maintainer (an agent never creates or handles the token):
 
