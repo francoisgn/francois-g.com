@@ -215,7 +215,7 @@ export const enterprise: Project[] = [
 
 // Homelab grade: tools for a small office / home office. Descriptions from each repository's GitHub description
 // and README, read 2026-11-28. SoHo Monitor is an app card (src/data/apps.ts). seed-box visual: its
-// docs/assets/social-preview.png (WebP).
+// docs/assets/social-preview.png (WebP); SoHo-agent-relay visual: its GitHub social preview, downloaded 2026-11-29 (WebP).
 export const homelab: Project[] = [
   {
     name: 'seed-box',
@@ -240,6 +240,13 @@ export const homelab: Project[] = [
       'An always-on Claude Code agent on an old home NAS, driven from your phone: a hardened container with ' +
       'guardrails (policy hooks, PR-only GitHub, read-mostly network APIs) that asks before anything risky.',
     tech: ['Claude Code', 'Docker', 'Bash'],
+    visual: {
+      src: '/projects/soho-agent-relay.webp',
+      alt: 'SoHo-agent-relay in a terminal window: a relay agent on duty dispatching five helpers (nas, network, ' +
+        'git, cert, audit); routine work gets done, risky moves ask first.',
+      width: 1280,
+      height: 640,
+    },
     stars: 0,
   },
   {
