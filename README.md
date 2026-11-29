@@ -51,6 +51,25 @@ agentic harness, enterprise grade, iOS apps, ArtCraft, homelab grade); see the [
 | `docs/screenshots/` | Desktop and mobile, light and dark; the CV page (`cv-*.jpg`); the Crédit Immo pages (`credit-immo-*.jpg`); the apps section (`apps-*.jpg`) |
 | `Dockerfile`, `compose.yaml` | Dev and test container (`docker compose up dev`) |
 | `.github/workflows/ci.yml` | pre-commit, `astro check`, build, gitleaks; deploy to Pages from `main` |
+| `.github/workflows/credit-immo-relay.yml`, `scripts/credit-immo-relay.sh` | Copies each Crédit Immo support issue to the app's private repository ([below](#crédit-immo-support-issues)); tests: `scripts/tests/credit-immo-relay.test.sh` (stubbed `gh`, pre-commit) |
+
+## Crédit Immo support issues
+
+The support page (`/credit-immo/assistance/`) opens this repository's two Crédit Immo forms (bug, question), which
+set the label `app: credit-immo`. The `credit-immo-relay` workflow then copies the issue once to the app's private
+repository (`[Site #n] title`, a link back, labels `feedback` + `bug` or `question`), labels the public issue
+`status: relayed` and answers it in French. Replies to the user are written on the public issue; the private copy is
+the maintainer's tracking.
+
+Setup, done once by the maintainer (an agent never creates or handles the token):
+
+1. GitHub › Settings › Developer settings › Fine-grained tokens: repository access **only**
+   `francoisgn/ios-app_credit-immo`, permission **Issues: read and write**, nothing else; note its expiry date.
+2. Store it as the secret `CREDIT_IMMO_ISSUES_TOKEN` of this repository:
+   `gh secret set CREDIT_IMMO_ISSUES_TOKEN -R francoisgn/francois-g.com` (paste when prompted).
+
+When the token is missing or expired, the job fails visibly in Actions and the public issue keeps
+`status: needs-triage`; after renewing it, remove and re-add the `app: credit-immo` label to relay the issue.
 
 ## Quick start
 

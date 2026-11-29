@@ -3,5 +3,6 @@
   {"name": "area: dns", "color": "0A84FF", "axis": "area", "description": "Gandi DNS, custom domain, redirects, local names"},
   {"name": "area: network", "color": "64D2FF", "axis": "area", "description": "Home network side: UniFi local DNS, VPN, local certificates"},
   {"name": "area: build", "color": "8E8E93", "axis": "area", "description": "CI, deployment, dev container, harness"},
-  {"name": "app: credit-immo", "color": "30D158", "axis": "app", "description": "User report about the Crédit Immo iOS app (support page forms)"}
+  {"name": "app: credit-immo", "color": "30D158", "axis": "app", "description": "User report about the Crédit Immo iOS app (support page forms)"},
+  {"name": "status: relayed", "color": "0E8A16", "axis": "status", "description": "Crédit Immo report copied to the app's private repository (workflow credit-immo-relay)"}
 ]
