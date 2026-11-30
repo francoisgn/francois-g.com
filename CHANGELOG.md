@@ -17,7 +17,7 @@ Notable changes, newest first. Entries accumulate under "Unreleased" until the f
 
 ### Added
 
-- Apigee X Explorer for Backstage card visual (2026-11-29): the repository's social preview.
+- Apigee X Explorer for Backstage card visual (2026-11-29, new preview 2026-11-30): the repository's social preview.
 - SoHo-agent-relay card visual (2026-11-29): the repository's social preview.
 - SoHo Monitor in the apps section (#13), side by side with Crédit Immo: its Liquid Glass icon, light and dark, and
   a mosaic of the app's own tiles (disk, Claude, CPU, memory); it leaves "Other projects". The section becomes "Apps"
