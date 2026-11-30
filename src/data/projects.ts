@@ -179,7 +179,7 @@ export const craft: CraftSuite = {
 };
 
 // Enterprise grade: tools for a company's cloud platform. READMEs read 2026-11-28. Visual: the GCA portal's
-// docs/social-preview.png (WebP); the Apigee X Explorer plugin's: its GitHub social preview, downloaded 2026-11-29
+// docs/social-preview.png (WebP); the Apigee X Explorer plugin's: its GitHub social preview, downloaded 2026-11-30
 // (WebP).
 export const enterprise: Project[] = [
   {
@@ -211,8 +211,8 @@ export const enterprise: Project[] = [
     status: 'Pre-alpha',
     visual: {
       src: '/projects/backstage-apigeex-explorer.webp',
-      alt: 'backstage-apigeeX-explorer, hand-drawn: a matrix of proxies across dev, test and prod, one cell in ' +
-        'drift and two dormant; matrix, drift and dormancy, a read-only Backstage plugin.',
+      alt: 'Apigee X Explorer, a read-only Backstage plugin: "What runs where, does it match the code, and is it ' +
+        'still used?" A matrix of API proxies across dev, test and prod, one deviating in prod, one dormant.',
       width: 1280,
       height: 640,
     },
