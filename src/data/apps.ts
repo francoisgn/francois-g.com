@@ -25,6 +25,8 @@ export interface App {
   /** Section of the home page: the iOS apps, or the homelab-grade projects. */
   category: 'ios' | 'homelab';
   platform: string;
+  /** Maturity shown as a chip next to the platform (e.g. "Early development"); unset = released. */
+  status?: string;
   tagline: string;
   features: string[];
   /** Language of the app's own site and UI, when it is not English. */
@@ -99,6 +101,42 @@ export const apps: App[] = [
       support: `${creditImmoSite}assistance/`,
       privacy: `${creditImmoSite}confidentialite/`,
       appStore: 'https://apps.apple.com/fr/app/credit-immobilier/id6833368341',
+    },
+  },
+  {
+    name: 'Kadbix',
+    category: 'ios',
+    platform: 'iPhone · iPad',
+    // README of francoisgn/ios-app_kadbix_oss at 420bfc8e (2026-12-02): "Early development: the engine is being
+    // built, test first. No app to install yet"; iPhone, iPad and iPhone Duo, Mac next; KDBX 4.1 and 4.0 from the
+    // official specification, clean room (ADR 0002), verified and merged saves; MPL-2.0. M0 done, M1 (engine reads
+    // KDBX 4.x) under way (LOT-002 and LOT-003 merged, #52).
+    status: 'Early development',
+    tagline:
+      'A free, open-source KeePass password manager for iPhone and iPad, Mac next: native Swift, KDBX 4.x from the ' +
+      'official specification, saves that merge instead of overwriting. No paywall, no tracking.',
+    features: ['KDBX 4.1', 'Clean room', 'Safe saves', 'No tracking', 'MPL-2.0'],
+    // docs/assets/icon/kadbix.png and kadbix-dark.png at 420bfc8e (1024 px), resized to 256 px.
+    icon: {
+      src: '/apps/kadbix.png',
+      srcDark: '/apps/kadbix-dark.png',
+      alt: 'Kadbix app icon',
+    },
+    // The repository's social preview (docs/assets/social-preview.png at 420bfc8e), WebP, until there are screens.
+    tiles: [
+      [
+        {
+          src: '/apps/kadbix/social-preview.webp',
+          alt: 'Kadbix: a black lowercase k whose ascender ends in a key bow, on a yellow app icon. "Your keys. Your ' +
+            'files. Free." Open-source KDBX password manager for iPhone and iPad, MPL-2.0, no tracking.',
+          width: 1280,
+          height: 640,
+        },
+      ],
+    ],
+    links: {
+      source: 'https://github.com/francoisgn/ios-app_kadbix_oss',
+      support: 'https://github.com/francoisgn/ios-app_kadbix_oss/issues',
     },
   },
   {
