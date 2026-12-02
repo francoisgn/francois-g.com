@@ -13,7 +13,7 @@
 
 > The personal showcase site of François G.: profile (role, bio, "Get in touch" via LinkedIn, GitHub) and his
 > projects by category: the Belayline agentic harness every project is built with, enterprise-grade platform tools
-> (GCA License Portal, Apigee X Explorer for Backstage), iOS apps (the SwiftHFR rewrite he leads, Crédit Immo), his
+> (GCA License Portal, Apigee X Explorer for Backstage), iOS apps (the SwiftHFR rewrite he leads, Crédit Immo, Kadbix), his
 > ArtCraft Crafting Apps contributions, and homelab-grade tools (SoHo Monitor, seed-box, SoHo-agent-relay). Static,
 > fast, served by GitHub Pages on [www.francois-g.com](https://www.francois-g.com).
 
@@ -38,13 +38,13 @@ agentic harness, enterprise grade, iOS apps, ArtCraft, homelab grade); see the [
 | Path | Role |
 |---|---|
 | `src/pages/cv/index.astro` | Unlisted CV page (`noindex`, out of the sitemap, not linked unless `cv.linkedFromHome`), with print styles for the PDF |
-| `src/pages/index.astro` | The home page: header, then the projects by category: agentic harness (Belayline, featured), enterprise grade, iOS apps (SwiftHFR, Crédit Immo), ArtCraft Crafting Apps, homelab grade (SoHo Monitor, then the other tools); footer |
+| `src/pages/index.astro` | The home page: header, then the projects by category: agentic harness (Belayline, featured), enterprise grade, iOS apps (SwiftHFR, Crédit Immo, Kadbix), ArtCraft Crafting Apps, homelab grade (SoHo Monitor, then the other tools); footer |
 | `src/pages/credit-immo/` | The Crédit Immo app's public pages, in French: presentation, `assistance/`, `confidentialite/`; App Store Connect links to them (keep the paths) |
 | `src/layouts/Layout.astro` | Page shell: meta (Open Graph, Twitter), language, favicon, skip link |
 | `src/layouts/AppPage.astro` | Shell of an app's pages: page bar (`AppPageNav`), the app's colours, prose styles |
 | `src/components/` | `GlassCard`, `Chip`, `Header`, `FeaturedCard` (harness), `LeadCard` (project led, stat tiles), `CraftCard` (one Crafting App), `AppCard` (App Store renders and/or a mosaic of the app's tiles; `wide`: text left, visuals right), `AppStoreBadge`, `AppPageNav`, `ProjectCard` (maturity chip, "coming next" line), `Shot` (sized, lazy image), `Stars`, `Footer`, `Icon` (inline SVG) |
 | `src/styles/global.css` | Liquid Glass tokens (colours, glass, shadows), light and dark |
-| `src/data/` | Typed content: `profile.ts`, `apps.ts`, `creditImmo.ts` (the app's pages), `projects.ts` (`belayline`, `swiftHfr`, `craft`, `enterprise`, `homelab`); `apps.ts` sorts each app into `ios` or `homelab`; the sources of every figure are noted next to it |
+| `src/data/` | Typed content: `profile.ts`, `apps.ts`, `creditImmo.ts` (the app's pages), `projects.ts` (`belayline`, `swiftHfr`, `craft`, `iosProjects`, `enterprise`, `homelab`); `apps.ts` sorts each app into `ios` or `homelab`; the sources of every figure are noted next to it |
 | `scripts/cv-pdf.sh` | Renders `/cv/` to `public/cv/francois-guillon-cv.pdf` (A4, headless Chrome); `--check` (pre-commit, CI) fails when the PDF is older than its inputs |
 | `src/lib/stars.ts` | GitHub stars fetched at build time; any API error keeps the static fallback |
 | `public/` | Static files: `CNAME` (custom domain), favicon, touch icon, `og.png`, app icons, App Store renders and app tiles (`apps/`), project images (`projects/`, WebP) |

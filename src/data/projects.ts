@@ -178,6 +178,25 @@ export const craft: CraftSuite = {
   ],
 };
 
+// iOS apps in development, before they have an App Store page (then they move to src/data/apps.ts). Kadbix: README
+// of francoisgn/ios-app_kadbix_oss at 76e6de4f (2026-12-01): "Early development: the engine is being built, test
+// first. No app to install yet", milestones M0 done, M1 (engine reads KDBX 4.x) to do. No icon (LOT-054) nor social
+// preview yet: no image, as for any project without one (maintainer, 2026-11-28).
+export const iosProjects: Project[] = [
+  {
+    name: 'Kadbix',
+    repo: 'francoisgn/ios-app_kadbix_oss',
+    description:
+      'A free, open-source KeePass password manager for iPhone, iPad and iPhone Duo: native Swift and SwiftUI with ' +
+      'Liquid Glass, KDBX 4.x written from the official specification, safe saves that merge instead of ' +
+      'overwriting. No paywall, no tracking; your database stays where you keep it.',
+    tech: ['Swift', 'SwiftUI', 'KDBX 4.1'],
+    status: 'Early development',
+    next: 'Coming next: the engine reads KDBX 4.x, then a TestFlight alpha.',
+    stars: 0,
+  },
+];
+
 // Enterprise grade: tools for a company's cloud platform. READMEs read 2026-11-28. Visual: the GCA portal's
 // docs/social-preview.png (WebP); the Apigee X Explorer plugin's: its GitHub social preview, downloaded 2026-11-30
 // (WebP).
