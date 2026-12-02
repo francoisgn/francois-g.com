@@ -42,9 +42,9 @@ agentic harness, enterprise grade, iOS apps, ArtCraft, homelab grade); see the [
 | `src/pages/credit-immo/` | The Crédit Immo app's public pages, in French: presentation, `assistance/`, `confidentialite/`; App Store Connect links to them (keep the paths) |
 | `src/layouts/Layout.astro` | Page shell: meta (Open Graph, Twitter), language, favicon, skip link |
 | `src/layouts/AppPage.astro` | Shell of an app's pages: page bar (`AppPageNav`), the app's colours, prose styles |
-| `src/components/` | `GlassCard`, `Chip`, `Header`, `FeaturedCard` (harness), `LeadCard` (project led, stat tiles), `CraftCard` (one Crafting App), `AppCard` (App Store renders and/or a mosaic of the app's tiles; `wide`: text left, visuals right), `AppStoreBadge`, `AppPageNav`, `ProjectCard` (maturity chip, "coming next" line), `Shot` (sized, lazy image), `Stars`, `Footer`, `Icon` (inline SVG) |
+| `src/components/` | `GlassCard`, `Chip`, `Header`, `FeaturedCard` (harness), `LeadCard` (project led, stat tiles), `CraftCard` (one Crafting App), `AppCard` (optional maturity chip, App Store renders and/or a mosaic of the app's tiles; `wide`: text left, visuals right), `AppStoreBadge`, `AppPageNav`, `ProjectCard` (maturity chip, "coming next" line), `Shot` (sized, lazy image), `Stars`, `Footer`, `Icon` (inline SVG) |
 | `src/styles/global.css` | Liquid Glass tokens (colours, glass, shadows), light and dark |
-| `src/data/` | Typed content: `profile.ts`, `apps.ts`, `creditImmo.ts` (the app's pages), `projects.ts` (`belayline`, `swiftHfr`, `craft`, `iosProjects`, `enterprise`, `homelab`); `apps.ts` sorts each app into `ios` or `homelab`; the sources of every figure are noted next to it |
+| `src/data/` | Typed content: `profile.ts`, `apps.ts`, `creditImmo.ts` (the app's pages), `projects.ts` (`belayline`, `swiftHfr`, `craft`, `enterprise`, `homelab`); `apps.ts` sorts each app into `ios` or `homelab`; the sources of every figure are noted next to it |
 | `scripts/cv-pdf.sh` | Renders `/cv/` to `public/cv/francois-guillon-cv.pdf` (A4, headless Chrome); `--check` (pre-commit, CI) fails when the PDF is older than its inputs |
 | `src/lib/stars.ts` | GitHub stars fetched at build time; any API error keeps the static fallback |
 | `public/` | Static files: `CNAME` (custom domain), favicon, touch icon, `og.png`, app icons, App Store renders and app tiles (`apps/`), project images (`projects/`, WebP) |
@@ -119,7 +119,8 @@ Coding agents follow [`CLAUDE.md`](CLAUDE.md) / [`AGENTS.md`](AGENTS.md) and the
 Code: [MIT](LICENSE). Personal content (texts, photo, logos and images of the projects) is not covered by the licence;
 the LightCraft and PdfCraft screenshots come from the storytold repositories (MIT OR Apache-2.0), the SoHo Monitor
 icon and tiles from francoisgn/soho-monitor (MIT); the GCA License Portal, Apigee X Explorer, seed-box and
-SoHo-agent-relay social previews from their repositories. The vendored
+SoHo-agent-relay social previews from their repositories; the Kadbix icon and social preview from
+francoisgn/ios-app_kadbix_oss. The vendored
 harness files in `.harness/` carry Belayline's own MIT licence.
 
 ## Support

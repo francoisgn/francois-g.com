@@ -40,6 +40,7 @@ const hasTiles = !!app.tiles?.length;
       <div class="title-row">
         <h3 id={id}>{app.name}</h3>
         <Chip label={app.platform} />
+        {app.status && <Chip label={app.status} variant="accent" />}
       </div>
       <p class="tagline">{app.tagline}</p>
     </div>

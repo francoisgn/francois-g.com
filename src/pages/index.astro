@@ -12,10 +12,10 @@ import AppCard from '../components/AppCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Stars from '../components/Stars.astro';
 import { apps } from '../data/apps';
-import { belayline, craft, enterprise, homelab, iosProjects, swiftHfr } from '../data/projects';
+import { belayline, craft, enterprise, homelab, swiftHfr } from '../data/projects';
 import { starsFor } from '../lib/stars';
 
-const stars = await starsFor([belayline, craft, ...enterprise, ...iosProjects, ...homelab]);
+const stars = await starsFor([belayline, craft, ...enterprise, ...homelab]);
 const iosApps = apps.filter((a) => a.category === 'ios');
 const homelabApps = apps.filter((a) => a.category === 'homelab');
 ---
@@ -46,9 +46,6 @@ const homelabApps = apps.filter((a) => a.category === 'homelab');
       <div class="stack">
         <LeadCard lead={swiftHfr} />
         {iosApps.map((app) => <AppCard app={app} wide />)}
-        <div class="grid two">
-          {iosProjects.map((p) => <ProjectCard project={p} stars={stars.get(p.repo)} />)}
-        </div>
       </div>
     </section>
 
