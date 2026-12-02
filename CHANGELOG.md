@@ -17,6 +17,8 @@ Notable changes, newest first. Entries accumulate under "Unreleased" until the f
 
 ### Added
 
+- Kadbix in the iOS apps section (2026-12-02): the open-source KeePass app in early development, a project card
+  with its status and what comes next, no image until it has an icon or a social preview.
 - Apigee X Explorer for Backstage card visual (2026-11-29, new preview 2026-11-30): the repository's social preview.
 - SoHo-agent-relay card visual (2026-11-29): the repository's social preview.
 - SoHo Monitor in the apps section (#13), side by side with Crédit Immo: its Liquid Glass icon, light and dark, and
