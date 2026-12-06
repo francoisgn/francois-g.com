@@ -364,6 +364,7 @@ export const homelab: Project[] = [
     name: 'powens-webhook',
     repo: 'francoisgn/powens-webhook',
     private: true,
+    status: 'Private',
     description:
       'A personal wealth backend at home: receives the Powens bank aggregation webhooks (HMAC-signed), keeps accounts, ' +
       'transactions and investments in SQLite, and serves them over mTLS to a single-user iPhone app. Secrets never ' +
