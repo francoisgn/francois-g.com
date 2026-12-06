@@ -178,10 +178,127 @@ export const craft: CraftSuite = {
   ],
 };
 
-// Enterprise grade: tools for a company's cloud platform. READMEs read 2026-11-28. Visual: the GCA portal's
-// docs/social-preview.png (WebP); the Apigee X Explorer plugin's: its GitHub social preview, downloaded 2026-11-30
-// (WebP).
+// Enterprise grade: GCP Backstage Plugins, an open-source suite of Backstage plugins for Google Cloud governance
+// (github.com/gcp-backstage-plugins), read 2026-12-06. Descriptions from each repository's GitHub description and
+// README; status from the READMEs ("pre-alpha, scaffold only" for Apigee X Explorer, GCA License Manager and Looker
+// Core Admin; the other three have a description and no code yet: "Planned"). Visuals: each repository's GitHub
+// social preview, downloaded 2026-12-06 (WebP).
 export const enterprise: Project[] = [
+  {
+    name: 'Apigee X Explorer',
+    repo: 'gcp-backstage-plugins/backstage-apigeeX-explorer',
+    description:
+      'Explore, audit and clean up an Apigee X platform at scale: one matrix of every proxy across environments, ' +
+      'drift against your infrastructure as code, and the endpoints nobody calls any more. Read-only on Apigee.',
+    tech: ['TypeScript', 'Apigee X'],
+    status: 'Pre-alpha',
+    visual: {
+      src: '/projects/backstage-apigeex-explorer.webp',
+      alt:
+        'Apigee X Explorer, a read-only Backstage plugin: "What runs where, does it match the code, and is it still ' +
+        'used?" A matrix of API proxies across dev, test and prod, one deviating in prod, one dormant.',
+      width: 1280,
+      height: 640,
+    },
+    stars: 0,
+  },
+  {
+    name: 'GCA License Manager',
+    repo: 'gcp-backstage-plugins/backstage-gca-license-manager',
+    description:
+      'Gemini Code Assist named-user licenses at scale: self-service requests checked against your directory, a fair ' +
+      'waiting list, order rollovers reconciled with Google, idle-seat reclaim, audit and FinOps views. Shadow mode ' +
+      'first.',
+    tech: ['Gemini Code Assist', 'PostgreSQL'],
+    status: 'Pre-alpha',
+    visual: {
+      src: '/projects/backstage-gca-license-manager.webp',
+      alt:
+        'GCA License Manager: "Request, approve and reclaim seats, with no ticket to file." A Code Assist Enterprise ' +
+        'pool at 412 of 500 seats and a 9-step request.',
+      width: 1280,
+      height: 640,
+    },
+    stars: 0,
+  },
+  {
+    name: 'Looker Core Admin',
+    repo: 'gcp-backstage-plugins/backstage-looker-core-admin',
+    description:
+      'Govern Looker (Google Cloud core) access and seats: Scaffolder self-service, Google Groups as the only access ' +
+      'plane, seat caps with a FIFO waitlist, idle seats reclaimed with notice, drift and cost per team.',
+    tech: ['Looker', 'Google Groups'],
+    status: 'Pre-alpha',
+    visual: {
+      src: '/projects/backstage-looker-core-admin.webp',
+      alt:
+        'Looker Core Admin: "Who holds which seat, what it costs, and who went idle." Seats by tier against their caps, ' +
+        'idle users and direct IAM bindings flagged.',
+      width: 1280,
+      height: 640,
+    },
+    stars: 0,
+  },
+  {
+    name: 'API Allowlist',
+    repo: 'gcp-backstage-plugins/backstage-gcp-api-allowlist',
+    description:
+      'Governed GitOps self-service of Google Cloud APIs: an allowlist catalog (allowed, restricted, forbidden, ' +
+      'locked), a per-project switchboard, changes as a reviewed merge request to Terraform, exceptions, drift ' +
+      'detection and audit.',
+    tech: ['Terraform', 'GitOps'],
+    status: 'Planned',
+    visual: {
+      src: '/projects/backstage-gcp-api-allowlist.webp',
+      alt:
+        'API Allowlist: "Switch on the APIs you need, through a reviewed merge request." A project\'s APIs, allowed, ' +
+        'restricted or forbidden, applied via GitOps.',
+      width: 1280,
+      height: 640,
+    },
+    stars: 0,
+  },
+  {
+    name: 'Spend Protection',
+    repo: 'gcp-backstage-plugins/backstage-gcp-spend-protection',
+    description:
+      'Google Cloud FinOps from Backstage: self-service project budgets, pacing and fast-growth alerts from the ' +
+      'BigQuery billing export, and reversible spend caps with guardrails, audit and shadow mode.',
+    tech: ['BigQuery', 'Pub/Sub'],
+    status: 'Planned',
+    visual: {
+      src: '/projects/backstage-gcp-spend-protection.webp',
+      alt:
+        'Spend Protection: "Catch a runaway project in hours, not at the end of the month." A project at 78 % of its ' +
+        'budget with 41 % of the month elapsed, and a pacing warning.',
+      width: 1280,
+      height: 640,
+    },
+    stars: 0,
+  },
+  {
+    name: 'GCP Core',
+    repo: 'gcp-backstage-plugins/backstage-gcp-core',
+    description:
+      'The shared foundation of the suite: ADC and Workload Identity auth, who can read or configure which Google ' +
+      'Cloud project, ITSM and GitOps hooks, directory, notifications, shadow writes, audit and a React kit.',
+    tech: ['TypeScript', 'IAM'],
+    status: 'Planned',
+    visual: {
+      src: '/projects/backstage-gcp-core.webp',
+      alt:
+        'GCP Core: "Who may read or configure which project, answered once for every plug-in." A list of projects with ' +
+        'read and configure rights and where they come from.',
+      width: 1280,
+      height: 640,
+    },
+    stars: 0,
+  },
+];
+
+// Deprecated, at the bottom of the page: the GCA License Portal, superseded by the GCA License Manager plugin
+// (maintainer, 2026-12-06).
+export const deprecated: Project[] = [
   {
     name: 'GCA License Portal',
     repo: 'francoisgn/gcp-gca-lic-mgmt',
@@ -189,30 +306,13 @@ export const enterprise: Project[] = [
       'Self-service Gemini Code Assist licenses for a Google Cloud organization: eligible employees get a seat in ' +
       'seconds, unused seats go back to the pool, administrators keep control, Google stays the source of truth.',
     tech: ['Go', 'Cloud Run', 'PostgreSQL', 'Terraform'],
-    status: 'Alpha',
-    next: 'Coming next: the same flow as a Backstage plugin, inside the internal developer portal.',
+    status: 'Deprecated',
+    next: 'Superseded by GCA License Manager, the same flow as a Backstage plugin.',
     visual: {
       src: '/projects/gca-license-portal.webp',
       alt: 'GCA License Portal: self-service Gemini Code Assist licenses, approved in seconds, reclaimed when unused; ' +
         'employee, IAP and Google SSO, the portal on Cloud Run, the license pool, the enterprise directory and ' +
         'Cloud SQL.',
-      width: 1280,
-      height: 640,
-    },
-    stars: 0,
-  },
-  {
-    name: 'Apigee X Explorer for Backstage',
-    repo: 'francoisgn/backstage-apigeeX-explorer',
-    description:
-      'Explore, audit and clean up an Apigee X platform at scale from Backstage: one matrix of every proxy across ' +
-      'environments, drift against your infrastructure as code, and the endpoints nobody calls any more.',
-    tech: ['TypeScript', 'Backstage', 'Apigee X'],
-    status: 'Pre-alpha',
-    visual: {
-      src: '/projects/backstage-apigeex-explorer.webp',
-      alt: 'Apigee X Explorer, a read-only Backstage plugin: "What runs where, does it match the code, and is it ' +
-        'still used?" A matrix of API proxies across dev, test and prod, one deviating in prod, one dormant.',
       width: 1280,
       height: 640,
     },

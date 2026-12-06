@@ -1,6 +1,7 @@
 ---
-// The one page: header, then the projects by category: the agentic harness (featured), enterprise grade, iOS apps
-// (SwiftHFR led, Crédit Immo, Kadbix), the ArtCraft Crafting Apps contributed to, homelab grade; footer. Content comes from
+// The one page: header, then the projects by category: the agentic harness (featured), enterprise grade (the GCP
+// Backstage Plugins suite), iOS apps (SwiftHFR led, Crédit Immo, Kadbix), the ArtCraft Crafting Apps contributed to,
+// homelab grade, then what is deprecated; footer. Content comes from
 // src/data/.
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
@@ -12,16 +13,16 @@ import AppCard from '../components/AppCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Stars from '../components/Stars.astro';
 import { apps } from '../data/apps';
-import { belayline, craft, enterprise, homelab, swiftHfr } from '../data/projects';
+import { belayline, craft, deprecated, enterprise, homelab, swiftHfr } from '../data/projects';
 import { starsFor } from '../lib/stars';
 
-const stars = await starsFor([belayline, craft, ...enterprise, ...homelab]);
+const stars = await starsFor([belayline, craft, ...enterprise, ...homelab, ...deprecated]);
 const iosApps = apps.filter((a) => a.category === 'ios');
 const homelabApps = apps.filter((a) => a.category === 'homelab');
 ---
 <Layout
   title="François G.: cloud platforms, platform engineering and agentic engineering"
-  description="François G., Group Cloud Center of Excellence Lead and Head of Platform Engineering: multicloud platforms (Google Cloud, AWS, Alibaba Cloud) and internal developer platforms. Projects: the Belayline agentic harness, enterprise-grade platform tools, the SwiftHFR, Crédit Immo and Kadbix iOS apps, ArtCraft contributions and homelab tools."
+  description="François G., Group Cloud Center of Excellence Lead and Head of Platform Engineering: multicloud platforms (Google Cloud, AWS, Alibaba Cloud) and internal developer platforms. Projects: the Belayline agentic harness, GCP Backstage Plugins (Apigee X, Gemini Code Assist, Looker, APIs, spend), the SwiftHFR, Crédit Immo and Kadbix iOS apps, ArtCraft contributions and homelab tools."
 >
   <Header />
   <main id="main">
@@ -33,9 +34,13 @@ const homelabApps = apps.filter((a) => a.category === 'homelab');
 
     <section id="enterprise" aria-labelledby="enterprise-title">
       <p class="eyebrow">Enterprise grade</p>
-      <h2 id="enterprise-title">Platform tools</h2>
-      <p class="intro">Open-source building blocks for a company's cloud and developer platform.</p>
-      <div class="grid two">
+      <h2 id="enterprise-title">GCP Backstage Plugins</h2>
+      <p class="intro">
+        An <a href="https://github.com/gcp-backstage-plugins" target="_blank" rel="noopener">open-source suite<span
+        class="visually-hidden"> (opens in a new tab)</span></a> of Backstage plugins for Google Cloud governance: self-service with guardrails inside the internal developer
+        portal, shadow mode first, and ready for a coding agent to integrate.
+      </p>
+      <div class="grid">
         {enterprise.map((p) => <ProjectCard project={p} stars={stars.get(p.repo)} />)}
       </div>
     </section>
@@ -72,6 +77,15 @@ const homelabApps = apps.filter((a) => a.category === 'homelab');
         <div class="grid">
           {homelab.map((p) => <ProjectCard project={p} stars={stars.get(p.repo)} />)}
         </div>
+      </div>
+    </section>
+
+    <section id="deprecated" aria-labelledby="deprecated-title">
+      <p class="eyebrow">Deprecated</p>
+      <h2 id="deprecated-title">Superseded</h2>
+      <p class="intro">Kept for reference; the work goes on in the projects above.</p>
+      <div class="grid">
+        {deprecated.map((p) => <ProjectCard project={p} stars={stars.get(p.repo)} />)}
       </div>
     </section>
   </main>
