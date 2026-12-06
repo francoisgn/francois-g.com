@@ -7,6 +7,10 @@ Notable changes, newest first. Entries accumulate under "Unreleased" until the f
 
 ### Changed
 
+- Enterprise grade becomes the GCP Backstage Plugins suite (2026-12-06): six open-source plugins from
+  github.com/gcp-backstage-plugins (Apigee X Explorer, GCA License Manager, Looker Core Admin, API Allowlist, Spend
+  Protection, GCP Core), each with its social preview and maturity. The GCA License Portal is deprecated in favour of
+  the GCA License Manager plugin and moves to a "Deprecated" section at the bottom of the page.
 - Home page by category (2026-11-28): agentic harness (Belayline), enterprise grade (GCA License Portal with a
   Backstage plugin to come, Apigee X Explorer for Backstage), iOS apps (SwiftHFR, Crédit Immo), ArtCraft, homelab
   grade (SoHo Monitor, seed-box, SoHo-agent-relay, activity-cheatmap). New header: role, rewritten bio without employer
