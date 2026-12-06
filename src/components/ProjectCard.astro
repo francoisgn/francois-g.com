@@ -1,6 +1,7 @@
 ---
 // Own project: optional image, name (links to the repository; the whole card is the target), maturity chip, stars when
-// known and above zero, description, technology chips, what comes next.
+// known and above zero, description, technology chips, what comes next. A private project has no link and no stars:
+// its last line says "Private repository".
 import GlassCard from './GlassCard.astro';
 import Chip from './Chip.astro';
 import Icon from './Icon.astro';
@@ -17,28 +18,37 @@ const { project, stars } = Astro.props;
 const url = `https://github.com/${project.repo}`;
 const id = `project-${project.repo.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`;
 ---
-<GlassCard as="article" interactive class="project-card" aria-labelledby={id}>
+<GlassCard as="article" interactive={!project.private} class="project-card" aria-labelledby={id}>
   {project.visual && <Shot visual={project.visual} class="project-shot" />}
   <div class="top">
     <h3 id={id}>
-      <a class="stretched" href={url} target="_blank" rel="noopener">
-        {project.name}
-        <span class="visually-hidden">on GitHub (opens in a new tab)</span>
-      </a>
+      {project.private ? project.name : (
+        <a class="stretched" href={url} target="_blank" rel="noopener">
+          {project.name}
+          <span class="visually-hidden">on GitHub (opens in a new tab)</span>
+        </a>
+      )}
     </h3>
     {project.status && <Chip label={project.status} variant="accent" />}
-    <Stars count={stars} />
+    {!project.private && <Stars count={stars} />}
   </div>
   <p class="desc">{project.description}</p>
   <ul class="tech" aria-label="Technologies">
     {project.tech.map((t) => <li><Chip label={t} variant="tech" /></li>)}
   </ul>
   {project.next && <p class="next">{project.next}</p>}
-  <p class="repo" aria-hidden="true">
-    <Icon name="github" size={15} />
-    <span>{project.repo}</span>
-    <Icon name="arrow" size={14} />
-  </p>
+  {project.private ? (
+    <p class="repo">
+      <Icon name="shield" size={15} />
+      <span>Private repository</span>
+    </p>
+  ) : (
+    <p class="repo" aria-hidden="true">
+      <Icon name="github" size={15} />
+      <span>{project.repo}</span>
+      <Icon name="arrow" size={14} />
+    </p>
+  )}
 </GlassCard>
 
 <style>
