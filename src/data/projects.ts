@@ -25,6 +25,8 @@ export interface Project {
   status?: string;
   /** One line at the bottom of the card: what comes next. */
   next?: string;
+  /** Private repository: the card shows no link and no stars, only a "Private repository" line. */
+  private?: boolean;
 }
 
 /** The harness every other project is built with (featured, first section). */
@@ -355,6 +357,18 @@ export const homelab: Project[] = [
       height: 640,
     },
     stars: 0,
+  },
+  // powens-webhook: private repository (maintainer, 2026-12-06: shown without a link). From its README, read
+  // 2026-12-06; its public hostname, network path and NAS details are left out (no home hostname on the site).
+  {
+    name: 'powens-webhook',
+    repo: 'francoisgn/powens-webhook',
+    private: true,
+    description:
+      'A personal wealth backend at home: receives the Powens bank aggregation webhooks (HMAC-signed), keeps accounts, ' +
+      'transactions and investments in SQLite, and serves them over mTLS to a single-user iPhone app. Secrets never ' +
+      'leave the house.',
+    tech: ['Python', 'Starlette', 'Caddy mTLS', 'SQLite', 'Docker'],
   },
   {
     name: 'activity-cheatmap',

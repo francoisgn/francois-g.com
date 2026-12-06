@@ -16,7 +16,7 @@ import { apps } from '../data/apps';
 import { belayline, craft, deprecated, enterprise, homelab, swiftHfr } from '../data/projects';
 import { starsFor } from '../lib/stars';
 
-const stars = await starsFor([belayline, craft, ...enterprise, ...homelab, ...deprecated]);
+const stars = await starsFor([belayline, craft, ...[...enterprise, ...homelab, ...deprecated].filter((p) => !p.private)]);
 const iosApps = apps.filter((a) => a.category === 'ios');
 const homelabApps = apps.filter((a) => a.category === 'homelab');
 ---
