@@ -21,8 +21,8 @@ Notable changes, newest first. Entries accumulate under "Unreleased" until the f
 
 ### Added
 
-- powens-webhook in Homelab grade (2026-12-06): a private project, shown without a link or stars ("Private
-  repository"); no hostname or network detail of the home setup.
+- powens-webhook in Homelab grade (2026-12-06): a private project, shown without a link or stars (a "Private" chip,
+  "Private repository" at the bottom); no hostname or network detail of the home setup.
 - Kadbix in the iOS apps section (2026-12-02): the open-source KeePass app in early development, a wide app card
   with its icon (light and dark), an "Early development" chip and its social preview; app cards gain an optional
   status chip.
