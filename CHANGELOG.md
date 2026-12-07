@@ -21,6 +21,11 @@ Notable changes, newest first. Entries accumulate under "Unreleased" until the f
 
 ### Added
 
+- Personal wealth suite section (2026-12-07), between iOS apps and ArtCraft, "Wealth" in the section nav: the
+  Powens self-hosted aggregator backend (moved from Homelab grade, chip "Open source soon", no link until the
+  repository is public: removing its `private` line brings the link and stars back) and its iPhone app (private,
+  no link; a "Join the TestFlight" button appears once `testflight` is set). `ProjectCard` takes its private chip and
+  bottom line from the data. No hostname or network detail of the home setup.
 - powens-webhook in Homelab grade (2026-12-06): a private project, shown without a link or stars (a "Private" chip,
   "Private repository" at the bottom); no hostname or network detail of the home setup.
 - Kadbix in the iOS apps section (2026-12-02): the open-source KeePass app in early development, a wide app card

@@ -1,5 +1,6 @@
 // Projects, by category of the page: the agentic harness (featured), the iOS app led (SwiftHFR), the ArtCraft
-// Crafting Apps contributed to, the enterprise-grade projects, the homelab-grade projects. Facts and their sources are noted next to each entry.
+// Crafting Apps contributed to, the enterprise-grade projects, the personal wealth suite, the homelab-grade projects.
+// Facts and their sources are noted next to each entry.
 
 export type Repo = `${string}/${string}`;
 
@@ -25,9 +26,27 @@ export interface Project {
   status?: string;
   /** One line at the bottom of the card: what comes next. */
   next?: string;
-  /** Private repository: the card shows no link and no stars, only a "Private repository" line. */
-  private?: boolean;
+  /** Private repository: the card shows no link and no stars, its chip and bottom line come from here. Removing
+   * this one field brings the GitHub link and the stars back (the repository went public). */
+  private?: PrivateRepo;
+  /** Public TestFlight invitation (https://testflight.apple.com/join/…); the button is not rendered while unset. */
+  testflight?: string;
 }
+
+/** How a private project is labelled: an optional chip next to the name, and the line at the bottom of the card. */
+export interface PrivateRepo {
+  chip?: string;
+  note: string;
+}
+
+/** Code not public, nothing announced. */
+export const privateRepository: PrivateRepo = { note: 'Private repository' };
+
+/** Code to be published: the chip says so, the bottom line too. */
+export const openSourceSoon: PrivateRepo = { chip: 'Open source soon', note: 'Source code to be published' };
+
+/** A private project whose repository is not named on the site (no link either way). */
+export type PrivateProject = Omit<Project, 'repo'> & { repo?: Repo; private: PrivateRepo };
 
 /** The harness every other project is built with (featured, first section). */
 export interface Harness extends Project {
@@ -322,6 +341,36 @@ export const deprecated: Project[] = [
   },
 ];
 
+// Personal wealth suite: a self-hosted backend and the iPhone app that reads it (maintainer brief, 2026-12-07).
+// Neither repository is public yet: no link, no stars. Nothing of the maintainer's own deployment (public hostname,
+// network path, NAS) appears on the site.
+export const wealth: (Project | PrivateProject)[] = [
+  // francoisgn/powens-webhook, README read 2026-12-07: Starlette app behind Caddy (mTLS on /api), HMAC-verified Powens
+  // webhooks (BI-Signature), SQLite state, Docker. To be open-sourced (maintainer, 2026-12-07): delete the `private`
+  // line once the repository is public.
+  {
+    name: 'Powens self-hosted aggregator backend',
+    repo: 'francoisgn/powens-webhook',
+    private: openSourceSoon,
+    description:
+      'Bank aggregation on your own hardware: one Docker container you run at home with your own Powens key. It ' +
+      'receives the HMAC-signed Powens webhooks, keeps accounts, transactions and investments in SQLite, and serves ' +
+      'them over mTLS to the iPhone app. Secrets never leave your machine.',
+    tech: ['Python', 'Starlette', 'Caddy mTLS', 'SQLite', 'Docker'],
+  },
+  // The iPhone client (maintainer brief, 2026-12-07). Name and TestFlight link pending: add `testflight:` with the
+  // public join URL to show the "Join the TestFlight" button. No icon or social preview yet, so no image
+  // (maintainer, 2026-11-28).
+  {
+    name: 'iPhone app',
+    private: privateRepository,
+    description:
+      'The client of the backend: accounts, transactions, investments and net worth at a glance. Its settings plug ' +
+      'in your own self-hosted backend (URL and mTLS client certificate); no third-party server in between.',
+    tech: ['iOS', 'mTLS'],
+  },
+];
+
 // Homelab grade: tools for a small office / home office. Descriptions from each repository's GitHub description
 // and README, read 2026-11-28. SoHo Monitor is an app card (src/data/apps.ts). seed-box visual: its
 // docs/assets/social-preview.png (WebP); SoHo-agent-relay visual: its GitHub social preview, downloaded 2026-11-29 (WebP).
@@ -357,19 +406,6 @@ export const homelab: Project[] = [
       height: 640,
     },
     stars: 0,
-  },
-  // powens-webhook: private repository (maintainer, 2026-12-06: shown without a link). From its README, read
-  // 2026-12-06; its public hostname, network path and NAS details are left out (no home hostname on the site).
-  {
-    name: 'powens-webhook',
-    repo: 'francoisgn/powens-webhook',
-    private: true,
-    status: 'Private',
-    description:
-      'A personal wealth backend at home: receives the Powens bank aggregation webhooks (HMAC-signed), keeps accounts, ' +
-      'transactions and investments in SQLite, and serves them over mTLS to a single-user iPhone app. Secrets never ' +
-      'leave the house.',
-    tech: ['Python', 'Starlette', 'Caddy mTLS', 'SQLite', 'Docker'],
   },
   {
     name: 'activity-cheatmap',
