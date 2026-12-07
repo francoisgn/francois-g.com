@@ -7,6 +7,9 @@ Notable changes, newest first. Entries accumulate under "Unreleased" until the f
 
 ### Changed
 
+- Personal wealth suite tiles (2026-12-07): both projects are public and link to their new repositories,
+  francoisgn/ios-app_wealth-suite_backend ("Self-hosted backend") and francoisgn/ios-app_wealth-suite ("iPhone app",
+  new description), with their stars; the former private backend repository is no longer referenced.
 - Enterprise grade becomes the GCP Backstage Plugins suite (2026-12-06): six open-source plugins from
   github.com/gcp-backstage-plugins (Apigee X Explorer, GCA License Manager, Looker Core Admin, API Allowlist, Spend
   Protection, GCP Core), each with its social preview and maturity. The GCA License Portal is deprecated in favour of

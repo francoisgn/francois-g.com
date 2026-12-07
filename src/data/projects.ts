@@ -342,31 +342,28 @@ export const deprecated: Project[] = [
 ];
 
 // Personal wealth suite: a self-hosted backend and the iPhone app that reads it (maintainer brief, 2026-12-07).
-// Neither repository is public yet: no link, no stars. Nothing of the maintainer's own deployment (public hostname,
-// network path, NAS) appears on the site.
+// Both repositories are public (maintainer, 2026-12-07): link and stars shown. Nothing of the maintainer's own
+// deployment (public hostname, network path, NAS) appears on the site.
 export const wealth: (Project | PrivateProject)[] = [
-  // francoisgn/powens-webhook, README read 2026-12-07: Starlette app behind Caddy (mTLS on /api), HMAC-verified Powens
-  // webhooks (BI-Signature), SQLite state, Docker. To be open-sourced (maintainer, 2026-12-07): delete the `private`
-  // line once the repository is public.
+  // Moved from the former private backend repository (maintainer, 2026-12-07). Starlette app behind Caddy (mTLS on
+  // /api), HMAC-verified Powens webhooks (BI-Signature), SQLite state, Docker.
   {
-    name: 'Powens self-hosted aggregator backend',
-    repo: 'francoisgn/powens-webhook',
-    private: openSourceSoon,
+    name: 'Self-hosted backend',
+    repo: 'francoisgn/ios-app_wealth-suite_backend',
     description:
       'Bank aggregation on your own hardware: one Docker container you run at home with your own Powens key. It ' +
       'receives the HMAC-signed Powens webhooks, keeps accounts, transactions and investments in SQLite, and serves ' +
       'them over mTLS to the iPhone app. Secrets never leave your machine.',
     tech: ['Python', 'Starlette', 'Caddy mTLS', 'SQLite', 'Docker'],
   },
-  // The iPhone client (maintainer brief, 2026-12-07). Name and TestFlight link pending: add `testflight:` with the
-  // public join URL to show the "Join the TestFlight" button. No icon or social preview yet, so no image
-  // (maintainer, 2026-11-28).
+  // The iPhone client (maintainer brief, 2026-12-07). Licence PolyForm Noncommercial 1.0.0 (not shown: the card has no
+  // licence field). No TestFlight link yet: add `testflight:` with the public join URL to show the "Join the
+  // TestFlight" button. No icon or social preview yet, so no image (maintainer, 2026-11-28).
   {
     name: 'iPhone app',
-    private: privateRepository,
+    repo: 'francoisgn/ios-app_wealth-suite',
     description:
-      'The client of the backend: accounts, transactions, investments and net worth at a glance. Its settings plug ' +
-      'in your own self-hosted backend (URL and mTLS client certificate); no third-party server in between.',
+      'SwiftUI thin client of the self-hosted backend: mTLS client certificate, no bank secret on the phone.',
     tech: ['iOS', 'mTLS'],
   },
 ];

@@ -14,7 +14,7 @@
 > The personal showcase site of François G.: profile (role, bio, "Get in touch" via LinkedIn, GitHub) and his
 > projects by category: the Belayline agentic harness every project is built with, the GCP Backstage Plugins
 > suite (Apigee X, Gemini Code Assist, Looker, APIs, spend), iOS apps (the SwiftHFR rewrite he leads, Crédit Immo, Kadbix), a
-> self-hosted personal wealth suite (Powens aggregator backend, open source soon, and its iPhone app), his
+> self-hosted personal wealth suite (Powens aggregator backend and its iPhone app, both open source), his
 > ArtCraft Crafting Apps contributions, and homelab-grade tools (SoHo Monitor, seed-box, SoHo-agent-relay), then the deprecated GCA License Portal. Static,
 > fast, served by GitHub Pages on [www.francois-g.com](https://www.francois-g.com).
 
