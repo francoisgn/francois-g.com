@@ -342,32 +342,42 @@ export const deprecated: Project[] = [
 ];
 
 // Personal wealth suite: a self-hosted backend and the iPhone app that reads it (maintainer brief, 2026-12-07).
-// Neither repository is public yet: no link, no stars. Nothing of the maintainer's own deployment (public hostname,
-// network path, NAS) appears on the site.
+// Both repositories are public (maintainer, 2026-12-07): link and stars shown. Nothing of the maintainer's own
+// deployment (public hostname, network path, NAS) appears on the site. Visuals: each repository's GitHub social
+// preview, downloaded 2026-12-07 (WebP).
 export const wealth: (Project | PrivateProject)[] = [
-  // francoisgn/powens-webhook, README read 2026-12-07: Starlette app behind Caddy (mTLS on /api), HMAC-verified Powens
-  // webhooks (BI-Signature), SQLite state, Docker. To be open-sourced (maintainer, 2026-12-07): delete the `private`
-  // line once the repository is public.
+  // README read 2026-12-07 (moved from the former private backend repository). Starlette app behind Caddy (mTLS on
+  // /api), HMAC-verified Powens webhooks (BI-Signature), SQLite state, Docker.
   {
-    name: 'Powens self-hosted aggregator backend',
-    repo: 'francoisgn/powens-webhook',
-    private: openSourceSoon,
+    name: 'Self-hosted backend',
+    repo: 'francoisgn/ios-app_wealth-suite_backend',
     description:
       'Bank aggregation on your own hardware: one Docker container you run at home with your own Powens key. It ' +
       'receives the HMAC-signed Powens webhooks, keeps accounts, transactions and investments in SQLite, and serves ' +
       'them over mTLS to the iPhone app. Secrets never leave your machine.',
     tech: ['Python', 'Starlette', 'Caddy mTLS', 'SQLite', 'Docker'],
+    visual: {
+      src: '/projects/wealth-suite-backend.webp',
+      alt: 'Wealth Manager SH backend: Powens webhooks, mTLS API, self-hosted. "What grows slowly lasts long."',
+      width: 1280,
+      height: 640,
+    },
   },
-  // The iPhone client (maintainer brief, 2026-12-07). Name and TestFlight link pending: add `testflight:` with the
-  // public join URL to show the "Join the TestFlight" button. No icon or social preview yet, so no image
-  // (maintainer, 2026-11-28).
+  // The iPhone client (maintainer brief, 2026-12-07). Licence PolyForm Noncommercial 1.0.0 (not shown: the card has no
+  // licence field). No TestFlight link yet: add `testflight:` with the public join URL to show the "Join the
+  // TestFlight" button.
   {
     name: 'iPhone app',
-    private: privateRepository,
+    repo: 'francoisgn/ios-app_wealth-suite',
     description:
-      'The client of the backend: accounts, transactions, investments and net worth at a glance. Its settings plug ' +
-      'in your own self-hosted backend (URL and mTLS client certificate); no third-party server in between.',
+      'SwiftUI thin client of the self-hosted backend: mTLS client certificate, no bank secret on the phone.',
     tech: ['iOS', 'mTLS'],
+    visual: {
+      src: '/projects/wealth-suite-app.webp',
+      alt: 'Wealth Manager SH iPhone app: iOS 27, iPhone Duo optimized, SwiftUI. "What grows slowly lasts long."',
+      width: 1280,
+      height: 640,
+    },
   },
 ];
 
