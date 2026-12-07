@@ -374,7 +374,7 @@ export const wealth: (Project | PrivateProject)[] = [
     tech: ['iOS', 'mTLS'],
     visual: {
       src: '/projects/wealth-suite-app.webp',
-      alt: 'Wealth Manager SH iPhone app: iOS 27, SwiftUI. "What grows slowly lasts long."',
+      alt: 'Wealth Manager SH iPhone app: iOS 27, iPhone Duo optimized, SwiftUI. "What grows slowly lasts long."',
       width: 1280,
       height: 640,
     },
