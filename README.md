@@ -121,7 +121,8 @@ Code: [MIT](LICENSE). Personal content (texts, photo, logos and images of the pr
 the LightCraft and PdfCraft screenshots come from the storytold repositories (MIT OR Apache-2.0), the SoHo Monitor
 icon and tiles from francoisgn/soho-monitor (MIT); the GCA License Portal, seed-box and SoHo-agent-relay social
 previews from their repositories, the GCP Backstage Plugins' from github.com/gcp-backstage-plugins; the Kadbix icon and social preview from
-francoisgn/ios-app_kadbix_oss. The vendored
+francoisgn/ios-app_kadbix_oss; the Personal wealth suite social previews from francoisgn/ios-app_wealth-suite_backend
+and francoisgn/ios-app_wealth-suite. The vendored
 harness files in `.harness/` carry Belayline's own MIT licence.
 
 ## Support

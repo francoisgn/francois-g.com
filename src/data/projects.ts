@@ -343,9 +343,10 @@ export const deprecated: Project[] = [
 
 // Personal wealth suite: a self-hosted backend and the iPhone app that reads it (maintainer brief, 2026-12-07).
 // Both repositories are public (maintainer, 2026-12-07): link and stars shown. Nothing of the maintainer's own
-// deployment (public hostname, network path, NAS) appears on the site.
+// deployment (public hostname, network path, NAS) appears on the site. Visuals: each repository's GitHub social
+// preview, downloaded 2026-12-07 (WebP).
 export const wealth: (Project | PrivateProject)[] = [
-  // Moved from the former private backend repository (maintainer, 2026-12-07). Starlette app behind Caddy (mTLS on
+  // README read 2026-12-07 (moved from the former private backend repository). Starlette app behind Caddy (mTLS on
   // /api), HMAC-verified Powens webhooks (BI-Signature), SQLite state, Docker.
   {
     name: 'Self-hosted backend',
@@ -355,16 +356,28 @@ export const wealth: (Project | PrivateProject)[] = [
       'receives the HMAC-signed Powens webhooks, keeps accounts, transactions and investments in SQLite, and serves ' +
       'them over mTLS to the iPhone app. Secrets never leave your machine.',
     tech: ['Python', 'Starlette', 'Caddy mTLS', 'SQLite', 'Docker'],
+    visual: {
+      src: '/projects/wealth-suite-backend.webp',
+      alt: 'Wealth Manager SH backend: Powens webhooks, mTLS API, self-hosted. "What grows slowly lasts long."',
+      width: 1280,
+      height: 640,
+    },
   },
   // The iPhone client (maintainer brief, 2026-12-07). Licence PolyForm Noncommercial 1.0.0 (not shown: the card has no
   // licence field). No TestFlight link yet: add `testflight:` with the public join URL to show the "Join the
-  // TestFlight" button. No icon or social preview yet, so no image (maintainer, 2026-11-28).
+  // TestFlight" button.
   {
     name: 'iPhone app',
     repo: 'francoisgn/ios-app_wealth-suite',
     description:
       'SwiftUI thin client of the self-hosted backend: mTLS client certificate, no bank secret on the phone.',
     tech: ['iOS', 'mTLS'],
+    visual: {
+      src: '/projects/wealth-suite-app.webp',
+      alt: 'Wealth Manager SH iPhone app: iOS 27, SwiftUI. "What grows slowly lasts long."',
+      width: 1280,
+      height: 640,
+    },
   },
 ];
 
