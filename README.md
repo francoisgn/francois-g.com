@@ -79,14 +79,18 @@ When the token is missing or expired, the job fails visibly in Actions and the p
 
 Under 10 stars, CodeRabbit gives no automatic review to a public repository. The `coderabbit-trigger` workflow posts
 `@coderabbitai review` once when a PR to `main` becomes ready (opened ready, marked ready, reopened), never on later
-pushes: ask again by hand with the same comment. Drafts, forks and Dependabot PRs are skipped.
+pushes: ask again by hand with the same comment. Drafts, forks and Dependabot PRs are skipped. The free tier allows
+about 1 review per hour (CodeRabbit's review footer): PRs that become ready within the same hour are queued or
+skipped; ask again later with `@coderabbitai review`.
 
 CodeRabbit ignores a comment from `github-actions[bot]`, so the workflow posts with a token of the maintainer. Setup,
 done once by the maintainer (an agent never creates or handles the token):
 
-1. GitHub › Settings › Developer settings › Fine-grained tokens: repository access **only**
-   `francoisgn/francois-g.com`, permission **Pull requests: read and write**, nothing else; note its expiry date.
-2. Store it as the secret `CODERABBIT_TRIGGER_TOKEN` of this repository:
+1. GitHub › Settings › Developer settings › Fine-grained tokens: **one** token shared by the maintainer's public
+   repositories that use the trigger (this one included), permission **Pull requests: read and write**, nothing
+   else; note its expiry date. It is kept in the maintainer's keychain (service `github-coderabbit-trigger`) and
+   KeePass.
+2. Store it as the secret `CODERABBIT_TRIGGER_TOKEN` of this repository (and of each other repository using it):
    `gh secret set CODERABBIT_TRIGGER_TOKEN -R francoisgn/francois-g.com` (paste when prompted).
 
 The job never fails: without the secret it prints a notice; with an expired or revoked token it prints a warning
