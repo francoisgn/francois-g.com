@@ -75,6 +75,22 @@ Setup, done once by the maintainer (an agent never creates or handles the token)
 When the token is missing or expired, the job fails visibly in Actions and the public issue keeps
 `status: needs-triage`; after renewing it, remove and re-add the `app: credit-immo` label to relay the issue.
 
+## CodeRabbit reviews
+
+Under 10 stars, CodeRabbit gives no automatic review to a public repository. The `coderabbit-trigger` workflow posts
+`@coderabbitai review` once when a PR to `main` becomes ready (opened ready, marked ready, reopened), never on later
+pushes: ask again by hand with the same comment. Drafts, forks and Dependabot PRs are skipped.
+
+CodeRabbit ignores a comment from `github-actions[bot]`, so the workflow posts with a token of the maintainer. Setup,
+done once by the maintainer (an agent never creates or handles the token):
+
+1. GitHub › Settings › Developer settings › Fine-grained tokens: repository access **only**
+   `francoisgn/francois-g.com`, permission **Pull requests: read and write**, nothing else; note its expiry date.
+2. Store it as the secret `CODERABBIT_TRIGGER_TOKEN` of this repository:
+   `gh secret set CODERABBIT_TRIGGER_TOKEN -R francoisgn/francois-g.com` (paste when prompted).
+
+When the token is missing or expired, the job only prints a notice and stays green: no review is requested.
+
 ## Quick start
 
 With Node 24+ (`.nvmrc`):

@@ -8,6 +8,8 @@ This repository follows the shared [Belayline](https://github.com/francoisgn/bel
 
 - **TDD means "seen broken, then fixed"** with the tools of a static site: `astro check`, the build, a link check, a
   screenshot. No unit-test suite is required for markup and styles. Reason: a showcase site.
-- **No dashboard, FinOps, stewards, compliance reviewers, merge gate, decisions file or CodeRabbit.** Reason: one
-  maintainer, a small site.
+- **No dashboard, FinOps, stewards, compliance reviewers, merge gate or decisions file.** Reason: one maintainer, a
+  small site.
+- **CodeRabbit: one review per ready PR**, requested by `.github/workflows/coderabbit-trigger.yml` (under 10 stars
+  CodeRabbit never reviews on its own); settings in `.coderabbit.yaml`. Reason: operator request of 2026-12-17 (#36).
 - **README**: hand-written, ASCII architecture. **Commits**: `<zone>: <message>`. **Branch types**: `bootstrap` allowed.
