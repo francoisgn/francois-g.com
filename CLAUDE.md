@@ -53,6 +53,8 @@ A visual change is checked by looking at it: desktop and mobile widths, light an
 - Model B: one integration branch, `main`, protected (ruleset: PR + green CI). Work on `<type>/<short-name>`.
 - Commits: `<zone>: <message>` in English (`site:`, `dns:`, `network:`, `build:`, `ci:`, `docs:`, `harness:`).
 - CI: pre-commit, `astro check`, build, gitleaks; `main` deploys to GitHub Pages.
+- CodeRabbit: `coderabbit-trigger.yml` asks for one review when a PR to `main` becomes ready (README, "CodeRabbit
+  reviews"); a later head only on a `@coderabbitai review` comment.
 
 ## Project-specific labels
 
