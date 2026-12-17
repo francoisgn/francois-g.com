@@ -80,8 +80,9 @@ When the token is missing or expired, the job fails visibly in Actions and the p
 Under 10 stars, CodeRabbit gives no automatic review to a public repository. The `coderabbit-trigger` workflow posts
 `@coderabbitai review` once when a PR to `main` becomes ready (opened ready, marked ready, reopened), never on later
 pushes: ask again by hand with the same comment. Drafts, forks and Dependabot PRs are skipped. The free tier allows
-about 1 review per hour (CodeRabbit's review footer): PRs that become ready within the same hour are queued or
-skipped; ask again later with `@coderabbitai review`.
+about 1 review per hour (CodeRabbit's review footer): the allowance, like the chat-message limit, is shared by all the
+owner's repositories, and a request over it is dropped, not queued; ask again with `@coderabbitai review` after the
+time CodeRabbit gives.
 
 CodeRabbit ignores a comment from `github-actions[bot]`, so the workflow posts with a token of the maintainer. Setup,
 done once by the maintainer (an agent never creates or handles the token):
