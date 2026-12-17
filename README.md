@@ -89,7 +89,8 @@ done once by the maintainer (an agent never creates or handles the token):
 2. Store it as the secret `CODERABBIT_TRIGGER_TOKEN` of this repository:
    `gh secret set CODERABBIT_TRIGGER_TOKEN -R francoisgn/francois-g.com` (paste when prompted).
 
-When the token is missing or expired, the job only prints a notice and stays green: no review is requested.
+The job never fails: without the secret it prints a notice; with an expired or revoked token it prints a warning
+(renew the token, then re-run the job or comment `@coderabbitai review` by hand). Either way no review is requested.
 
 ## Quick start
 

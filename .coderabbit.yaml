@@ -14,6 +14,7 @@ reviews:
     - "!public/**/*.png"
     - "!public/**/*.jpg"
     - "!public/**/*.pdf"
+    - "!public/**/*.webp"
   auto_review:
     enabled: true          # default true: "Review PRs automatically."
     drafts: false          # default false: "Include draft PRs." A draft is never reviewed, like the CI.
