@@ -31,6 +31,9 @@ scripts/local-check.sh                       # pre-commit + check + build, as CI
 
 A visual change is checked by looking at it: desktop and mobile widths, light and dark, screenshots in the PR.
 
+An App Store app's public pages (presentation, support, privacy, as `/credit-immo/` and `/hfr/`) are built with the
+skill `/app-publish:app-site-pages` of the maintainer's plugin marketplace (`francoisgn/claude-skills`).
+
 ## Project conventions
 
 - **Static only**: no server code, no cookies, no analytics or third-party scripts without an issue and the
