@@ -42,6 +42,7 @@ export interface App {
 
 // Pages of this site (src/pages/credit-immo/), linked from App Store Connect (support, privacy, marketing URLs).
 const creditImmoSite = '/credit-immo/';
+const hfrSite = '/hfr/';
 
 export const apps: App[] = [
   {
@@ -101,6 +102,45 @@ export const apps: App[] = [
       support: `${creditImmoSite}assistance/`,
       privacy: `${creditImmoSite}confidentialite/`,
       appStore: 'https://apps.apple.com/fr/app/credit-immobilier/id6833368341',
+    },
+  },
+  {
+    name: 'HFR β',
+    category: 'ios',
+    // TARGETED_DEVICE_FAMILY = "1,2" (ios-app_swift_HFR, docs/assets/appstore/README.md at b356322e, « Sizes »).
+    platform: 'iPhone · iPad',
+    // App Store record « HFR β » (com.francois-g.hfrbeta), listing prepared in ios-app_swift_HFR#622; not live yet.
+    status: 'Bêta',
+    tagline:
+      'An iOS app for the French HardWare.fr forum (HFR), rewritten from scratch in Swift and SwiftUI: read, reply, ' +
+      'private messages. No ads, no tracking, no usage analytics.',
+    features: ['Swift · SwiftUI', 'Topic reader', 'Drafts never lost', 'Private messages', 'Themes and icons', 'No tracking'],
+    language: 'French',
+    // Liquid Glass icon Icon-GLASS-H (ios-app_swift_HFR, App/SwiftHFR/Icon-GLASS-H.icon at b356322e, the App Store
+    // build's primary icon) rendered by Icon Composer's ictool, 256 px; its Dark rendition is identical (same fill
+    // for both appearances in icon.json), so no srcDark. touch: the flat H render of the App Store visuals
+    // (docs/assets/appstore/source/option-c2/img/icon-h.png), opaque, 180 px.
+    icon: {
+      src: '/apps/hfr.png',
+      touch: '/apps/hfr-touch.png',
+      alt: 'HFR β app icon',
+    },
+    // App Store search results asset, option C2 (docs/assets/appstore/creative/search-results.png at b356322e).
+    tiles: [
+      [
+        {
+          src: '/apps/hfr/search-results.webp',
+          alt: 'HFR β: the golden H icon and the app name on HFR orange, "Un forum de 1997. Une app prête pour 2027." ' +
+            '(A forum from 1997. An app ready for 2027.)',
+          width: 1200,
+          height: 800,
+        },
+      ],
+    ],
+    links: {
+      site: hfrSite,
+      support: `${hfrSite}assistance/`,
+      privacy: `${hfrSite}confidentialite/`,
     },
   },
   {
