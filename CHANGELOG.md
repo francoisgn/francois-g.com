@@ -24,6 +24,11 @@ Notable changes, newest first. Entries accumulate under "Unreleased" until the f
 
 ### Added
 
+- HFR β pages (2026-12-18, #40): `/hfr/` (presentation from the validated App Store listing, the C2 header visual,
+  the « not published by HardWare.fr » notice), `/hfr/assistance/` (support link and FAQ: login, notifications, iCloud,
+  beta builds, bug reports) and `/hfr/confidentialite/` (privacy policy written from the app's code at `b356322e`),
+  for the app's App Store Connect URLs; an HFR β card (« Bêta ») in the iOS apps section.
+
 - Personal wealth suite section (2026-12-07), between iOS apps and ArtCraft, "Wealth" in the section nav: the
   Powens self-hosted aggregator backend (moved from Homelab grade, chip "Open source soon", no link until the
   repository is public: removing its `private` line brings the link and stars back) and its iPhone app (private,

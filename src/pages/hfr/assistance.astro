@@ -1,0 +1,64 @@
+---
+// HFR β: support page, in French (src/data/hfr.ts), same layout as src/pages/credit-immo/assistance.astro. Linked from
+// App Store Connect as the app's support URL: keep the path.
+import AppPage from '../../layouts/AppPage.astro';
+import GlassCard from '../../components/GlassCard.astro';
+import Icon from '../../components/Icon.astro';
+import { hfr } from '../../data/hfr';
+---
+<AppPage
+  title="Assistance : HFR β"
+  description="Une question, un bug, une idée sur HFR β ? Ouvrir une demande, et les réponses aux questions fréquentes : connexion, notifications, iCloud, bêta."
+  lang="fr"
+  icon={hfr.app.icon.touch ?? hfr.app.icon.src}
+  nav={{ label: hfr.app.name, pages: hfr.pages }}
+  gradient={hfr.gradient}
+>
+  <header class="head">
+    <p class="eyebrow app-text"><span class="keep-case">{hfr.app.name}</span></p>
+    <h1>Assistance</h1>
+  </header>
+
+  <section aria-labelledby="contact-title">
+    <GlassCard class="prose contact">
+      <h2 id="contact-title" class="app-rule">Une question, un bug, une idée ?</h2>
+      <p>Ouvrez une demande sur GitHub (compte GitHub gratuit nécessaire). Indiquez le modèle d’iPhone ou d’iPad, la version d’iOS et la version de l’app.</p>
+      <p class="action"><a class="btn" href={hfr.support.newIssue} target="_blank" rel="noopener"> <Icon name="support" size={16} /> Ouvrir une demande <span class="visually-hidden">(sur GitHub, s’ouvre dans un nouvel onglet)</span> </a></p>
+    </GlassCard>
+  </section>
+
+  <section aria-labelledby="faq-title">
+    <p class="eyebrow app-text">FAQ</p>
+    <h2 id="faq-title">Questions fréquentes</h2>
+    <ul class="faq">
+      {hfr.support.faq.map((item) => (
+        <li><GlassCard class="prose"> <h3>{item.q}</h3> <p>{item.a}</p>
+            {'link' in item && item.link && <p><a href={item.link.href}>{item.link.label}</a></p>}
+          </GlassCard>
+        </li>
+      ))}
+    </ul>
+  </section>
+</AppPage>
+
+<style>
+  /* Uppercase eyebrows would turn « β » into a capital beta that reads as a B. */
+  .keep-case { text-transform: none; }
+
+  .head { padding: 0 6px; }
+
+  :global(.contact) h2 { margin: 0; font-size: 1.4rem; }
+
+  .action { margin-top: 18px !important; }
+
+  .faq {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .faq li { display: grid; }
+</style>
