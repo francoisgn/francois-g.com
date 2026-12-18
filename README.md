@@ -39,17 +39,18 @@ agentic harness, enterprise grade, iOS apps, personal wealth suite, ArtCraft, ho
 | Path | Role |
 |---|---|
 | `src/pages/cv/index.astro` | Unlisted CV page (`noindex`, out of the sitemap, not linked unless `cv.linkedFromHome`), with print styles for the PDF |
-| `src/pages/index.astro` | The home page: header, then the projects by category: agentic harness (Belayline, featured), enterprise grade (the GCP Backstage Plugins suite), iOS apps (SwiftHFR, Crédit Immo, Kadbix), personal wealth suite (Powens backend, iPhone app), ArtCraft Crafting Apps, homelab grade (SoHo Monitor, then the other tools), deprecated (GCA License Portal); footer |
+| `src/pages/index.astro` | The home page: header, then the projects by category: agentic harness (Belayline, featured), enterprise grade (the GCP Backstage Plugins suite), iOS apps (SwiftHFR, Crédit Immo, HFR β, Kadbix), personal wealth suite (Powens backend, iPhone app), ArtCraft Crafting Apps, homelab grade (SoHo Monitor, then the other tools), deprecated (GCA License Portal); footer |
 | `src/pages/credit-immo/` | The Crédit Immo app's public pages, in French: presentation, `assistance/`, `confidentialite/`; App Store Connect links to them (keep the paths) |
+| `src/pages/hfr/` | The HFR β app's public pages, in French, same layout: presentation, `assistance/`, `confidentialite/` (written from the app's code, sources in the page's comments); App Store Connect links to them (keep the paths) |
 | `src/layouts/Layout.astro` | Page shell: meta (Open Graph, Twitter), language, favicon, skip link |
 | `src/layouts/AppPage.astro` | Shell of an app's pages: page bar (`AppPageNav`), the app's colours, prose styles |
 | `src/components/` | `GlassCard`, `Chip`, `Header`, `FeaturedCard` (harness), `LeadCard` (project led, stat tiles), `CraftCard` (one Crafting App), `AppCard` (optional maturity chip, App Store renders and/or a mosaic of the app's tiles; `wide`: text left, visuals right), `AppStoreBadge`, `AppPageNav`, `ProjectCard` (maturity chip, private project without a link whose chip and bottom line come from `private`, e.g. "Open source soon", "coming next" line, "Join the TestFlight" button when `testflight` is set), `Shot` (sized, lazy image), `Stars`, `Footer`, `Icon` (inline SVG) |
 | `src/styles/global.css` | Liquid Glass tokens (colours, glass, shadows), light and dark |
-| `src/data/` | Typed content: `profile.ts`, `apps.ts`, `creditImmo.ts` (the app's pages), `projects.ts` (`belayline`, `swiftHfr`, `craft`, `enterprise`, `wealth`, `homelab`, `deprecated`); `apps.ts` sorts each app into `ios` or `homelab`; the sources of every figure are noted next to it |
+| `src/data/` | Typed content: `profile.ts`, `apps.ts`, `creditImmo.ts` and `hfr.ts` (each app's pages), `projects.ts` (`belayline`, `swiftHfr`, `craft`, `enterprise`, `wealth`, `homelab`, `deprecated`); `apps.ts` sorts each app into `ios` or `homelab`; the sources of every figure are noted next to it |
 | `scripts/cv-pdf.sh` | Renders `/cv/` to `public/cv/francois-guillon-cv.pdf` (A4, headless Chrome); `--check` (pre-commit, CI) fails when the PDF is older than its inputs |
 | `src/lib/stars.ts` | GitHub stars fetched at build time; any API error keeps the static fallback |
 | `public/` | Static files: `CNAME` (custom domain), favicon, touch icon, `og.png`, app icons, App Store renders and app tiles (`apps/`), project images (`projects/`, WebP) |
-| `docs/screenshots/` | Desktop and mobile, light and dark; the CV page (`cv-*.jpg`); the Crédit Immo pages (`credit-immo-*.jpg`); the apps section (`apps-*.jpg`) |
+| `docs/screenshots/` | Desktop and mobile, light and dark; the CV page (`cv-*.jpg`); the Crédit Immo pages (`credit-immo-*.jpg`); the HFR β pages and home card (`hfr-*.jpg`); the apps section (`apps-*.jpg`) |
 | `Dockerfile`, `compose.yaml` | Dev and test container (`docker compose up dev`) |
 | `.github/workflows/ci.yml` | pre-commit, `astro check`, build, gitleaks; deploy to Pages from `main` |
 | `.github/workflows/credit-immo-relay.yml`, `scripts/credit-immo-relay.sh` | Copies each Crédit Immo support issue to the app's private repository ([below](#crédit-immo-support-issues)); tests: `scripts/tests/credit-immo-relay.test.sh` (stubbed `gh`, pre-commit) |

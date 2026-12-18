@@ -1,0 +1,135 @@
+---
+// HFR β: privacy policy, in French. Written from what the app's code does, francoisgn/ios-app_swift_HFR at b356322e
+// (branch dev-swift, 2026-12-18): App/SwiftHFR/PrivacyInfo.xcprivacy, docs/lots/LOT-160-privacy-manifest.md,
+// docs/lots/LOT-071-third-party-services.md, docs/adr/0013-storage-tiers.md, then the code itself; the source of each
+// section is in the comment above it. Linked from App Store Connect as the privacy policy URL: keep the path.
+// A change of substance (a new host, iCloud settings sync, an SDK) updates the date below and the App Privacy answers
+// in App Store Connect ("Data Not Collected", LOT-160:36-46).
+import AppPage from '../../layouts/AppPage.astro';
+import GlassCard from '../../components/GlassCard.astro';
+import { hfr } from '../../data/hfr';
+
+const updated = '18 décembre 2026';
+---
+<AppPage
+  title="Politique de confidentialité : HFR β"
+  description="HFR β ne collecte aucune donnée pour son développeur : pas de serveur, pas de publicité, pas de traceur. L’app parle directement au forum HardWare.fr et aux services que vous utilisez."
+  lang="fr"
+  icon={hfr.app.icon.touch ?? hfr.app.icon.src}
+  nav={{ label: hfr.app.name, pages: hfr.pages }}
+  gradient={hfr.gradient}
+>
+  <header class="head">
+    <p class="eyebrow app-text"><span class="keep-case">{hfr.app.name}</span></p>
+    <h1>Politique de confidentialité</h1>
+    <p class="date">Dernière mise à jour : {updated}</p>
+  </header>
+
+  <GlassCard as="article" class="prose policy">
+    <p>HFR β (« l’app ») est une application iOS pour lire le forum HardWare.fr et y participer, développée par François G., développeur indépendant et membre du forum (« nous »). Elle n’est pas éditée par HardWare.fr.</p>
+
+    {/* PrivacyInfo.xcprivacy:5-10 (no tracking, no collected data); LOT-160:39-41 (no server, no SDK); Package.resolved:5-10 (SwiftSoup only). */}
+    <h2 class="app-rule">En bref</h2>
+    <ul>
+      <li><strong>Nous ne recevons aucune de vos données</strong> : nous n’exploitons aucun serveur, et l’app n’intègre aucun outil d’analyse, de mesure d’audience, de rapport de plantage ni de publicité.</li>
+      <li>L’app parle <strong>directement au forum</strong> (<code>forum.hardware.fr</code>) et, selon ce que vous faites, à quelques services tiers décrits ci-dessous : hébergeur d’images, Giphy, Alertes Qualitay, sites des images et vidéos affichées dans les messages.</li>
+      <li>Votre <strong>mot de passe n’est jamais enregistré</strong> et n’est envoyé qu’au forum.</li>
+    </ul>
+
+    {/* HFREndpoint.swift:12, HFRSession.swift:110, SessionHostPolicy.swift:23 (account session limited to the forum);
+         HFREndpoint+Account.swift:12-20 (login POST); CredentialStore.swift:4 (no password stored);
+         KeychainCredentialStore.swift:83,111 (Keychain, this device only); AccountDeletionModel.swift:5,27-29. */}
+    <h2 class="app-rule">Votre compte HFR</h2>
+    <p>Pour vous connecter, vous saisissez le pseudo et le mot de passe de votre compte du forum. Le mot de passe est envoyé <strong>uniquement à <code>forum.hardware.fr</code>, en HTTPS</strong>, puis oublié. L’app garde seulement la session ouverte par le forum (ses cookies) dans le <strong>trousseau de l’appareil</strong>, réservé à cet appareil. La session de votre compte n’est jamais envoyée à un autre site. « Déconnexion » efface la session de l’appareil.</p>
+    <p>Ce que vous lisez, écrivez et envoyez (messages, messages privés, sondages, drapeaux, favoris) passe par le forum, qui en est responsable : voir la <a href="https://www.hardware.fr/html/donnees_personnelles/" hreflang="fr">politique de données personnelles de HardWare.fr</a>, également accessible depuis l’app.</p>
+
+    {/* ImagePolicy.swift:37,79 (forum-images, first party), :44-81 (no cookie, private addresses blocked), :131-157 and
+         ImageLoadingChoice.swift:13-16 (always load unless the experimental option); ImageHostTable.swift:10-23 (Referer);
+         YouTubeLinkDetector.swift:27 (i.ytimg.com); VideoPlayerSheet.swift:6-14,52-65,117 (players on tap, own
+         non-persistent web view); ReaderWebController.swift:117-124 (content JavaScript off). */}
+    <h2 class="app-rule">Images et vidéos des messages</h2>
+    <p>Les smileys et avatars viennent du forum (<code>forum-images.hardware.fr</code>). Les images insérées par les membres sont chargées <strong>directement depuis le site qui les héberge</strong>, comme le ferait un navigateur : ce site voit l’adresse IP de l’appareil. Aucun cookie ne leur est envoyé, et les adresses de réseau local ne sont jamais chargées. Pour quelques hébergeurs d’images du forum, l’app indique le forum comme page d’origine (en-tête Referer), comme le site. Par défaut ces images se chargent automatiquement ; l’option Réglages › Expérimental › « Chargement des images » permet de les charger seulement en Wi-Fi ou au tap.</p>
+    <p>Pour une vidéo YouTube, la miniature est chargée depuis <code>i.ytimg.com</code>. Le lecteur d’une vidéo (YouTube, Vimeo, Streamable) ne se charge <strong>qu’après un tap</strong>, dans une vue séparée qui ne garde ni cookie ni historique. Le lecteur des messages n’exécute aucun script contenu dans les messages.</p>
+
+    {/* ImagePreparer.swift:15,20-26,44-48 (JPEG without metadata), ImageUploadModel.swift:222 (every upload path);
+         RehostConfiguration.swift:5,23-31, RehostClient.swift:51-58 (multipart upload, no cookie); host set at build time
+         (Secrets.xcconfig.example:3); LOT-071:54 (uploaded images are public). */}
+    <h2 class="app-rule">Envoi d’images</h2>
+    <p>Quand vous joignez une photo à un message, l’app la convertit en JPEG <strong>sans métadonnées</strong> (ni EXIF, ni position GPS), puis l’envoie, sans aucun identifiant de votre compte, à l’hébergeur d’images utilisé par la communauté du forum. L’image devient <strong>publique</strong> : toute personne qui a son lien peut la voir. L’app garde sur l’appareil l’historique de vos envois.</p>
+    <p>L’accès à l’appareil photo ou à vos photos n’est demandé que lorsque vous choisissez de prendre ou de joindre une image, ou d’en enregistrer une dans Photos.</p>
+
+    {/* GiphyClient.swift:7-8,28-41, GiphyConfiguration.swift:20-27 (search / trending, no cookie, no SDK);
+         GifServices.swift:47 (previews from *.giphy.com); GifPickerModel.swift:16 (notice first). */}
+    <h2 class="app-rule">GIF (Giphy)</h2>
+    <p>Le sélecteur de GIF interroge l’API de <strong>Giphy</strong> (<code>api.giphy.com</code>) : il lui envoie les mots que vous recherchez, sans cookie ni identifiant de compte, puis charge les aperçus depuis les serveurs de Giphy, qui voient l’adresse IP de l’appareil. Aucun kit de Giphy n’est intégré à l’app. Voir la <a href="https://giphy.com/privacy">politique de confidentialité de Giphy</a> (en anglais).</p>
+
+    {/* Shared.xcconfig:13 (aq.super-h.fr); QualityAlertsModel.swift:117-128 (feed at launch, logged out too);
+         AQConfiguration.swift:8,33-35; QualityAlertActionModel.swift:113 (per-topic lookup), :278-286 (in-app notice);
+         AQReportEncoder.swift:12,28-44 (what a report sends); AQClient.swift:9-11 (no cookie). */}
+    <h2 class="app-rule">Alertes Qualitay</h2>
+    <p>Les Alertes Qualitay sont un <strong>service communautaire</strong> (<code>aq.super-h.fr</code>), qui n’est ni HardWare.fr ni l’app.</p>
+    <ul>
+      <li>À chaque lancement, même sans compte connecté, l’app lit la liste publique des alertes pour afficher leur nombre : rien d’autre que la requête elle-même (et donc l’adresse IP) n’est transmis.</li>
+      <li>Quand vous consultez les alertes d’un message, l’app envoie le numéro du sujet.</li>
+      <li>Quand vous créez ou soutenez une alerte, après un avertissement, l’app envoie votre <strong>pseudo</strong>, le numéro et le titre du sujet, le numéro et le lien du message, le titre et le commentaire de l’alerte, et le nom de l’app. L’alerte est publique. D’après son exploitant, le service garde une empreinte de votre adresse IP ; ses conditions s’appliquent.</li>
+    </ul>
+
+    {/* MPBackgroundScheduler.swift:12-28, MPCheckForum.swift:5-20 (background fetch to the forum, local notifications,
+         no APNs); MPNotificationPrompt.swift:6-27; SettingKey.swift:86-89. */}
+    <h2 class="app-rule">Notifications</h2>
+    <p>Les notifications de nouveaux messages privés sont <strong>locales</strong> : en arrière-plan, l’app interroge le forum avec votre session, puis vous prévient. Aucun serveur de notifications n’est utilisé. Vous réglez la fréquence (ou « Jamais ») dans l’app, et l’autorisation dans les réglages d’iOS.</p>
+
+    {/* No .entitlements file, no CODE_SIGN_ENTITLEMENTS, NSUbiquitousKeyValueStore never created (UbiquitousKeyValueStore.swift:7-12
+         unused); AccountsModel+Sync.swift:100-110, AccountSyncState.swift:9, SecureDataItem.swift:34 (account sync, off by
+         default); UploadDeleteLinks.swift:114, SettingKey.swift:278 (experimental uploader, off by default). No CloudKit. */}
+    <h2 class="app-rule">iCloud</h2>
+    <p>Dans la version actuelle, l’app <strong>ne synchronise pas vos réglages</strong> par iCloud et n’utilise ni CloudKit ni iCloud Drive. Deux options, désactivées par défaut, utilisent votre <strong>trousseau iCloud</strong>, géré par Apple et auquel nous n’avons pas accès :</p>
+    <ul>
+      <li>« Synchro des comptes dans iCloud » copie la session de vos comptes (jamais le mot de passe) sur vos autres appareils ;</li>
+      <li>le nouvel outil d’envoi d’images (Réglages › Expérimental) y garde les liens de suppression de vos images.</li>
+    </ul>
+    <p>Voir la <a href="https://www.apple.com/fr/legal/privacy/fr-ww/" hreflang="fr">politique de confidentialité d’Apple</a>.</p>
+
+    {/* ReplyPosting.swift:320,327,333, DraftStore.swift:15 (drafts, 30 days), ReaderPositionRecorder.swift:15,
+         PseudoListsSnapshot.swift:26, ImageUploadServices.swift:60, MPNotificationLedger.swift:10, CacheDirectory.swift:20;
+         SettingKey.swift:189, BlocklistSyncModel.swift:18 (MPStorage, off by default); AppLockModel.swift (Face ID). */}
+    <h2 class="app-rule">Données gardées sur l’appareil</h2>
+    <p>L’app enregistre <strong>sur l’appareil uniquement</strong> : vos réglages, les brouillons de réponses et de messages privés (effacés après 30 jours), vos positions de lecture, vos smileys favoris et recherches de smileys, l’historique de vos envois d’images et un cache d’images et d’avatars. Si vous activez l’option MPStorage, certaines listes (pseudos bloqués, marque-pages) sont gardées dans un message privé de votre compte, sur le forum. Le verrouillage optionnel de l’app par Face ID est vérifié par iOS : l’app ne reçoit aucune donnée biométrique.</p>
+
+    <h2 class="app-rule">Ce que l’app ne fait pas</h2>
+    <p>Pas de compte autre que votre compte du forum, pas de publicité, pas de suivi entre apps ou sites (App Tracking Transparency), pas d’outil d’analyse ou de mesure d’audience, pas d’achat intégré, pas de vente ni de partage de données.</p>
+
+    <h2 class="app-rule">Conservation et suppression</h2>
+    <p>Les données de l’appareil restent tant que vous les gardez : l’écran de suppression d’un compte efface ses données locales, et désinstaller l’app efface tout de l’appareil. Les copies dans le trousseau iCloud disparaissent quand vous désactivez l’option correspondante. Vos messages sur le forum, vos images envoyées et vos alertes relèvent des services qui les hébergent.</p>
+
+    <h2 class="app-rule">Vos droits</h2>
+    <p>Comme nous ne détenons aucune donnée personnelle vous concernant, nous ne pouvons ni y accéder ni les modifier. Pour votre compte et vos messages, adressez-vous à HardWare.fr ; pour les autres services, à leur exploitant ; pour iCloud, à Apple. Vous pouvez introduire une réclamation auprès de la <a href="https://www.cnil.fr/" hreflang="fr">CNIL</a>.</p>
+
+    <h2 class="app-rule">Enfants</h2>
+    <p>L’app ne s’adresse pas spécifiquement aux enfants et ne collecte aucune donnée les concernant.</p>
+
+    <h2 class="app-rule">Modifications</h2>
+    <p>HFR β est une version bêta : cette politique sera mise à jour, avec sa date, avant toute version qui change ce qu’elle décrit.</p>
+
+    <h2 class="app-rule">Contact</h2>
+    <p>Une question sur cette politique : voir la page <a href={hfr.pages[1].href}>Assistance</a>.</p>
+  </GlassCard>
+</AppPage>
+
+<style>
+  /* Uppercase eyebrows would turn « β » into a capital beta that reads as a B. */
+  .keep-case { text-transform: none; }
+
+  .head { padding: 0 6px; }
+
+  .date { margin: 10px 0 0; color: var(--text-2); font-size: 15px; }
+
+  :global(.policy) h2 {
+    margin: 32px 0 0;
+    font-size: 1.25rem;
+  }
+
+  :global(.policy) > p:first-child { margin-top: 0; }
+
+  :global(.policy) code { font-size: 0.92em; }
+</style>
