@@ -46,9 +46,9 @@ export const hfr = {
         'Catégories, sous-forums, sujets, favoris et drapeaux, avec une pagination fiable.',
         'Lecteur de sujet rapide, qui reprend où vous en étiez et ouvre un lien vers un message directement à la bonne page.',
         // Listing differs: third-party images always load by default; Wi-Fi / on-tap loading is an experimental
-        // option (ios-app_swift_HFR, App/SwiftHFR/Experimental/ImageLoadingChoice/ImageLoadingChoice.swift:13-16 at
+        // option (ios-app_swift_HFR, App/SwiftHFR/Experimental/ImageLoadingChoice/ImageLoadingChoice.swift:13-16,35-37 at
         // b356322e). Videos load on tap only (App/SwiftHFR/Reader/VideoPlayerSheet.swift:6-8).
-        'Vidéos chargées seulement à la demande ; en option (Réglages › Expérimental), images chargées en Wi-Fi et au tap en données mobiles.',
+        'Vidéos chargées seulement à la demande ; en option (Réglages › Expérimental), images chargées seulement en Wi-Fi ou seulement au toucher.',
         'Mode compact pour les listes et taille du texte réglable de 70 % à 130 %.',
       ],
     },
@@ -104,7 +104,7 @@ export const hfr = {
         q: 'Comment me connecter à mon compte HFR ?',
         a: 'Avec votre pseudo et votre mot de passe du forum, comme sur le site. Le mot de passe n’est envoyé qu’à ' +
           'forum.hardware.fr, en HTTPS, et n’est jamais enregistré : seule la session (cookies du forum) est gardée ' +
-          'dans le trousseau de l’appareil. Plusieurs comptes sont possibles ; « Déconnexion » efface la session de ' +
+          'dans le trousseau de l’appareil et n’est envoyée qu’aux sites de hardware.fr. Plusieurs comptes sont possibles ; « Déconnexion » efface la session de ' +
           'l’appareil.',
       },
       {
@@ -139,9 +139,12 @@ export const hfr = {
           'd’écran aide beaucoup : masquez-y les pseudos et messages privés que vous ne voulez pas rendre publics.',
       },
       {
+        // ImagePolicy.swift:141-145 (third-party images by default), QualityAlertsModel.swift:117-128 (AQ feed at launch).
         q: 'Mes données sont-elles envoyées quelque part ?',
-        a: 'Seulement aux services que vous utilisez depuis l’app (le forum, et selon vos actions l’hébergeur ' +
-          'd’images, Giphy, les Alertes Qualitay). Aucune publicité, aucun traceur, aucune analyse d’usage.',
+        a: 'Jamais à nous : l’app n’a ni serveur ni outil d’analyse. Elle parle au forum, charge les images et ' +
+          'miniatures des messages depuis leurs sites, lit au lancement la liste publique des Alertes Qualitay, et ' +
+          'contacte l’hébergeur d’images, Giphy ou les Alertes Qualitay quand vous utilisez ces fonctions. Aucune ' +
+          'publicité, aucun traceur, aucune analyse d’usage.',
         link: { href: '/hfr/confidentialite/', label: 'Politique de confidentialité' },
       },
     ],
