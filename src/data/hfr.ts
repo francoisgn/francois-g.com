@@ -118,9 +118,11 @@ export const hfr = {
       },
       {
         // No entitlements file, NSUbiquitousKeyValueStore never created by the app (HFRStorage/Sync/
-        // UbiquitousKeyValueStore.swift:7-12 is unused); AccountsModel+Sync.swift:100-110 (account sync); AccountSyncState.swift:9 (off by default).
+        // UbiquitousKeyValueStore.swift:7-12 is unused); AccountsModel+Sync.swift:100-110 (account sync); AccountSyncState.swift:9 (off by default);
+        // SettingKey.swift:189, BlocklistSyncModel.swift:18 (MPStorage, opt-in, lists in a forum private message).
         q: 'Mes réglages sont-ils synchronisés par iCloud ?',
-        a: 'Pas encore : dans la version actuelle, les réglages, brouillons et listes restent sur l’appareil. Seule ' +
+        a: 'Pas encore : dans la version actuelle, les réglages, brouillons et listes restent sur l’appareil (l’option ' +
+          'MPStorage garde certaines listes dans un message privé de votre compte, sur le forum). Seule ' +
           'l’option « Synchro des comptes dans iCloud », désactivée par défaut, copie la session de vos comptes (jamais ' +
           'le mot de passe) dans votre trousseau iCloud, pour ne pas vous reconnecter sur vos autres appareils.',
       },
