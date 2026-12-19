@@ -43,8 +43,8 @@ skill `/app-publish:app-site-pages` of the maintainer's plugin marketplace (`fra
 - **Content as data**: projects and links in `src/data/` (typed), not hard-coded in markup.
 - **Personal data**: only what the maintainer chose to publish (name, public profiles, public projects). No email
   address in clear, no phone, no home IP or hostname. The full name appears only on the unlisted `/cv/` page and its
-  PDF (`src/data/cv.ts`, contact = LinkedIn and GitHub) and in the PDF's file name (`francois-guillon-cv.pdf`, as
-  a recruiter expects); the home page says "François G.". Employer (Valeo) and education (HEC) may be named on
+  PDF (`src/data/cv.ts`, contact = LinkedIn and GitHub), in the PDF's file name (`francois-guillon-cv.pdf`, as a
+  recruiter expects) and on the apps' pages as their publisher (`/<app>/`, decision 2026-12-19); the home page says "François G.". Employer (Valeo) and education (HEC) may be named on
   the `/cv/` page (decision 2026-11-25); the home page names no employer, and its "Get in touch" button opens
   LinkedIn (decision 2026-11-28).
 - **DNS and network changes** (Gandi records, UniFi, NAS) are never applied by an agent without the maintainer's

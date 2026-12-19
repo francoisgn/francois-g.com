@@ -26,7 +26,7 @@ const updated = '18 décembre 2026';
   </header>
 
   <GlassCard as="article" class="prose policy">
-    <p>HFR β (« l’app ») est une application iOS pour lire le forum HardWare.fr et y participer, développée par François G., développeur indépendant et membre du forum (« nous »). Elle n’est pas éditée par HardWare.fr.</p>
+    <p>HFR β (« l’app ») est une application iOS pour lire le forum HardWare.fr et y participer, développée par François Guillon, développeur indépendant et membre du forum (« nous »). Elle n’est pas éditée par HardWare.fr.</p>
 
     {/* PrivacyInfo.xcprivacy:5-10 (no tracking, no collected data); LOT-160:39-41 (no server, no SDK); Package.resolved:5-10 (SwiftSoup only). */}
     <h2 class="app-rule">En bref</h2>
@@ -55,9 +55,9 @@ const updated = '18 décembre 2026';
 
     {/* ImagePreparer.swift:15,20-26,44-48 (JPEG without metadata), ImageUploadModel.swift:222 (every upload path);
          RehostConfiguration.swift:5,23-31, RehostClient.swift:51-58 (multipart upload, no cookie); host set at build time
-         (Secrets.xcconfig.example:3); LOT-071:54 (uploaded images are public). */}
+         (Secrets.xcconfig.example:3), a Chevereto instance (RehostConfiguration.swift, API /api/1/upload/; maintainer, 2026-12-19); LOT-071:54 (uploaded images are public). */}
     <h2 class="app-rule">Envoi d’images</h2>
-    <p>Quand vous joignez une photo à un message, l’app la convertit en JPEG <strong>sans métadonnées</strong> (ni EXIF, ni position GPS), puis l’envoie, sans aucun identifiant de votre compte, à l’hébergeur d’images utilisé par la communauté du forum. L’image devient <strong>publique</strong> : toute personne qui a son lien peut la voir. L’app garde sur l’appareil l’historique de vos envois.</p>
+    <p>Quand vous joignez une photo à un message, l’app la convertit en JPEG <strong>sans métadonnées</strong> (ni EXIF, ni position GPS), puis l’envoie, sans aucun identifiant de votre compte, à l’hébergeur d’images <strong>Chevereto</strong> utilisé par la communauté du forum. L’image devient <strong>publique</strong> : toute personne qui a son lien peut la voir. L’app garde sur l’appareil l’historique de vos envois.</p>
     <p>L’accès à l’appareil photo ou à vos photos n’est demandé que lorsque vous choisissez de prendre ou de joindre une image, ou d’en enregistrer une dans Photos.</p>
 
     {/* GiphyClient.swift:7-8,28-41, GiphyConfiguration.swift:20-27 (search / trending, no cookie, no SDK);
