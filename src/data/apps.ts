@@ -156,19 +156,20 @@ export const apps: App[] = [
       'A free, open-source KeePass password manager for iPhone and iPad, Mac next: native Swift, KDBX 4.x from the ' +
       'official specification, saves that merge instead of overwriting. No paywall, no tracking.',
     features: ['KDBX 4.1', 'Clean room', 'Safe saves', 'No tracking', 'MPL-2.0'],
-    // docs/assets/icon/kadbix.png and kadbix-dark.png at 420bfc8e (1024 px), resized to 256 px.
+    // The K-Key: docs/assets/icon/kadbix.png and kadbix-dark.png at 33a5b9f (2026-12-19, 1024 px), resized to 256 px.
     icon: {
       src: '/apps/kadbix.png',
       srcDark: '/apps/kadbix-dark.png',
       alt: 'Kadbix app icon',
     },
-    // The repository's social preview (docs/assets/social-preview.png at 420bfc8e), WebP, until there are screens.
+    // The repository's social preview (docs/assets/social-preview.png at 33a5b9f), WebP, until there are screens.
     tiles: [
       [
         {
           src: '/apps/kadbix/social-preview.webp',
-          alt: 'Kadbix: a black lowercase k whose ascender ends in a key bow, on a yellow app icon. "Your keys. Your ' +
-            'files. Free." Open-source KDBX password manager for iPhone and iPad, MPL-2.0, no tracking.',
+          alt: 'Kadbix: the K-Key, a lowercase k whose ascender ends in a key bow, tilted and built of dark glass ' +
+            'planes on a yellow app icon. "Your keys. Your files. Free." Open-source KDBX password manager for iPhone ' +
+            'and iPad, MPL-2.0, no tracking.',
           width: 1280,
           height: 640,
         },

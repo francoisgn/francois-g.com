@@ -1,5 +1,6 @@
 ---
-// The one page: header, then the projects by category: the agentic harness (featured), enterprise grade (the GCP
+// The one page: header, then the projects by category: agentic engineering (the harness featured, then the skills
+// registry and the Gmail toolkit), enterprise grade (the GCP
 // Backstage Plugins suite), iOS apps (SwiftHFR led, Crédit Immo, Kadbix), the personal wealth suite (self-hosted
 // Powens backend and its iPhone app), the ArtCraft Crafting Apps contributed to, homelab grade, then what is
 // deprecated; footer. Content comes from
@@ -14,25 +15,30 @@ import AppCard from '../components/AppCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Stars from '../components/Stars.astro';
 import { apps } from '../data/apps';
-import { belayline, craft, deprecated, enterprise, homelab, swiftHfr, wealth } from '../data/projects';
+import { agentic, belayline, craft, deprecated, enterprise, homelab, swiftHfr, wealth } from '../data/projects';
 import type { Project } from '../data/projects';
 import { starsFor } from '../lib/stars';
 
 const isPublic = (p: (typeof wealth)[number]): p is Project => !p.private && Boolean(p.repo);
-const stars = await starsFor([belayline, craft, ...[...enterprise, ...wealth, ...homelab, ...deprecated].filter(isPublic)]);
+const stars = await starsFor([belayline, craft, ...[...agentic, ...enterprise, ...wealth, ...homelab, ...deprecated].filter(isPublic)]);
 const iosApps = apps.filter((a) => a.category === 'ios');
 const homelabApps = apps.filter((a) => a.category === 'homelab');
 ---
 <Layout
   title="François G.: cloud platforms, platform engineering and agentic engineering"
-  description="François G., Group Cloud Center of Excellence Lead and Head of Platform Engineering: multicloud platforms (Google Cloud, AWS, Alibaba Cloud) and internal developer platforms. Projects: the Belayline agentic harness, GCP Backstage Plugins (Apigee X, Gemini Code Assist, Looker, APIs, spend), the SwiftHFR, Crédit Immo and Kadbix iOS apps, a self-hosted personal wealth suite (Powens aggregator backend and iPhone app), ArtCraft contributions and homelab tools."
+  description="François G., Group Cloud Center of Excellence Lead and Head of Platform Engineering: multicloud platforms (Google Cloud, AWS, Alibaba Cloud) and internal developer platforms. Projects: the Belayline agentic harness, a Claude Code skills registry, a guarded Gmail MCP toolkit, GCP Backstage Plugins (Apigee X, Gemini Code Assist, Looker, APIs, spend), the SwiftHFR, Crédit Immo and Kadbix iOS apps, Wealth Manager SH, a self-hosted personal wealth suite (Powens aggregator backend and iPhone app), ArtCraft contributions and homelab tools."
 >
   <Header />
   <main id="main">
     <section id="harness" aria-labelledby="harness-title">
-      <p class="eyebrow">Agentic harness</p>
+      <p class="eyebrow">Agentic engineering</p>
       <h2 id="harness-title">How I build</h2>
-      <FeaturedCard harness={belayline} stars={stars.get(belayline.repo)} />
+      <div class="stack">
+        <FeaturedCard harness={belayline} stars={stars.get(belayline.repo)} />
+        <div class="grid two">
+          {agentic.map((p) => <ProjectCard project={p} stars={stars.get(p.repo)} />)}
+        </div>
+      </div>
     </section>
 
     <section id="enterprise" aria-labelledby="enterprise-title">
@@ -58,8 +64,8 @@ const homelabApps = apps.filter((a) => a.category === 'homelab');
     </section>
 
     <section id="wealth" aria-labelledby="wealth-title">
-      <p class="eyebrow">Self-hosted</p>
-      <h2 id="wealth-title">Personal wealth suite</h2>
+      <p class="eyebrow">Self-hosted personal wealth suite</p>
+      <h2 id="wealth-title">Wealth Manager SH</h2>
       <p class="intro">
         Your bank data on your own hardware: a backend you run at home aggregates your accounts through Powens, and an
         iPhone app reads it over mTLS. No third-party server keeps your finances.

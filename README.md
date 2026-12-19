@@ -12,15 +12,16 @@
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-francoisgn-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/francoisgn)
 
 > The personal showcase site of François G.: profile (role, bio, "Get in touch" via LinkedIn, GitHub) and his
-> projects by category: the Belayline agentic harness every project is built with, the GCP Backstage Plugins
+> projects by category: agentic engineering (the Belayline harness every project is built with, the claude-skills
+> registry and the gcp-inbox-butler Gmail toolkit), the GCP Backstage Plugins
 > suite (Apigee X, Gemini Code Assist, Looker, APIs, spend), iOS apps (the SwiftHFR rewrite he leads, Crédit Immo, Kadbix), a
-> self-hosted personal wealth suite (Powens aggregator backend and its iPhone app, both open source), his
+> self-hosted personal wealth suite, Wealth Manager SH (Powens aggregator backend and its iPhone app, both open source), his
 > ArtCraft Crafting Apps contributions, and homelab-grade tools (SoHo Monitor, seed-box, SoHo-agent-relay), then the deprecated GCA License Portal. Static,
 > fast, served by GitHub Pages on [www.francois-g.com](https://www.francois-g.com).
 
 **TL;DR**: an Astro static site, designed in the Liquid Glass spirit (Apple system fonts, glass cards, subtle
 gradients), built and deployed by CI from `main`. Nothing runs on a home server. Status: **v1** (one page: profile,
-agentic harness, enterprise grade, iOS apps, personal wealth suite, ArtCraft, homelab grade); see the [issues](https://github.com/francoisgn/francois-g.com/issues).
+agentic engineering, enterprise grade, iOS apps, personal wealth suite, ArtCraft, homelab grade); see the [issues](https://github.com/francoisgn/francois-g.com/issues).
 
 ![The site in light mode, desktop width](docs/screenshots/desktop-light.jpg)
 
@@ -39,7 +40,7 @@ agentic harness, enterprise grade, iOS apps, personal wealth suite, ArtCraft, ho
 | Path | Role |
 |---|---|
 | `src/pages/cv/index.astro` | Unlisted CV page (`noindex`, out of the sitemap, not linked unless `cv.linkedFromHome`), with print styles for the PDF |
-| `src/pages/index.astro` | The home page: header, then the projects by category: agentic harness (Belayline, featured), enterprise grade (the GCP Backstage Plugins suite), iOS apps (SwiftHFR, Crédit Immo, HFR β, Kadbix), personal wealth suite (Powens backend, iPhone app), ArtCraft Crafting Apps, homelab grade (SoHo Monitor, then the other tools), deprecated (GCA License Portal); footer |
+| `src/pages/index.astro` | The home page: header, then the projects by category: agentic engineering (Belayline featured, then claude-skills and gcp-inbox-butler), enterprise grade (the GCP Backstage Plugins suite), iOS apps (SwiftHFR, Crédit Immo, HFR β, Kadbix), personal wealth suite (Powens backend, iPhone app), ArtCraft Crafting Apps, homelab grade (SoHo Monitor, then the other tools), deprecated (GCA License Portal); footer |
 | `src/pages/credit-immo/` | The Crédit Immo app's public pages, in French: presentation, `assistance/`, `confidentialite/`; App Store Connect links to them (keep the paths) |
 | `src/pages/hfr/` | The HFR β app's public pages, in French, same layout: presentation, `assistance/`, `confidentialite/` (written from the app's code, sources in the page's comments); App Store Connect links to them (keep the paths) |
 | `src/layouts/Layout.astro` | Page shell: meta (Open Graph, Twitter), language, favicon, skip link |
@@ -142,7 +143,7 @@ Coding agents follow [`CLAUDE.md`](CLAUDE.md) / [`AGENTS.md`](AGENTS.md) and the
 
 Code: [MIT](LICENSE). Personal content (texts, photo, logos and images of the projects) is not covered by the licence;
 the LightCraft and PdfCraft screenshots come from the storytold repositories (MIT OR Apache-2.0), the SoHo Monitor
-icon and tiles from francoisgn/soho-monitor (MIT); the GCA License Portal, seed-box and SoHo-agent-relay social
+icon and tiles from francoisgn/soho-monitor (MIT); the claude-skills, gcp-inbox-butler, GCA License Portal, seed-box and SoHo-agent-relay social
 previews from their repositories, the GCP Backstage Plugins' from github.com/gcp-backstage-plugins; the Kadbix icon and social preview from
 francoisgn/ios-app_kadbix_oss; the Personal wealth suite social previews from francoisgn/ios-app_wealth-suite_backend
 and francoisgn/ios-app_wealth-suite. The vendored

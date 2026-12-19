@@ -1,4 +1,4 @@
-// Projects, by category of the page: the agentic harness (featured), the iOS app led (SwiftHFR), the ArtCraft
+// Projects, by category of the page: the agentic harness (featured) and the agentic tooling beside it, the iOS app led (SwiftHFR), the ArtCraft
 // Crafting Apps contributed to, the enterprise-grade projects, the personal wealth suite, the homelab-grade projects.
 // Facts and their sources are noted next to each entry.
 
@@ -114,6 +114,49 @@ export const belayline: Harness = {
   },
   stars: 5,
 };
+
+// Agentic engineering, under the harness: the Claude Code skills registry and the guarded Gmail toolkit (issue #47,
+// maintainer 2026-12-19). claude-skills: README and description at 146cb06 (2026-12-19), MIT, five plugins.
+// gcp-inbox-butler: README at 5ab503c (2026-12-19), Apache-2.0, "Status: v0.1 complete, not yet used on a real
+// mailbox" (hence "Alpha"), MCP server with 14 tools. Visuals: each repository's docs/assets/social-preview.png at
+// those commits, WebP.
+export const agentic: Project[] = [
+  {
+    name: 'claude-skills',
+    repo: 'francoisgn/claude-skills',
+    description:
+      'Reusable Claude Code skills in one plugin marketplace, one plugin per family: iOS App Store publishing end ' +
+      'to end, repository bootstrap and SEO, a README house style, secrets hand-off and legacy repository cleanup. ' +
+      'Every skill linted against the Agent Skills spec, with trigger evals in CI.',
+    tech: ['Claude Code', 'Agent Skills', 'Python'],
+    visual: {
+      src: '/projects/claude-skills.webp',
+      alt: 'claude-skills: a pixel mascot holding two books in front of a library. "Reusable Claude Code skills, one ' +
+        'plugin per family": add the marketplace, install only the plugins you need, call /plugin:skill.',
+      width: 1280,
+      height: 640,
+    },
+    stars: 0,
+  },
+  {
+    name: 'gcp-inbox-butler',
+    repo: 'francoisgn/gcp-inbox-butler',
+    description:
+      'A guarded Gmail toolkit for AI agents and humans, on your own Google Cloud OAuth client: search and read, ' +
+      'attachments, drafts, labels and filters as code, from a library, a CLI or an MCP server. It never sends and ' +
+      'never deletes, enforced by an endpoint allowlist.',
+    tech: ['Python', 'MCP', 'Gmail API'],
+    status: 'Alpha',
+    visual: {
+      src: '/projects/gcp-inbox-butler.webp',
+      alt: 'gcp-inbox-butler in a terminal window: a pixel envelope with a bow tie answers "send? never" and reaches ' +
+        'search, attachments, drafts, labels and filters as code; guard-check refuses POST messages/send.',
+      width: 1280,
+      height: 640,
+    },
+    stars: 0,
+  },
+];
 
 // Figures measured on ezzz/HFRnow, branch dev-swift at dca2318b (2026-11-27): 151,934 lines in .swift files, 83,275
 // of them in test paths; 4,877 `@Test` functions; 638 of 676 commits by francoisgn; `gh search prs --author
@@ -341,7 +384,8 @@ export const deprecated: Project[] = [
   },
 ];
 
-// Personal wealth suite: a self-hosted backend and the iPhone app that reads it (maintainer brief, 2026-12-07).
+// Personal wealth suite, « Wealth Manager SH » (ios-app_wealth-suite, docs/design/IDENTITY.md at 3dd200c): a
+// self-hosted backend and the iPhone app that reads it (maintainer brief, 2026-12-07).
 // Both repositories are public (maintainer, 2026-12-07): link and stars shown. Nothing of the maintainer's own
 // deployment (public hostname, network path, NAS) appears on the site. Visuals: each repository's GitHub social
 // preview, downloaded 2026-12-07 (WebP).
