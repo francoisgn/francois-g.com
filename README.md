@@ -1,30 +1,50 @@
-# francois-g.com
+<!-- readme:banner slot: docs/assets/header.png (2560x720) to be made, house-style §2. Until then the README starts at the title. -->
+<!--
+<p align="center">
+  <img src="docs/assets/header.png" width="100%" alt="francois-g.com banner: the showcase site in light and dark">
+</p>
+-->
 
-![Astro 7](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
-![Node 24 LTS](https://img.shields.io/badge/Node-24_LTS-5FA04E?logo=nodedotjs&logoColor=white)
-![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-custom_domain-222222?logo=githubpages&logoColor=white)
-![Docker compose](https://img.shields.io/badge/dev-Docker_compose-2496ED?logo=docker&logoColor=white)
-[![CI](https://github.com/francoisgn/francois-g.com/actions/workflows/ci.yml/badge.svg)](https://github.com/francoisgn/francois-g.com/actions/workflows/ci.yml)
-![pre-commit](https://img.shields.io/badge/pre--commit-gitleaks_·_actionlint_·_hadolint-FAB040?logo=precommit&logoColor=white)
-![Belayline](https://img.shields.io/badge/harness-Belayline-111111)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-francoisgn-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/francoisgn)
+<h1 align="center">francois-g.com</h1>
 
-> The personal showcase site of François G.: profile (role, bio, "Get in touch" via LinkedIn, GitHub) and his
-> projects by category: the Belayline agentic harness every project is built with, the GCP Backstage Plugins
-> suite (Apigee X, Gemini Code Assist, Looker, APIs, spend), iOS apps (the SwiftHFR rewrite he leads, Crédit Immo, Kadbix), a
-> self-hosted personal wealth suite (Powens aggregator backend and its iPhone app, both open source), his
-> ArtCraft Crafting Apps contributions, and homelab-grade tools (SoHo Monitor, seed-box, SoHo-agent-relay), then the deprecated GCA License Portal. Static,
-> fast, served by GitHub Pages on [www.francois-g.com](https://www.francois-g.com).
+<p align="center">
+  <strong>The personal showcase site of François G.: profile, App Store apps and open-source projects, as a fast static Astro site on GitHub Pages.</strong><br>
+  <sub>profile · agentic harness · GCP Backstage plugins · iOS apps · personal wealth suite · homelab tools · Liquid Glass design</sub>
+</p>
 
-**TL;DR**: an Astro static site, designed in the Liquid Glass spirit (Apple system fonts, glass cards, subtle
-gradients), built and deployed by CI from `main`. Nothing runs on a home server. Status: **v1** (one page: profile,
-agentic harness, enterprise grade, iOS apps, personal wealth suite, ArtCraft, homelab grade); see the [issues](https://github.com/francoisgn/francois-g.com/issues).
+<p align="center">
+  <a href="https://buymeacoffee.com/francoisgn"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-%E2%98%95-FFDD00?logo=buymeacoffee&amp;logoColor=black"></a>
+</p>
 
-![The site in light mode, desktop width](docs/screenshots/desktop-light.jpg)
+<p align="center"><sub>English &nbsp;|&nbsp; license <a href="LICENSE">MIT</a> &nbsp;|&nbsp; live at <a href="https://www.francois-g.com">www.francois-g.com</a></sub></p>
 
-## Architecture
+<p align="center">
+  <a href="package.json"><img alt="Astro 7" src="https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&amp;logoColor=white"></a>
+  <a href="tsconfig.json"><img alt="TypeScript strict" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&amp;logoColor=white"></a>
+  <a href=".nvmrc"><img alt="Node 24 LTS" src="https://img.shields.io/badge/Node-24_LTS-5FA04E?logo=nodedotjs&amp;logoColor=white"></a>
+  <a href="public/CNAME"><img alt="GitHub Pages custom domain" src="https://img.shields.io/badge/GitHub_Pages-custom_domain-222222?logo=githubpages&amp;logoColor=white"></a>
+  <a href="https://github.com/francoisgn/francois-g.com/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/francoisgn/francois-g.com/actions/workflows/ci.yml/badge.svg"></a>
+  <a href=".pre-commit-config.yaml"><img alt="pre-commit" src="https://img.shields.io/badge/pre--commit-gitleaks_·_actionlint_·_hadolint-FAB040?logo=precommit&amp;logoColor=white"></a>
+  <a href="https://github.com/francoisgn/belayline-agentic-harness"><img alt="Belayline harness" src="https://img.shields.io/badge/harness-Belayline-111111"></a>
+  <a href="LICENSE"><img alt="license MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+</p>
+
+## TL;DR
+
+- 🟢 An Astro static site in the Liquid Glass spirit (Apple system fonts, glass cards, subtle gradients), built and deployed by CI from `main` to GitHub Pages.
+- 🟢 Status **v1**: one page (profile, agentic harness, enterprise grade, iOS apps, personal wealth suite, ArtCraft, homelab grade); see the [issues](https://github.com/francoisgn/francois-g.com/issues).
+- 🟢 Content is data in `src/data/`; star counts are fetched at build time and fall back to static values.
+- 🔴 Nothing runs on a home server, and no cookie, analytics or third-party script.
+
+![The site in light mode, desktop width: header, then the projects by category](docs/screenshots/desktop-light.jpg)
+
+What the site shows: the profile (role, bio, "Get in touch" via LinkedIn, GitHub), then the projects by category: the
+Belayline agentic harness, the GCP Backstage Plugins suite (Apigee X, Gemini Code Assist, Looker, APIs, spend), iOS apps
+(the SwiftHFR rewrite, Crédit Immo, Kadbix), a self-hosted personal wealth suite (Powens backend and its iPhone app),
+his ArtCraft Crafting Apps contributions, homelab-grade tools (SoHo Monitor, seed-box, SoHo-agent-relay), and the
+deprecated GCA License Portal.
+
+## How it works
 
 ```text
  src/ (Astro pages, components, project data)
@@ -35,6 +55,8 @@ agentic harness, enterprise grade, iOS apps, personal wealth suite, ArtCraft, ho
  nas.francois-g.com / ui.francois-g.com: local names on the home network (UniFi local DNS, VPN),
  and HTTPS redirects from the Internet (QuickConnect, unifi.ui.com). No port is opened at home.
 ```
+
+The files behind each part:
 
 | Path | Role |
 |---|---|
@@ -127,6 +149,32 @@ to it or to its page, run `scripts/cv-pdf.sh` (needs Chrome and python3) and com
 `scripts/cv-pdf.sha256`; the `cv-pdf` pre-commit hook, replayed in CI, fails otherwise. To list the CV on the home
 page, set `linkedFromHome: true`.
 
+## Source map
+
+<!-- readme:begin sitemap -->
+```text
+src/              — the site: pages (index, cv, credit-immo, hfr), layouts, components, typed content in src/data/, styles
+public/           — static files: CNAME, favicon, og.png, app icons, App Store renders, project images (WebP)
+scripts/          — cv-pdf.sh (CV page to PDF), credit-immo-relay.sh and its tests, local-check.sh
+docs/             — screenshots of the site (desktop and mobile, light and dark)
+.github/          — CI and deploy, Crédit Immo relay, CodeRabbit trigger, issue forms, labels
+.harness/         — vendored Belayline harness for the coding agents
+Dockerfile        — dev and test container (docker compose up dev)
+compose.yaml      — dev and check services
+package.json      — Astro 7 project, scripts (dev, check, build, preview)
+package-lock.json — pinned npm dependencies
+astro.config.mjs  — Astro configuration (static output, site URL)
+tsconfig.json     — strict TypeScript
+CLAUDE.md         — rules for Claude Code
+AGENTS.md         — rules for every coding agent
+CONTRIBUTING.md   — how to contribute (issue, branch, checks, PR)
+CHANGELOG.md      — release notes
+SECURITY.md       — how to report a vulnerability
+LICENSE           — MIT (code; personal content is not covered, see License)
+README.md         — this page
+```
+<!-- readme:end sitemap -->
+
 ## Development
 
 ```sh
@@ -137,6 +185,12 @@ scripts/local-check.sh        # pre-commit + astro check + build, as CI
 Coding agents follow [`CLAUDE.md`](CLAUDE.md) / [`AGENTS.md`](AGENTS.md) and the
 [Belayline](https://github.com/francoisgn/belayline-agentic-harness) harness; see also
 [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md).
+
+## Contributing
+
+Humans and coding agents follow the same path: an issue first, a branch from `main`, `scripts/local-check.sh`, a draft
+pull request. Details in [CONTRIBUTING.md](CONTRIBUTING.md); agent rules in [`CLAUDE.md`](CLAUDE.md) and
+[`AGENTS.md`](AGENTS.md); vulnerabilities go through [SECURITY.md](SECURITY.md).
 
 ## License
 
@@ -150,4 +204,8 @@ harness files in `.harness/` carry Belayline's own MIT licence.
 
 ## Support
 
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-francoisgn-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/francoisgn)
+<p align="center">
+  <a href="https://buymeacoffee.com/francoisgn"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-%E2%98%95-FFDD00?logo=buymeacoffee&amp;logoColor=black"></a>
+</p>
+
+Bugs and ideas: [issues](https://github.com/francoisgn/francois-g.com/issues).
