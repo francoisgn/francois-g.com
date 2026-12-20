@@ -1,6 +1,6 @@
 ---
-// A project led in someone else's repository: image, name, role badge, subtitle, description, key figures as stat
-// tiles, notes (licence, status), technologies, link.
+// A project led in someone else's repository: image, name, role badge, subtitle, description, the story in numbered
+// steps when it has one, key figures as stat tiles, notes (licence, status), technologies, link.
 import GlassCard from './GlassCard.astro';
 import Chip from './Chip.astro';
 import Icon from './Icon.astro';
@@ -23,6 +23,28 @@ const id = `lead-${lead.name.toLowerCase()}`;
     </div>
     <p class="subtitle">{lead.subtitle}</p>
     <p class="desc">{lead.description}</p>
+    {lead.steps && (
+      <ol class="steps" aria-label="The story">
+        {lead.steps.map((st) => (
+          <li>
+            <strong>{st.title}</strong>
+            <span>
+              {st.text}
+              {st.link && (
+                <>
+                  {' '}
+                  {st.link.href.startsWith('/') ? (
+                    <a href={st.link.href}>{st.link.label}</a>
+                  ) : (
+                    <a href={st.link.href} target="_blank" rel="noopener">{st.link.label}<span class="visually-hidden"> (opens in a new tab)</span></a>
+                  )}
+                </>
+              )}
+            </span>
+          </li>
+        ))}
+      </ol>
+    )}
     <ul class="facts" aria-label="Key figures">
       {lead.facts.map((f) => (
         <li class="fact">
@@ -70,6 +92,41 @@ const id = `lead-${lead.name.toLowerCase()}`;
   .subtitle { margin: 6px 0 0; font-weight: 600; }
 
   .desc { margin: 10px 0 18px; color: var(--text-2); }
+
+  /* Numbered steps: number in an accent disc, title, then the text. */
+  .steps {
+    counter-reset: step;
+    display: grid;
+    gap: 12px;
+    margin: 0 0 18px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  .steps strong { font-weight: 600; }
+
+  .steps span { color: var(--text-2); font-size: 0.95rem; }
 
   /* Stat tiles: figure, then its label; read in order ("94 % of the commits on the branch"). */
   .facts {

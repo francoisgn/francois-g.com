@@ -69,6 +69,15 @@ export interface Lead extends Project {
   facts: Fact[];
   /** Short notes under the figures (licence, status). */
   notes: string[];
+  /** The story in numbered steps, shown before the figures; a step may link to its source. */
+  steps?: Step[];
+}
+
+/** One step of a lead's story. */
+export interface Step {
+  title: string;
+  text: string;
+  link?: { href: string; label: string };
 }
 
 /** One app of the ArtCraft Crafting Apps suite; adding the next one is one entry in `craft.apps`. */
@@ -160,32 +169,57 @@ export const agentic: Project[] = [
   },
 ];
 
-// Figures measured on ezzz/HFRnow, branch dev-swift at dca2318b (2026-11-27): 151,934 lines in .swift files, 83,275
-// of them in test paths; 4,877 `@Test` functions; 638 of 676 commits by francoisgn; `gh search prs --author
-// francoisgn --repo ezzz/HFRnow --merged` → 577 (8 open). HFRKit products: HFRModels, HFRParsing, HFRNetwork,
-// HFRStorage, HFRClient. LICENSE: PolyForm Noncommercial 1.0.0. README: "No public build yet. M1 (MVP), M2 (read &
-// reply) and M3 (engine) are complete; M4 (legacy parity, App Store) is at 81 %".
+// HFR story in four steps (issue #49, maintainer 2026-12-19). Figures measured on ezzz/HFRnow, branch dev-swift at
+// 0c304ae2 (2026-12-17): 154,954 lines in .swift files, 88,914 of them in test paths; 5,091 `@Test` functions; `gh
+// search` merged PRs on ezzz/HFRnow → 869, 832 of them by francoisgn (2026-12-20). HFRKit products: HFRModels,
+// HFRParsing, HFRNetwork, HFRStorage, HFRClient. LICENSE: PolyForm Noncommercial 1.0.0. Progress from the README of
+// francoisgn/ios-app_swift_HFR at b356322e ("Progress on 2026-12-15": M1, M2, M3 100 %, M4 95 %, 35 of 37 lots).
+// Steps: README « Why » and ADR 0016/0017 of francoisgn/ios-app_swift_HFR (fork from dev-swift at tag `fork-base`,
+// 2026-12-11; « its own app, not a 1:1 port »). Step 3: no automatic sync, ports one by one (maintainer,
+// 2026-12-19); the ADR that writes the policy down is francoisgn/ios-app_swift_HFR#1097, not merged yet.
 // Visual: docs/assets/hero.jpg of dev-swift at 3f0d65cb (README hero, #1380, 2026-11-27), 1600 px wide WebP.
 export const swiftHfr: Lead = {
   name: 'SwiftHFR',
-  subtitle: 'HFRnow, the iPhone app of the hardware.fr forum, rewritten in Swift',
+  subtitle: 'The hardware.fr forum app, from a Swift rewrite to HFR β',
   role: 'Lead, Swift rewrite',
   repo: 'ezzz/HFRnow',
   href: 'https://github.com/ezzz/HFRnow/tree/dev-swift',
   description:
-    'I drive the full rewrite of the community HFR forum app from Objective-C to native Swift and SwiftUI: a ' +
-    'modular engine (HFRKit, five modules), differential parity tests against the legacy parsers, and a CI and ' +
-    'security pipeline (CI, CodeQL, dependency review, secret scanning, CodeRabbit).',
+    'I drive the rewrite of the community HFR forum app (Super HFR+ on the App Store) from Objective-C to native ' +
+    'Swift and SwiftUI, then carry it on as HFR β, a separate app. A CI and security pipeline on every change ' +
+    '(CodeQL, dependency review, secret scanning, CodeRabbit).',
+  steps: [
+    {
+      title: 'Engine rewrite, Objective-C to Swift',
+      text: 'HFRKit, a UI-free engine in five modules with enforced boundaries, checked by differential tests against ' +
+        'the legacy parsers.',
+    },
+    {
+      title: '1:1 port of the UI and UX',
+      text: 'A SwiftUI interface at parity with the legacy app, offered to Super HFR+ for its next, native version.',
+    },
+    {
+      title: 'Back-port and forward-port policy',
+      text: 'Both apps share the engine up to a common fork point. No automatic sync: each engine change crosses ' +
+        'from one app to the other on purpose, back-ported or forward-ported one by one.',
+      link: { href: 'https://github.com/francoisgn/ios-app_swift_HFR/issues/1097', label: 'Policy being written' },
+    },
+    {
+      title: 'HFR β, a separate app',
+      text: 'Its own App Store record, to try new UI and UX directions without touching Super HFR+.',
+      link: { href: '/hfr/', label: 'HFR β' },
+    },
+  ],
   facts: [
-    { value: '~150k', label: 'lines of Swift, over half of them tests' },
-    { value: '4,800+', label: 'Swift Testing tests' },
-    { value: '550+', label: 'merged pull requests' },
-    { value: '94 %', label: 'of the commits on the branch' },
+    { value: '~155k', label: 'lines of Swift, over half of them tests' },
+    { value: '5,000+', label: 'Swift Testing tests' },
+    { value: '830+', label: 'of my pull requests merged' },
+    { value: '96 %', label: "of the repository's merged pull requests" },
   ],
   notes: [
     'Free, non-commercial (PolyForm Noncommercial) and built by volunteers.',
-    'Not on the App Store yet: milestones M1 (MVP), M2 (read and reply) and M3 (engine) are complete, M4 (legacy ' +
-      'parity, App Store) is at 81 %; the first TestFlight build is next.',
+    'Milestones M1 (MVP), M2 (read and reply) and M3 (engine) are complete, M4 (final version, App Store) is at ' +
+      '95 %.',
   ],
   tech: ['Swift', 'SwiftUI', 'Swift Testing', 'iOS'],
   visual: {
