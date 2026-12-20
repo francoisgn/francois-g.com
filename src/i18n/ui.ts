@@ -86,8 +86,8 @@ export const ui = {
     title: 'François G. : plateformes cloud, platform engineering et ingénierie agentique',
     description:
       'François G., Group Cloud Center of Excellence Lead et Head of Platform Engineering : plateformes multicloud ' +
-      '(Google Cloud, AWS, Alibaba Cloud) et plateformes internes de développement. Projets : le harnais agentique ' +
-      'Belayline, un registre de skills Claude Code, une boîte à outils Gmail MCP sécurisée, les GCP Backstage ' +
+      '(Google Cloud, AWS, Alibaba Cloud) et plateformes développeurs internes. Projets : le harnais agentique ' +
+      'Belayline, un registre de skills Claude Code, une boîte à outils Gmail MCP sous garde-fous, les GCP Backstage ' +
       'Plugins (Apigee X, Gemini Code Assist, Looker, API, dépenses), les apps iOS SwiftHFR, Crédit Immo et Kadbix, ' +
       'Wealth Manager SH, une suite patrimoniale auto-hébergée (backend agrégateur Powens et app iPhone), des ' +
       'contributions à ArtCraft et des outils homelab.',
@@ -98,49 +98,49 @@ export const ui = {
     sectionsNav: 'Rubriques',
     nav: { harness: 'Agentique', enterprise: 'Entreprise', ios: 'Apps iOS', wealth: 'Patrimoine', artcraft: 'ArtCraft', homelab: 'Homelab', cv: 'CV' },
     sections: {
-      harness: { eyebrow: 'Ingénierie agentique', title: 'Ma façon de construire' },
+      harness: { eyebrow: 'Ingénierie agentique', title: 'Ma façon de travailler' },
       enterprise: {
-        eyebrow: 'Niveau entreprise',
+        eyebrow: 'Pour l’entreprise',
         title: 'GCP Backstage Plugins',
         introBefore: 'Une',
         introLink: 'suite open source',
         introAfter:
-          'de plugins Backstage pour la gouvernance Google Cloud : du libre-service avec garde-fous dans le portail ' +
-          'développeurs interne, mode fantôme d’abord, et prête à être intégrée par un agent de code.',
+          'de plugins Backstage pour gouverner Google Cloud : du libre-service encadré, directement dans le portail ' +
+          'développeurs interne, d’abord en mode observation, et qu’un agent de code peut intégrer chez vous.',
       },
-      ios: { eyebrow: 'Apps iOS', title: 'Natives sur iPhone' },
+      ios: { eyebrow: 'Apps iOS', title: 'Du natif sur iPhone' },
       wealth: {
         eyebrow: 'Suite patrimoniale auto-hébergée',
         title: 'Wealth Manager SH',
         intro:
-          'Vos données bancaires sur votre propre matériel : un backend que vous faites tourner chez vous agrège vos ' +
-          'comptes via Powens, et une app iPhone les lit en mTLS. Aucun serveur tiers ne garde vos finances.',
+          'Vos données bancaires restent chez vous : un backend hébergé à la maison agrège vos comptes via Powens, et ' +
+          'une app iPhone les consulte en mTLS. Aucun serveur tiers ne détient vos finances.',
       },
       artcraft: {
-        eyebrow: 'Contributions',
+        eyebrow: 'J’y contribue',
         title: 'ArtCraft Crafting Apps',
         intro:
-          'développe les Crafting Apps : des outils créatifs gratuits et open source, chacun écrit de zéro en Rust ' +
-          'pur. Les projets sont les leurs ; je contribue à la suite, app après app.',
+          'développe les Crafting Apps : des outils de création gratuits et open source, tous écrits de zéro en pur ' +
+          'Rust. Les projets sont les leurs ; j’apporte ma pierre, une app après l’autre.',
       },
       homelab: {
-        eyebrow: 'Niveau homelab',
-        title: 'Petit bureau, labo maison',
-        intro: 'Des outils pour le Mac, le NAS et le réseau de la maison, construits avec la même rigueur.',
+        eyebrow: 'Pour la maison',
+        title: 'Bureau et labo à la maison',
+        intro: 'Des outils pour le Mac, le NAS et le réseau de la maison, faits avec la même exigence.',
       },
       deprecated: {
-        eyebrow: 'Obsolète',
-        title: 'Remplacé',
-        intro: 'Gardé pour mémoire ; le travail continue dans les projets ci-dessus.',
+        eyebrow: 'Archives',
+        title: 'Remplacés',
+        intro: 'Conservés pour mémoire : le travail se poursuit dans les projets plus haut.',
       },
     },
     featured: {
-      statement: 'Le harnais derrière mon travail : chaque projet de cette page est construit avec.',
+      statement: 'Le harnais qui encadre tout mon travail : chaque projet de cette page en est issu.',
       brings: 'Ce qu’il apporte',
       view: (name: string) => `Voir ${name} sur GitHub`,
     },
     technologies: 'Technologies',
-    lead: { story: 'L’histoire', figures: 'Chiffres clés', link: 'La réécriture Swift sur GitHub' },
+    lead: { story: 'Les étapes', figures: 'En chiffres', link: 'La réécriture Swift sur GitHub' },
     app: {
       website: 'Site',
       source: 'Code source',
@@ -152,7 +152,7 @@ export const ui = {
       screenshots: (name: string) => `${name} sur l’App Store : captures d’écran`,
       tiles: (name: string) => `${name} : les cartes de l’app`,
     },
-    project: { testflight: 'Rejoindre le TestFlight' },
+    project: { testflight: 'Rejoindre la bêta TestFlight' },
     craft: { contributor: 'Contributeur', inProgress: 'En cours' },
     footerSource: 'Code source sur GitHub',
     stars: (n: number) => (n === 1 ? '1 étoile sur GitHub' : `${n.toLocaleString('fr-FR')} étoiles sur GitHub`),

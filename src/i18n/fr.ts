@@ -11,12 +11,13 @@ export const fr: Record<string, Text> = {
   'François G.': {
     role: 'Group Cloud Center of Excellence Lead & Head of Platform Engineering',
     bio: [
-      'Je construis des plateformes multicloud sur Google Cloud, AWS et Alibaba Cloud, et la plateforme interne ' +
-        'qui permet aux ingénieurs, et désormais à leurs agents IA, de livrer en sécurité à grande échelle.',
-      'Dix ans de SRE à maintenir des systèmes critiques en service, puis à diriger les équipes qui les maintiennent : ' +
-        'une décennie d’équipes internationales en Europe, au Moyen-Orient et en Inde.',
-      'Je mène des transformations qui aboutissent : une cible claire, des résultats mesurables, et des plateformes ' +
-        'que les équipes choisissent vraiment d’utiliser.',
+      'Je conçois des plateformes multicloud sur Google Cloud, AWS et Alibaba Cloud, ainsi que la plateforme ' +
+        'développeurs interne qui permet aux ingénieurs, et désormais à leurs agents IA, de livrer sereinement, à ' +
+        'grande échelle.',
+      'Dix ans de SRE à tenir des systèmes critiques debout, puis à diriger les équipes qui s’en chargent : une ' +
+        'décennie d’équipes internationales, entre l’Europe, le Moyen-Orient et l’Inde.',
+      'Je mène des transformations qui vont au bout : une cible claire, des résultats mesurables, et des plateformes ' +
+        'que les équipes adoptent d’elles-mêmes.',
     ],
     links: [{ label: 'Me contacter' }],
   },
@@ -24,208 +25,212 @@ export const fr: Record<string, Text> = {
   // Agentic engineering (src/data/projects.ts)
   Belayline: {
     description:
-      'Un harnais versionné et ouvert pour développer avec des agents de code : la même méthode, les mêmes ' +
-      'garde-fous, leçons et contrôles dans chaque dépôt, pour tout agent (Claude Code, Codex, Cursor, Gemini CLI, ' +
-      'Copilot, Aider). Le contexte vit dans le dépôt, pas dans l’agent.',
+      'Un harnais ouvert et versionné pour développer avec des agents de code : la même méthode, les mêmes ' +
+      'garde-fous, les mêmes leçons et les mêmes contrôles dans chaque dépôt, quel que soit l’agent (Claude Code, ' +
+      'Codex, Cursor, Gemini CLI, Copilot, Aider). Le contexte vit dans le dépôt, pas dans la tête de l’agent.',
     highlights: [
       'Intention et TDD',
       'Issues → lots → PR',
-      'Revues adverses',
-      'Conformité modulaire',
+      'Revues contradictoires',
+      'Conformité à la carte',
       'FinOps et budget CI',
       'Tableau de bord du flux',
     ],
   },
   'claude-skills': {
     description:
-      'Des skills Claude Code réutilisables dans une seule marketplace de plugins, un plugin par famille : ' +
-      'publication App Store de bout en bout, amorçage de dépôt et SEO, un style maison pour les README, ' +
-      'transmission de secrets et nettoyage de dépôts anciens. Chaque skill vérifié contre la spécification Agent ' +
-      'Skills, avec des évaluations de déclenchement en CI.',
+      'Mes skills Claude Code réutilisables, réunis dans une marketplace de plugins, un plugin par famille : ' +
+      'publier une app sur l’App Store de A à Z, lancer un dépôt et soigner son référencement, appliquer un même ' +
+      'style à tous les README, transmettre des secrets, faire le ménage dans un vieux dépôt. Chaque skill est ' +
+      'contrôlé selon la spécification Agent Skills, et son déclenchement testé en CI.',
   },
   'gcp-inbox-butler': {
     description:
-      'Une boîte à outils Gmail sécurisée pour les agents IA et les humains, sur votre propre client OAuth Google ' +
-      'Cloud : recherche et lecture, pièces jointes, brouillons, libellés et filtres en code, via une bibliothèque, ' +
-      'une CLI ou un serveur MCP. Elle n’envoie et ne supprime jamais rien, garanti par une liste blanche d’endpoints.',
+      'Une boîte à outils Gmail sous garde-fous, pour les agents IA comme pour les humains, sur votre propre client ' +
+      'OAuth Google Cloud : rechercher et lire, récupérer les pièces jointes, rédiger des brouillons, classer par ' +
+      'libellés, gérer les filtres comme du code. Bibliothèque, CLI ou serveur MCP. Elle n’envoie rien et ne ' +
+      'supprime rien : une liste blanche d’appels l’en empêche.',
   },
 
   // iOS apps
   'Swift rewrite': {
     name: 'Réécriture Swift',
-    subtitle: 'L’app du forum hardware.fr, d’une réécriture Swift à HFR β',
-    role: 'Lead, réécriture Swift',
+    subtitle: 'L’app du forum hardware.fr, de la réécriture en Swift jusqu’à HFR β',
+    role: 'Lead de la réécriture',
     description:
-      'Je pilote la réécriture de l’app communautaire du forum HFR (Super HFR+ sur l’App Store) d’Objective-C vers ' +
-      'Swift et SwiftUI natifs, puis je la poursuis avec HFR β, une app à part. Une chaîne CI et sécurité sur chaque ' +
-      'changement (CodeQL, revue des dépendances, détection de secrets, CodeRabbit).',
+      'Je pilote la réécriture de l’app communautaire du forum HFR (Super HFR+ sur l’App Store), de l’Objective-C ' +
+      'vers du Swift et du SwiftUI natifs, et je la prolonge avec HFR β, une app à part entière. Chaque changement ' +
+      'passe par une chaîne CI et sécurité : CodeQL, revue des dépendances, détection de secrets, CodeRabbit.',
     steps: [
       {
-        title: 'Réécriture du moteur, d’Objective-C à Swift',
-        text: 'HFRKit, un moteur sans interface en cinq modules aux frontières imposées, vérifié par des tests ' +
-          'différentiels contre les parseurs historiques.',
+        title: 'Un moteur réécrit d’Objective-C en Swift',
+        text: 'HFRKit : un moteur sans interface, en cinq modules aux frontières strictes, validé par des tests ' +
+          'différentiels face aux parseurs de l’ancienne app.',
       },
       {
-        title: 'Portage 1:1 de l’UI et de l’UX',
-        text: 'Une interface SwiftUI à parité avec l’app historique, proposée à Super HFR+ pour sa prochaine version ' +
-          'native.',
+        title: 'L’UI et l’UX portées à l’identique',
+        text: 'Une interface SwiftUI qui reprend l’ancienne app trait pour trait, proposée à Super HFR+ pour sa ' +
+          'prochaine version native.',
       },
       {
-        title: 'Politique de back-port et de forward-port',
-        text: 'Les deux apps partagent le moteur jusqu’à un point de fork commun. Pas de synchro automatique : chaque ' +
-          'changement du moteur passe d’une app à l’autre volontairement, porté en arrière ou en avant un par un.',
-        link: { label: 'Politique en cours de rédaction' },
+        title: 'Des allers-retours maîtrisés entre les deux apps',
+        text: 'Les deux apps partagent le moteur jusqu’à un point de fork commun. Aucune synchro automatique : une ' +
+          'évolution du moteur ne passe de l’une à l’autre que par choix, portée dans un sens ou dans l’autre, une ' +
+          'à une.',
+        link: { label: 'Règles en cours de rédaction' },
       },
       {
-        title: 'HFR β, une app à part',
-        text: 'Sa propre fiche App Store, pour essayer de nouvelles directions d’UI et d’UX sans toucher à Super HFR+.',
+        title: 'HFR β, une app à part entière',
+        text: 'Sa propre fiche sur l’App Store, pour explorer de nouvelles pistes d’UI et d’UX sans toucher à ' +
+          'Super HFR+.',
       },
     ],
     facts: [
       { value: '~155k', label: 'lignes de Swift, dont plus de la moitié de tests' },
       { value: '5 000+', label: 'tests Swift Testing' },
-      { value: '830+', label: 'de mes pull requests mergées' },
+      { value: '830+', label: 'pull requests à mon nom, mergées' },
       { value: '96 %', label: 'des pull requests mergées du dépôt' },
     ],
     notes: [
-      'Gratuite, non commerciale (PolyForm Noncommercial) et construite par des bénévoles.',
-      'Les jalons M1 (MVP), M2 (lecture et réponse) et M3 (moteur) sont terminés, M4 (version finale, App Store) est ' +
-        'à 95 %.',
+      'Gratuite, non commerciale (PolyForm Noncommercial) et faite par des bénévoles.',
+      'Les jalons M1 (MVP), M2 (lire et répondre) et M3 (moteur) sont bouclés ; M4 (version finale, App Store) en ' +
+        'est à 95 %.',
     ],
   },
   'Crédit Immo': {
-    tagline: 'Un simulateur de crédit immobilier français qui refait le calcul comme votre banque, avant le rendez-vous.',
+    tagline: 'Le simulateur de crédit immobilier qui fait le calcul de votre banque, avant votre rendez-vous.',
     features: [
       'Capacité d’emprunt',
       'Mensualités',
-      'Règle HCSF des 35 %',
+      'Règle des 35 % (HCSF)',
       'Taux d’usure',
-      'VEFA (sur plan)',
+      'Achat sur plan (VEFA)',
       'Salaire brut → net',
       'Rachat de crédit',
     ],
   },
   'HFR β': {
     tagline:
-      'Une app iOS pour le forum HardWare.fr (HFR), réécrite de zéro en Swift et SwiftUI : lire, répondre, messages ' +
-      'privés. Sans publicité, sans pistage, sans statistiques d’usage.',
-    features: ['Swift · SwiftUI', 'Lecteur de sujets', 'Brouillons jamais perdus', 'Messages privés', 'Thèmes et icônes', 'Sans pistage'],
+      'L’app iOS du forum HardWare.fr (HFR), réécrite de zéro en Swift et SwiftUI : lire, répondre, échanger en ' +
+      'messages privés. Ni publicité, ni pistage, ni statistiques d’usage.',
+    features: ['Swift · SwiftUI', 'Lecture des sujets', 'Brouillons jamais perdus', 'Messages privés', 'Thèmes et icônes', 'Aucun pistage'],
   },
   Kadbix: {
-    status: 'Début du développement',
+    status: 'Développement en cours',
     tagline:
-      'Un gestionnaire de mots de passe KeePass gratuit et open source pour iPhone et iPad, Mac ensuite : Swift ' +
-      'natif, KDBX 4.x d’après la spécification officielle, des sauvegardes qui fusionnent au lieu d’écraser. Sans ' +
-      'paywall, sans pistage.',
-    features: ['KDBX 4.1', 'Clean room', 'Sauvegardes sûres', 'Sans pistage', 'MPL-2.0'],
+      'Un gestionnaire de mots de passe KeePass gratuit et open source pour iPhone et iPad, puis Mac : du Swift ' +
+      'natif, le format KDBX 4.x implémenté d’après sa spécification officielle, et des enregistrements qui ' +
+      'fusionnent au lieu d’écraser. Pas d’abonnement, pas de pistage.',
+    features: ['KDBX 4.1', 'Clean room', 'Enregistrements sûrs', 'Aucun pistage', 'MPL-2.0'],
   },
 
   // Enterprise grade
   'Apigee X Explorer': {
     status: 'Pré-alpha',
     description:
-      'Explorer, auditer et nettoyer une plateforme Apigee X à grande échelle : une matrice de chaque proxy à travers ' +
-      'les environnements, l’écart avec votre infrastructure as code, et les endpoints que plus personne n’appelle. ' +
-      'En lecture seule sur Apigee.',
+      'Explorer, auditer et assainir une plateforme Apigee X à grande échelle : tous les proxies dans une seule ' +
+      'matrice, environnement par environnement, les écarts avec votre infrastructure as code, et les endpoints que ' +
+      'plus personne n’appelle. En lecture seule sur Apigee.',
   },
   'GCA License Manager': {
     status: 'Pré-alpha',
     description:
-      'Les licences nominatives Gemini Code Assist à grande échelle : demandes en libre-service vérifiées contre ' +
-      'votre annuaire, une liste d’attente équitable, renouvellements de commande rapprochés avec Google, ' +
-      'récupération des sièges inactifs, vues d’audit et FinOps. Mode fantôme d’abord.',
+      'Gérer à grande échelle les licences nominatives Gemini Code Assist : demandes en libre-service contrôlées ' +
+      'dans votre annuaire, liste d’attente équitable, renouvellements de commande rapprochés de Google, sièges ' +
+      'inactifs récupérés, vues d’audit et FinOps. Démarrage en mode observation.',
   },
   'Looker Core Admin': {
     status: 'Pré-alpha',
     description:
-      'Gouverner les accès et les sièges Looker (Google Cloud core) : libre-service via le Scaffolder, les Google ' +
-      'Groups comme seul plan d’accès, plafonds de sièges avec liste d’attente FIFO, sièges inactifs récupérés avec ' +
-      'préavis, dérive et coût par équipe.',
+      'Gouverner les accès et les sièges Looker (Google Cloud core) : libre-service via le Scaffolder, accès gérés ' +
+      'uniquement par Google Groups, plafonds de sièges avec file d’attente, sièges inactifs récupérés après ' +
+      'préavis, écarts et coûts par équipe.',
   },
   'API Allowlist': {
     status: 'Prévu',
     description:
-      'Libre-service GitOps gouverné des API Google Cloud : un catalogue de liste blanche (autorisée, restreinte, ' +
-      'interdite, verrouillée), un tableau de bord par projet, les changements en merge request revue vers ' +
-      'Terraform, exceptions, détection de dérive et audit.',
+      'Activer les API Google Cloud en libre-service, mais dans les règles, via GitOps : un catalogue d’API ' +
+      'autorisées, restreintes, interdites ou verrouillées, un tableau de bord par projet, chaque changement en ' +
+      'merge request relue vers Terraform, avec dérogations, détection des écarts et audit.',
   },
   'Spend Protection': {
     status: 'Prévu',
     description:
-      'Le FinOps Google Cloud depuis Backstage : budgets de projet en libre-service, alertes de rythme et de ' +
-      'croissance rapide depuis l’export de facturation BigQuery, et plafonds de dépense réversibles avec ' +
-      'garde-fous, audit et mode fantôme.',
+      'Le FinOps Google Cloud depuis Backstage : budgets de projet en libre-service, alertes de dérapage et de ' +
+      'croissance brutale tirées de l’export de facturation BigQuery, et plafonds de dépense réversibles, avec ' +
+      'garde-fous, audit et mode observation.',
   },
   'GCP Core': {
     status: 'Prévu',
     description:
-      'La fondation commune de la suite : authentification ADC et Workload Identity, qui peut lire ou configurer ' +
-      'quel projet Google Cloud, intégrations ITSM et GitOps, annuaire, notifications, écritures fantômes, audit et ' +
-      'un kit React.',
+      'Le socle commun de la suite : authentification ADC et Workload Identity, qui a le droit de lire ou de ' +
+      'configurer quel projet Google Cloud, intégrations ITSM et GitOps, annuaire, notifications, écritures en mode ' +
+      'observation, audit et kit React.',
   },
 
   // Wealth Manager SH
   'Self-hosted backend': {
     name: 'Backend auto-hébergé',
     description:
-      'L’agrégation bancaire sur votre propre matériel : un conteneur Docker que vous faites tourner chez vous avec ' +
-      'votre propre clé Powens. Il reçoit les webhooks Powens signés HMAC, garde comptes, transactions et ' +
-      'placements dans SQLite, et les sert en mTLS à l’app iPhone. Les secrets ne quittent jamais votre machine.',
+      'L’agrégation bancaire chez vous, sur votre matériel : un seul conteneur Docker, avec votre propre clé ' +
+      'Powens. Il reçoit les webhooks Powens signés HMAC, conserve comptes, opérations et placements dans SQLite, ' +
+      'et les sert en mTLS à l’app iPhone. Vos secrets ne quittent jamais votre machine.',
   },
   'iPhone app': {
     name: 'App iPhone',
     description:
-      'Client léger SwiftUI du backend auto-hébergé : certificat client mTLS, aucun secret bancaire sur le ' +
-      'téléphone.',
+      'Le client SwiftUI, léger, du backend auto-hébergé : un certificat client mTLS, et aucun secret bancaire sur ' +
+      'le téléphone.',
   },
 
   // ArtCraft
   LightCraft: {
     contribution: '18 PR mergées, plus de 100 commits',
     description:
-      'Photothèque et développeur raw : une chambre noire complète dans une app native, chaque réglage non ' +
-      'destructif. macOS, Windows, Linux et web.',
+      'Photothèque et développement raw : une chambre noire complète dans une app native, où chaque réglage reste ' +
+      'non destructif. macOS, Windows, Linux et web.',
   },
   PdfCraft: {
-    contribution: 'J’y travaille en ce moment',
+    contribution: 'Mon chantier du moment',
     description:
-      'Lecteur et éditeur PDF : rendu fidèle des écritures du monde et de la transparence, des enregistrements qui ' +
-      'ne perdent jamais les octets d’origine, sans compte et sans télémétrie.',
+      'Lire et modifier des PDF : un rendu fidèle de toutes les écritures et des transparences, des enregistrements ' +
+      'qui préservent toujours le fichier d’origine, sans compte ni télémétrie.',
   },
 
   // Homelab grade
   'SoHo Monitor': {
     tagline:
-      'Un moniteur natif dans la barre des menus pour un petit bureau : occupation disque selon vos propres ' +
-      'catégories, CPU et mémoire en direct, et l’usage de votre forfait Claude, sur un panneau Liquid Glass.',
-    features: ['Disque par catégorie', 'CPU et mémoire', 'Usage Claude', 'Config YAML', 'macOS 26'],
+      'Un moniteur natif dans la barre des menus, pensé pour un petit bureau : l’espace disque selon vos propres ' +
+      'catégories, le CPU et la mémoire en direct, et la consommation de votre forfait Claude, sur un panneau ' +
+      'Liquid Glass.',
+    features: ['Disque par catégorie', 'CPU et mémoire', 'Conso Claude', 'Config en YAML', 'macOS 26'],
   },
   'seed-box': {
     description:
-      'Plan de contrôle de seedbox pour qBittorrent, cross-seed et Prowlarr : vérifier que votre bibliothèque est ' +
-      'partagée sur chaque tracker, puis corriger doublons, correspondances ratées et torrents arrêtés en un clic. ' +
-      'Un seul conteneur.',
+      'Le poste de pilotage d’une seedbox qBittorrent, cross-seed et Prowlarr : vérifier que toute votre ' +
+      'bibliothèque est bien partagée sur chaque tracker, puis régler en un clic doublons, correspondances ratées ' +
+      'et torrents à l’arrêt. Un seul conteneur.',
   },
   'SoHo-agent-relay': {
     description:
-      'Un agent Claude Code toujours actif sur un vieux NAS, piloté depuis votre téléphone : un conteneur durci avec ' +
-      'garde-fous (hooks de politique, GitHub en PR uniquement, API réseau surtout en lecture) qui demande avant ' +
-      'toute action risquée.',
+      'Un agent Claude Code qui veille en permanence sur un vieux NAS, piloté depuis votre téléphone : un conteneur ' +
+      'durci et encadré (hooks de contrôle, GitHub uniquement par PR, API réseau surtout en lecture), qui demande ' +
+      'votre accord avant toute action risquée.',
   },
   'activity-cheatmap': {
     description:
-      'Dessiner du pixel art, des dégradés et du texte sur votre graphe de contributions GitHub avec des commits ' +
+      'Dessiner du pixel art, des dégradés ou du texte sur votre graphe de contributions GitHub à coups de commits ' +
       'antidatés, depuis une CLI interactive avec aperçu en direct.',
   },
 
   // Deprecated
   'GCA License Portal': {
-    status: 'Obsolète',
+    status: 'Abandonné',
     description:
-      'Licences Gemini Code Assist en libre-service pour une organisation Google Cloud : les employés éligibles ' +
-      'obtiennent un siège en quelques secondes, les sièges inutilisés retournent au pool, les administrateurs ' +
-      'gardent le contrôle, Google reste la source de vérité.',
-    next: 'Remplacé par GCA License Manager, le même parcours sous forme de plugin Backstage.',
+      'Des licences Gemini Code Assist en libre-service pour une organisation Google Cloud : un employé éligible ' +
+      'obtient son siège en quelques secondes, les sièges inutilisés retournent dans le pot commun, les ' +
+      'administrateurs gardent la main et Google reste la référence.',
+    next: 'Remplacé par GCA License Manager : le même parcours, sous forme de plugin Backstage.',
   },
 };
 
