@@ -177,7 +177,9 @@ export const agentic: Project[] = [
 // Steps: README « Why » and ADR 0016/0017 of francoisgn/ios-app_swift_HFR (fork from dev-swift at tag `fork-base`,
 // 2026-12-11; « its own app, not a 1:1 port »). Step 3: no automatic sync, ports one by one (maintainer,
 // 2026-12-19); the ADR that writes the policy down is francoisgn/ios-app_swift_HFR#1097, not merged yet.
-// Visual: docs/assets/hero.jpg of dev-swift at 3f0d65cb (README hero, #1380, 2026-11-27), 1600 px wide WebP.
+// Visual: a collage (design/hfr-collage/index.html, rendered with Playwright at 2x, 1600 px WebP) of the SwiftHFR
+// hero (ezzz/HFRnow docs/assets/hero.jpg at 3f0d65cb, #1380) and the HFR β GitHub social preview of
+// francoisgn/ios-app_swift_HFR (repository-images.githubusercontent.com/1491461120/…, downloaded 2026-12-20).
 export const swiftHfr: Lead = {
   name: 'SwiftHFR',
   subtitle: 'The hardware.fr forum app, from a Swift rewrite to HFR β',
@@ -223,9 +225,10 @@ export const swiftHfr: Lead = {
   ],
   tech: ['Swift', 'SwiftUI', 'Swift Testing', 'iOS'],
   visual: {
-    src: '/projects/swifthfr.webp',
-    alt: 'SwiftHFR, "Same forum. Now native on iOS.": an iPhone lying on a printed page of the hardware.fr forum ' +
-      'shows the same categories as a native iOS list.',
+    src: '/projects/hfr-collage.webp',
+    alt: 'Two tilted cards on HFR orange. 1, The Swift rewrite, Super HFR+ (ezzz/HFRnow): "SwiftHFR, Same forum. ' +
+      'Now native on iOS.", an iPhone on a printed forum page. 2, HFR β, my app, where I maintain the engine: the ' +
+      'golden H icon, "Un forum de 1997. Une app prête pour 2027." (A forum from 1997. An app ready for 2027.)',
     width: 1600,
     height: 800,
   },
