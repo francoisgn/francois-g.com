@@ -118,8 +118,9 @@ export const belayline: Harness = {
 // Agentic engineering, under the harness: the Claude Code skills registry and the guarded Gmail toolkit (issue #47,
 // maintainer 2026-12-19). claude-skills: README and description at 146cb06 (2026-12-19), MIT, five plugins.
 // gcp-inbox-butler: README at 5ab503c (2026-12-19), Apache-2.0, "Status: v0.1 complete, not yet used on a real
-// mailbox" (hence "Alpha"), MCP server with 14 tools. Visuals: each repository's docs/assets/social-preview.png at
-// those commits, WebP.
+// mailbox" (hence "Alpha"), MCP server with 14 tools. Visuals: claude-skills' docs/assets/social-preview.png at
+// 146cb06; gcp-inbox-butler's GitHub social preview (repository settings, repository-images.githubusercontent.com/
+// 1502122072/…), downloaded 2026-12-20, newer than its docs/assets/social-preview.png. WebP.
 export const agentic: Project[] = [
   {
     name: 'claude-skills',
@@ -149,8 +150,9 @@ export const agentic: Project[] = [
     status: 'Alpha',
     visual: {
       src: '/projects/gcp-inbox-butler.webp',
-      alt: 'gcp-inbox-butler in a terminal window: a pixel envelope with a bow tie answers "send? never" and reaches ' +
-        'search, attachments, drafts, labels and filters as code; guard-check refuses POST messages/send.',
+      alt: 'gcp-inbox-butler in a terminal window: a pixel butler sweeping envelopes answers "delete? never" next to ' +
+        'a shelf of labelled trays (bills, travel, work, family, receipts, later); guard-check refuses POST ' +
+        'messages/send.',
       width: 1280,
       height: 640,
     },
