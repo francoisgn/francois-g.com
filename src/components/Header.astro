@@ -1,14 +1,26 @@
 ---
-// Hero: avatar (photo or initials), name, role, short bio (one paragraph per line), profile links. Links without a URL are not rendered.
+// Hero: language switch (flags, top right), avatar (photo or initials), name, role, short bio (one paragraph per line), profile links. Links without a URL are not rendered.
 import GlassCard from './GlassCard.astro';
 import Icon from './Icon.astro';
-import { profile } from '../data/profile';
+import LangSwitch from './LangSwitch.astro';
+import { profile as profileEn } from '../data/profile';
 import { cv } from '../data/cv';
+import { ui, type Lang } from '../i18n/ui';
+import { localize } from '../i18n/fr';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const t = ui[lang];
+const profile = localize(profileEn, lang);
 
 const links = profile.links.filter((l): l is typeof l & { href: string } => Boolean(l.href));
 ---
 <header class="hero">
   <GlassCard class="hero-card">
+    <LangSwitch lang={lang} />
     <div class:list={['avatar', { photo: profile.photo }]}>
       {profile.photo ? (
         <img
@@ -30,14 +42,14 @@ const links = profile.links.filter((l): l is typeof l & { href: string } => Bool
       <div class="bio">
         {profile.bio.map((line) => <p>{line}</p>)}
       </div>
-      <nav aria-label="Profiles">
+      <nav aria-label={t.profiles}>
         <ul class="links">
           {links.map((l) => (
             <li>
               <a class:list={['pill', { primary: l.primary }]} href={l.href} rel="me noopener" target="_blank">
                 <Icon name={l.icon} />
                 <span>{l.label}</span>
-                <span class="visually-hidden">(opens in a new tab)</span>
+                <span class="visually-hidden">{t.newTab}</span>
               </a>
             </li>
           ))}
@@ -45,14 +57,14 @@ const links = profile.links.filter((l): l is typeof l & { href: string } => Bool
       </nav>
     </div>
   </GlassCard>
-  <nav class="sections" aria-label="Sections">
-    <a href="#harness">Harness</a>
-    <a href="#enterprise">Enterprise</a>
-    <a href="#ios">iOS apps</a>
-    <a href="#wealth">Wealth</a>
-    <a href="#artcraft">ArtCraft</a>
-    <a href="#homelab">Homelab</a>
-    {cv.linkedFromHome && <a href="/cv/">CV</a>}
+  <nav class="sections" aria-label={t.sectionsNav}>
+    <a href="#harness">{t.nav.harness}</a>
+    <a href="#enterprise">{t.nav.enterprise}</a>
+    <a href="#ios">{t.nav.ios}</a>
+    <a href="#wealth">{t.nav.wealth}</a>
+    <a href="#artcraft">{t.nav.artcraft}</a>
+    <a href="#homelab">{t.nav.homelab}</a>
+    {cv.linkedFromHome && <a href="/cv/" hreflang="en">{t.nav.cv}</a>}
   </nav>
 </header>
 
