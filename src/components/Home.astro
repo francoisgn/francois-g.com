@@ -1,7 +1,7 @@
 ---
 // The home page, in English (/) or French (/fr/): header, then the projects by category: agentic engineering (the
 // harness featured, then the skills registry and the Gmail toolkit), enterprise grade (the GCP Backstage Plugins
-// suite), iOS apps (SwiftHFR led, Crédit Immo, HFR β, Kadbix), Wealth Manager SH (self-hosted Powens backend and its
+// suite), iOS apps (SwiftHFR led, which also tells HFR β, then Crédit Immo and Kadbix), Wealth Manager SH (self-hosted Powens backend and its
 // iPhone app), the ArtCraft Crafting Apps contributed to, homelab grade, then what is deprecated; footer. Content
 // comes from src/data/, interface text from src/i18n/ui.ts, French data text from src/i18n/fr.ts.
 import Layout from '../layouts/Layout.astro';
@@ -36,8 +36,9 @@ const [agentic, enterprise, wealth, homelab, deprecated, apps] = [
 
 const isPublic = (p: (typeof wealth)[number]): p is Project => !p.private && Boolean(p.repo);
 const stars = await starsFor([belayline, craft, ...[...agentic, ...enterprise, ...wealth, ...homelab, ...deprecated].filter(isPublic)]);
-const iosApps = apps.filter((a) => a.category === 'ios');
-const homelabApps = apps.filter((a) => a.category === 'homelab');
+const onHome = apps.filter((a) => !a.hiddenFromHome);
+const iosApps = onHome.filter((a) => a.category === 'ios');
+const homelabApps = onHome.filter((a) => a.category === 'homelab');
 const s = t.sections;
 ---
 <Layout title={t.title} description={t.description} lang={lang} alternates={homePath}>
