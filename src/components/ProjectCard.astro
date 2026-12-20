@@ -1,4 +1,5 @@
 ---
+import { ui, type Lang } from '../i18n/ui';
 // Own project: optional image, name (links to the repository; the whole card is the target), maturity chip, stars when
 // known and above zero, description, technology chips, what comes next, an optional "Join the TestFlight" button. A
 // private project has no link and no stars: its chip and last line come from `project.private` (e.g. "Open source
@@ -13,9 +14,11 @@ import type { PrivateProject, Project } from '../data/projects';
 interface Props {
   project: Project | PrivateProject;
   stars?: number;
+  lang?: Lang;
 }
 
-const { project, stars } = Astro.props;
+const { project, stars, lang = 'en' } = Astro.props;
+const t = ui[lang];
 const url = `https://github.com/${project.repo}`;
 const id = `project-${(project.repo ?? project.name).replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`;
 const chip = project.private?.chip ?? project.status;
@@ -27,23 +30,23 @@ const chip = project.private?.chip ?? project.status;
       {project.private ? project.name : (
         <a class="stretched" href={url} target="_blank" rel="noopener">
           {project.name}
-          <span class="visually-hidden">on GitHub (opens in a new tab)</span>
+          <span class="visually-hidden">{t.onGitHubNewTab}</span>
         </a>
       )}
     </h3>
     {chip && <Chip label={chip} variant="accent" />}
-    {!project.private && <Stars count={stars} />}
+    {!project.private && <Stars count={stars} lang={lang} />}
   </div>
   <p class="desc">{project.description}</p>
-  <ul class="tech" aria-label="Technologies">
+  <ul class="tech" aria-label={t.technologies}>
     {project.tech.map((t) => <li><Chip label={t} variant="tech" /></li>)}
   </ul>
   {project.next && <p class="next">{project.next}</p>}
   {project.testflight && (
     <a class="testflight" href={project.testflight} target="_blank" rel="noopener">
-      <span>Join the TestFlight</span>
+      <span>{t.project.testflight}</span>
       <Icon name="arrow" size={14} />
-      <span class="visually-hidden">(opens in a new tab)</span>
+      <span class="visually-hidden">{t.newTab}</span>
     </a>
   )}
   {project.private ? (

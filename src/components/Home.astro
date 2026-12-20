@@ -1,0 +1,158 @@
+---
+// The home page, in English (/) or French (/fr/): header, then the projects by category: agentic engineering (the
+// harness featured, then the skills registry and the Gmail toolkit), enterprise grade (the GCP Backstage Plugins
+// suite), iOS apps (SwiftHFR led, Crédit Immo, HFR β, Kadbix), Wealth Manager SH (self-hosted Powens backend and its
+// iPhone app), the ArtCraft Crafting Apps contributed to, homelab grade, then what is deprecated; footer. Content
+// comes from src/data/, interface text from src/i18n/ui.ts, French data text from src/i18n/fr.ts.
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import FeaturedCard from './FeaturedCard.astro';
+import LeadCard from './LeadCard.astro';
+import CraftCard from './CraftCard.astro';
+import AppCard from './AppCard.astro';
+import ProjectCard from './ProjectCard.astro';
+import Stars from './Stars.astro';
+import { apps as allApps } from '../data/apps';
+import * as data from '../data/projects';
+import type { Project } from '../data/projects';
+import { starsFor } from '../lib/stars';
+import { homePath, ui, type Lang } from '../i18n/ui';
+import { localize } from '../i18n/fr';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const L = <T extends { name: string }>(items: T[]) => items.map((i) => localize(i, lang));
+const belayline = localize(data.belayline, lang);
+const swiftHfr = localize(data.swiftHfr, lang);
+const craft = { ...data.craft, apps: L(data.craft.apps) };
+const [agentic, enterprise, wealth, homelab, deprecated, apps] = [
+  L(data.agentic), L(data.enterprise), L(data.wealth), L(data.homelab), L(data.deprecated), L(allApps),
+];
+
+const isPublic = (p: (typeof wealth)[number]): p is Project => !p.private && Boolean(p.repo);
+const stars = await starsFor([belayline, craft, ...[...agentic, ...enterprise, ...wealth, ...homelab, ...deprecated].filter(isPublic)]);
+const iosApps = apps.filter((a) => a.category === 'ios');
+const homelabApps = apps.filter((a) => a.category === 'homelab');
+const s = t.sections;
+---
+<Layout title={t.title} description={t.description} lang={lang} alternates={homePath}>
+  <Header lang={lang} />
+  <main id="main">
+    <section id="harness" aria-labelledby="harness-title">
+      <p class="eyebrow">{s.harness.eyebrow}</p>
+      <h2 id="harness-title">{s.harness.title}</h2>
+      <div class="stack">
+        <FeaturedCard harness={belayline} stars={stars.get(belayline.repo)} lang={lang} />
+        <div class="grid two">
+          {agentic.map((p) => <ProjectCard project={p} stars={stars.get(p.repo)} lang={lang} />)}
+        </div>
+      </div>
+    </section>
+
+    <section id="enterprise" aria-labelledby="enterprise-title">
+      <p class="eyebrow">{s.enterprise.eyebrow}</p>
+      <h2 id="enterprise-title">{s.enterprise.title}</h2>
+      <p class="intro">
+        {s.enterprise.introBefore} <a href="https://github.com/gcp-backstage-plugins" target="_blank" rel="noopener">{s.enterprise.introLink}<span
+        class="visually-hidden"> {t.newTab}</span></a> {s.enterprise.introAfter}
+      </p>
+      <div class="grid">
+        {enterprise.map((p) => <ProjectCard project={p} stars={stars.get(p.repo)} lang={lang} />)}
+      </div>
+    </section>
+
+    <section id="ios" aria-labelledby="ios-title">
+      <p class="eyebrow">{s.ios.eyebrow}</p>
+      <h2 id="ios-title">{s.ios.title}</h2>
+      <div class="stack">
+        <LeadCard lead={swiftHfr} lang={lang} />
+        {iosApps.map((app) => <AppCard app={app} wide lang={lang} />)}
+      </div>
+    </section>
+
+    <section id="wealth" aria-labelledby="wealth-title">
+      <p class="eyebrow">{s.wealth.eyebrow}</p>
+      <h2 id="wealth-title">{s.wealth.title}</h2>
+      <p class="intro">
+        {s.wealth.intro}
+      </p>
+      <div class="grid two">
+        {wealth.map((p) => <ProjectCard project={p} stars={p.repo ? stars.get(p.repo) : undefined} lang={lang} />)}
+      </div>
+    </section>
+
+    <section id="artcraft" aria-labelledby="artcraft-title">
+      <p class="eyebrow">{s.artcraft.eyebrow}</p>
+      <h2 id="artcraft-title">{s.artcraft.title}</h2>
+      <p class="intro">
+        <a href={craft.site} target="_blank" rel="noopener">{craft.name}<span class="visually-hidden"> {t.newTab}</span></a>
+        <Stars count={stars.get(craft.repo)} compact lang={lang} />
+        {s.artcraft.intro}
+      </p>
+      <div class="grid two">
+        {craft.apps.map((a) => <CraftCard app={a} lang={lang} />)}
+      </div>
+    </section>
+
+    <section id="homelab" aria-labelledby="homelab-title">
+      <p class="eyebrow">{s.homelab.eyebrow}</p>
+      <h2 id="homelab-title">{s.homelab.title}</h2>
+      <p class="intro">{s.homelab.intro}</p>
+      <div class="stack">
+        {homelabApps.map((app) => <AppCard app={app} wide lang={lang} />)}
+        <div class="grid">
+          {homelab.map((p) => <ProjectCard project={p} stars={stars.get(p.repo)} lang={lang} />)}
+        </div>
+      </div>
+    </section>
+
+    <section id="deprecated" aria-labelledby="deprecated-title">
+      <p class="eyebrow">{s.deprecated.eyebrow}</p>
+      <h2 id="deprecated-title">{s.deprecated.title}</h2>
+      <p class="intro">{s.deprecated.intro}</p>
+      <div class="grid">
+        {deprecated.map((p) => <ProjectCard project={p} stars={stars.get(p.repo)} lang={lang} />)}
+      </div>
+    </section>
+  </main>
+  <Footer lang={lang} />
+</Layout>
+
+<style>
+  main { display: grid; gap: 56px; padding: 40px 0 56px; }
+
+  section { scroll-margin-top: 24px; min-width: 0; }
+
+  .eyebrow { margin-left: 6px; }
+
+  h2 {
+    margin: 0 0 18px 6px;
+    font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2rem);
+    font-weight: 700;
+  }
+
+  .intro {
+    margin: -6px 6px 20px;
+    max-width: 75ch;
+    color: var(--text-2);
+  }
+
+  .intro a { font-weight: 600; }
+
+  .intro :global(.stars) { display: inline-flex; margin: 0 4px 0 2px; vertical-align: -1px; }
+
+  .stack { display: grid; gap: 20px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 20px;
+  }
+
+  .grid.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+</style>

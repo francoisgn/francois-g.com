@@ -6,12 +6,15 @@ import Chip from './Chip.astro';
 import Icon from './Icon.astro';
 import Shot from './Shot.astro';
 import type { Lead } from '../data/projects';
+import { ui, type Lang } from '../i18n/ui';
 
 interface Props {
   lead: Lead;
+  lang?: Lang;
 }
 
-const { lead } = Astro.props;
+const { lead, lang = 'en' } = Astro.props;
+const t = ui[lang];
 const id = `lead-${lead.name.toLowerCase()}`;
 ---
 <GlassCard as="article" class="lead-card" aria-labelledby={id}>
@@ -24,7 +27,7 @@ const id = `lead-${lead.name.toLowerCase()}`;
     <p class="subtitle">{lead.subtitle}</p>
     <p class="desc">{lead.description}</p>
     {lead.steps && (
-      <ol class="steps" aria-label="The story">
+      <ol class="steps" aria-label={t.lead.story}>
         {lead.steps.map((st) => (
           <li>
             <strong>{st.title}</strong>
@@ -36,7 +39,7 @@ const id = `lead-${lead.name.toLowerCase()}`;
                   {st.link.href.startsWith('/') ? (
                     <a href={st.link.href}>{st.link.label}</a>
                   ) : (
-                    <a href={st.link.href} target="_blank" rel="noopener">{st.link.label}<span class="visually-hidden"> (opens in a new tab)</span></a>
+                    <a href={st.link.href} target="_blank" rel="noopener">{st.link.label}<span class="visually-hidden"> {t.newTab}</span></a>
                   )}
                 </>
               )}
@@ -45,7 +48,7 @@ const id = `lead-${lead.name.toLowerCase()}`;
         ))}
       </ol>
     )}
-    <ul class="facts" aria-label="Key figures">
+    <ul class="facts" aria-label={t.lead.figures}>
       {lead.facts.map((f) => (
         <li class="fact">
           <strong>{f.value}</strong>
@@ -56,14 +59,14 @@ const id = `lead-${lead.name.toLowerCase()}`;
     <ul class="notes">
       {lead.notes.map((n) => <li>{n}</li>)}
     </ul>
-    <ul class="chips" aria-label="Technologies">
+    <ul class="chips" aria-label={t.technologies}>
       {lead.tech.map((t) => <li><Chip label={t} variant="tech" /></li>)}
     </ul>
     <p class="actions">
       <a class="btn" href={lead.href} target="_blank" rel="noopener">
         <Icon name="branch" />
-        <span>Swift rewrite on GitHub</span>
-        <span class="visually-hidden">(opens in a new tab)</span>
+        <span>{t.lead.link}</span>
+        <span class="visually-hidden">{t.newTab}</span>
       </a>
     </p>
   </div>

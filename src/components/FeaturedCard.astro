@@ -7,13 +7,16 @@ import Icon from './Icon.astro';
 import Shot from './Shot.astro';
 import Stars from './Stars.astro';
 import type { Harness } from '../data/projects';
+import { ui, type Lang } from '../i18n/ui';
 
 interface Props {
   harness: Harness;
   stars?: number;
+  lang?: Lang;
 }
 
-const { harness, stars } = Astro.props;
+const { harness, stars, lang = 'en' } = Astro.props;
+const t = ui[lang];
 const url = `https://github.com/${harness.repo}`;
 ---
 <GlassCard as="article" class="featured-card" aria-labelledby="featured-name">
@@ -21,23 +24,21 @@ const url = `https://github.com/${harness.repo}`;
   <div class="body">
     <div class="title-row">
       <h3 id="featured-name">{harness.name}</h3>
-      <Stars count={stars} />
+      <Stars count={stars} lang={lang} />
     </div>
-    <p class="statement">
-      The harness behind my work: every project on this page is built with it.
-    </p>
+    <p class="statement">{t.featured.statement}</p>
     <p class="desc">{harness.description}</p>
-    <ul class="chips" aria-label="What it brings">
+    <ul class="chips" aria-label={t.featured.brings}>
       {harness.highlights.map((h) => <li><Chip label={h} variant="accent" /></li>)}
     </ul>
-    <ul class="chips" aria-label="Technologies">
+    <ul class="chips" aria-label={t.technologies}>
       {harness.tech.map((t) => <li><Chip label={t} variant="tech" /></li>)}
     </ul>
     <p class="actions">
       <a class="btn" href={url} target="_blank" rel="noopener">
         <Icon name="github" />
-        <span>View {harness.name} on GitHub</span>
-        <span class="visually-hidden">(opens in a new tab)</span>
+        <span>{t.featured.view(harness.name)}</span>
+        <span class="visually-hidden">{t.newTab}</span>
       </a>
     </p>
   </div>
