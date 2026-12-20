@@ -51,7 +51,8 @@ export const fr: Record<string, Text> = {
   },
 
   // iOS apps
-  SwiftHFR: {
+  'Swift rewrite': {
+    name: 'Réécriture Swift',
     subtitle: 'L’app du forum hardware.fr, d’une réécriture Swift à HFR β',
     role: 'Lead, réécriture Swift',
     description:
