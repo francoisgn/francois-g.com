@@ -181,7 +181,8 @@ export const agentic: Project[] = [
 // hero (ezzz/HFRnow docs/assets/hero.jpg at 3f0d65cb, #1380) and the HFR β GitHub social preview of
 // francoisgn/ios-app_swift_HFR (repository-images.githubusercontent.com/1491461120/…, downloaded 2026-12-20).
 export const swiftHfr: Lead = {
-  name: 'SwiftHFR',
+  // Card title (maintainer, 2026-12-20); SwiftHFR stays the name of the code and of the visual.
+  name: 'Swift rewrite',
   subtitle: 'The hardware.fr forum app, from a Swift rewrite to HFR β',
   role: 'Lead, Swift rewrite',
   repo: 'ezzz/HFRnow',
