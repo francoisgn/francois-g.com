@@ -27,7 +27,7 @@ export interface App {
   /** Not shown as a card on the home page (its story is told elsewhere there); its own pages still use the entry. */
   hiddenFromHome?: boolean;
   platform: string;
-  /** Maturity shown as a chip next to the platform (e.g. "Early development"); unset = released. */
+  /** Maturity shown as a chip next to the platform (e.g. "Early development"); unset = no chip. */
   status?: string;
   tagline: string;
   features: string[];

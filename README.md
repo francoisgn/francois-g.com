@@ -93,7 +93,7 @@ The files behind each part:
 | `scripts/cv-pdf.sh` | Renders `/cv/` to `public/cv/francois-guillon-cv.pdf` (A4, headless Chrome); `--check` (pre-commit, CI) fails when the PDF is older than its inputs |
 | `src/lib/stars.ts` | GitHub stars fetched at build time; any API error keeps the static fallback |
 | `public/` | Static files: `CNAME` (custom domain), favicon, touch icon, `og.png`, app icons, App Store renders and app tiles (`apps/`), project images (`projects/`, WebP) |
-| `docs/screenshots/` | Top of the home page, desktop and mobile, light and dark; the CV page (`cv-*.jpg`); the Crédit Immo pages (`credit-immo-*.jpg`); the HFR β pages and home card (`hfr-*.jpg`); the apps section (`apps-*.jpg`) |
+| `docs/screenshots/` | Top of the home page, desktop and mobile, light and dark; the CV page (`cv-*.jpg`); the Crédit Immo pages (`credit-immo-*.jpg`); the HFR β pages (`hfr-*.jpg`); the apps section (`apps-*.jpg`) |
 | `Dockerfile`, `compose.yaml` | Dev and test container (`docker compose up dev`) |
 | `.github/workflows/ci.yml` | pre-commit, `astro check`, build, gitleaks; deploy to Pages from `main` |
 | `.github/workflows/credit-immo-relay.yml`, `scripts/credit-immo-relay.sh` | Copies each Crédit Immo support issue to the app's private repository ([below](#crédit-immo-support-issues)); tests: `scripts/tests/credit-immo-relay.test.sh` (stubbed `gh`, pre-commit) |
