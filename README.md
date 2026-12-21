@@ -21,7 +21,7 @@
 <p align="center">
   <a href="package.json"><img alt="Astro 7" src="https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&amp;logoColor=white"></a>
   <a href="tsconfig.json"><img alt="TypeScript strict" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&amp;logoColor=white"></a>
-  <a href=".nvmrc"><img alt="Node 24 LTS" src="https://img.shields.io/badge/Node-24_LTS-5FA04E?logo=nodedotjs&amp;logoColor=white"></a>
+  <a href=".nvmrc"><img alt="Node 26 LTS" src="https://img.shields.io/badge/Node-26_LTS-5FA04E?logo=nodedotjs&amp;logoColor=white"></a>
   <a href="public/CNAME"><img alt="GitHub Pages custom domain" src="https://img.shields.io/badge/GitHub_Pages-custom_domain-222222?logo=githubpages&amp;logoColor=white"></a>
   <a href="https://github.com/francoisgn/francois-g.com/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/francoisgn/francois-g.com/actions/workflows/ci.yml/badge.svg"></a>
   <a href=".pre-commit-config.yaml"><img alt="pre-commit" src="https://img.shields.io/badge/pre--commit-gitleaks_·_actionlint_·_hadolint-FAB040?logo=precommit&amp;logoColor=white"></a>
@@ -124,7 +124,7 @@ The job never fails: without the secret it prints a notice; with an expired or r
 
 ## Quick start
 
-With Node 24+ (`.nvmrc`):
+With Node 26 (`.nvmrc`; 24 or later works):
 
 ```sh
 npm ci
