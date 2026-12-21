@@ -2,7 +2,7 @@
 
 ![Astro 7](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
-![Node 24 LTS](https://img.shields.io/badge/Node-24_LTS-5FA04E?logo=nodedotjs&logoColor=white)
+![Node 26 LTS](https://img.shields.io/badge/Node-26_LTS-5FA04E?logo=nodedotjs&logoColor=white)
 ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-custom_domain-222222?logo=githubpages&logoColor=white)
 ![Docker compose](https://img.shields.io/badge/dev-Docker_compose-2496ED?logo=docker&logoColor=white)
 [![CI](https://github.com/francoisgn/francois-g.com/actions/workflows/ci.yml/badge.svg)](https://github.com/francoisgn/francois-g.com/actions/workflows/ci.yml)
@@ -102,7 +102,7 @@ The job never fails: without the secret it prints a notice; with an expired or r
 
 ## Quick start
 
-With Node 24+ (`.nvmrc`):
+With Node 26 (`.nvmrc`; 24 or later works):
 
 ```sh
 npm ci
