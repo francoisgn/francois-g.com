@@ -1,9 +1,6 @@
-<!-- readme:banner slot: docs/assets/header.png (2560x720) to be made, house-style §2. Until then the README starts at the title. -->
-<!--
 <p align="center">
-  <img src="docs/assets/header.png" width="100%" alt="francois-g.com banner: the showcase site in light and dark">
+  <img src="docs/assets/header.png" width="100%" alt="francois-g.com banner: the name of the site next to a light glass browser window and a dark phone, both showing a profile card and project cards">
 </p>
--->
 
 <h1 align="center">francois-g.com</h1>
 
@@ -47,15 +44,37 @@ SoHo-agent-relay, activity-cheatmap), and the deprecated GCA License Portal. A f
 
 ## How it works
 
-```text
- src/ (Astro pages, components, project data)
-   │  npm run build (CI, every push and PR)
-   ▼
- dist/ ── main only ──▶ GitHub Pages ──▶ https://www.francois-g.com  (DNS at Gandi: apex + www → Pages, apex redirects to www)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/functional-dark.svg">
+    <img src="docs/diagrams/functional.svg" width="100%" alt="How content reaches its visitors: the maintainer or an agent edits typed content, a pull request checks and builds it, a merge to main deploys to GitHub Pages, read by visitors and App Store users">
+  </picture>
+</p>
 
- nas.francois-g.com / ui.francois-g.com: local names on the home network (UniFi local DNS, VPN),
- and HTTPS redirects from the Internet (QuickConnect, unifi.ui.com). No port is opened at home.
-```
+1. The maintainer or a coding agent edits the typed content in `src/data/` and `src/i18n/`.
+2. The pull request runs the checks and the build; a merge to `main` deploys the site to GitHub Pages.
+3. Visitors read the home page, in English (`/`) or French (`/fr/`).
+4. App Store users reach an app's own pages (`/<app>/`, in French): presentation, support and privacy policy. Support
+   goes through a public GitHub issue; Crédit Immo's are copied to the app's private repository
+   ([below](#crédit-immo-support-issues)).
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/architecture-dark.svg">
+    <img src="docs/diagrams/architecture.svg" width="100%" alt="What the site is made of: typed content and star counts feed the Astro pages, the build adds public files and writes dist, GitHub Actions deploys it to GitHub Pages behind Gandi DNS, and a script relays Crédit Immo issues">
+  </picture>
+</p>
+
+- **Build**: `astro build` turns `src/` and `public/` into the static `dist/`, in CI on every push to `main` and every pull request.
+  `src/lib/stars.ts` reads the star counts from the GitHub REST API at that moment, with a static fallback.
+- **Hosting**: from `main` only, `ci.yml` deploys `dist/` to GitHub Pages, <https://www.francois-g.com>. The DNS is at
+  Gandi: apex and `www` point to Pages, the apex redirects to `www`.
+- **Relay**: `scripts/credit-immo-relay.sh` copies each Crédit Immo support issue, once, to the app's private repository.
+- **Home network names** (not in the diagrams): `nas.francois-g.com` and `ui.francois-g.com` are local names (UniFi
+  local DNS, VPN), and HTTPS redirects from the Internet (QuickConnect, unifi.ui.com). No port is opened at home.
+
+Diagram sources: [`docs/diagrams/`](docs/diagrams/) (edit `gen.py`, never the exports). Banner and social preview
+sources: [`docs/assets/src/`](docs/assets/src/README.md).
 
 The files behind each part:
 
@@ -158,7 +177,7 @@ page, set `linkedFromHome: true`.
 src/              — the site: pages (index, fr, cv, credit-immo, hfr), layouts, components, typed content in src/data/, i18n, styles
 public/           — static files: CNAME, favicon, og.png, app icons, App Store renders, project images (WebP)
 scripts/          — cv-pdf.sh (CV page to PDF), credit-immo-relay.sh and its tests, local-check.sh
-docs/             — screenshots of the site (desktop and mobile, light and dark)
+docs/             — screenshots, banner and social preview (assets/), Excalidraw diagrams (diagrams/), with their sources
 design/           — sources of composed images (HFR collage)
 .github/          — CI and deploy, Crédit Immo relay, CodeRabbit trigger, issue forms, labels
 .harness/         — vendored Belayline harness for the coding agents

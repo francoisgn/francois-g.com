@@ -1,0 +1,44 @@
+/* Shared motif of header.html and social-preview.html: the site as a light glass window and a dark phone, over the
+   colour blobs of src/styles/global.css (system blue, purple, pink, teal, orange). Abstract shapes only. */
+html, body { margin: 0; overflow: hidden; background: #0a0d1c; font-family: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+.bg { position: absolute; inset: 0; background:
+  radial-gradient(520px 420px at 62% 0%, rgb(10 132 255 / .75), transparent 70%),
+  radial-gradient(520px 460px at 100% 18%, rgb(191 90 242 / .70), transparent 70%),
+  radial-gradient(460px 380px at 96% 105%, rgb(255 55 95 / .55), transparent 70%),
+  radial-gradient(520px 380px at 56% 110%, rgb(64 200 224 / .55), transparent 70%),
+  radial-gradient(420px 320px at 0% 100%, rgb(10 132 255 / .28), transparent 70%); }
+.motif { position: absolute; width: 594px; height: 374px; }
+.win, .phone { position: absolute; box-sizing: border-box; border: 1.5px solid; backdrop-filter: blur(26px) saturate(180%); }
+.win { left: 0; top: 0; width: 520px; height: 318px; border-radius: 24px; padding: 14px 18px;
+  background: linear-gradient(160deg, rgb(255 255 255 / .86), rgb(255 255 255 / .58)); border-color: rgb(255 255 255 / .9);
+  box-shadow: 0 30px 60px -14px rgb(0 0 20 / .65), inset 0 1px 0 #fff; }
+.phone { left: 436px; top: 50px; width: 158px; height: 322px; overflow: hidden; border-radius: 30px; padding: 16px 13px;
+  background: linear-gradient(160deg, rgb(48 48 60 / .82), rgb(12 12 22 / .80)); border-color: rgb(255 255 255 / .34);
+  box-shadow: 0 30px 60px -10px rgb(0 0 20 / .8), inset 0 1px 0 rgb(255 255 255 / .4); }
+.bar { display: flex; align-items: center; gap: 7px; height: 22px; }
+.bar i { width: 11px; height: 11px; border-radius: 50%; background: rgb(0 0 30 / .16); }
+.url { margin-left: 74px; width: 220px; text-align: center; font: 600 12px/22px system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; color: #48484d; background: rgb(255 255 255 / .75); border-radius: 11px; }
+.who { display: flex; align-items: center; gap: 16px; margin: 14px 0; padding: 14px 16px; border-radius: 18px; background: rgb(255 255 255 / .62); box-shadow: 0 6px 16px -6px rgb(30 40 80 / .3), inset 0 1px 0 #fff; }
+.ava { flex: none; width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #5ac8fa, #007aff 45%, #af52de); box-shadow: inset 0 2px 6px rgb(255 255 255 / .6); }
+.l { display: block; height: 8px; border-radius: 4px; background: rgb(29 29 31 / .22); margin-top: 8px; }
+.l.t { height: 13px; border-radius: 7px; background: rgb(29 29 31 / .78); margin-top: 0; }
+.l.b { background: #007aff; height: 16px; border-radius: 8px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.card { border-radius: 16px; padding: 9px; background: rgb(255 255 255 / .62); box-shadow: 0 6px 16px -6px rgb(30 40 80 / .3), inset 0 1px 0 #fff; }
+.card b { display: block; height: 74px; border-radius: 10px; }
+.phone .who { flex-direction: column; gap: 10px; margin: 8px 0 11px; padding: 12px 8px; }
+.phone .who > div { display: flex; flex-direction: column; align-items: center; }
+.phone .who, .phone .card { background: rgb(255 255 255 / .11); box-shadow: inset 0 1px 0 rgb(255 255 255 / .22); }
+.phone .ava { width: 46px; height: 46px; }
+.phone .l { background: rgb(255 255 255 / .3); height: 6px; }
+.phone .l.t { background: rgb(255 255 255 / .9); height: 10px; }
+.phone .l.b { background: #0a84ff; height: 13px; }
+.phone .card { margin-bottom: 9px; padding: 7px; }
+.phone .card b { height: 32px; }
+.g1 { background: linear-gradient(135deg, #64d2ff, #007aff); }
+.g2 { background: linear-gradient(135deg, #bf5af2, #ff375f); }
+.g3 { background: linear-gradient(135deg, #ffd60a, #ff9f0a); }
+.g4 { background: linear-gradient(135deg, #66d4cf, #30b0c7); }
+h1 { margin: 0; font-weight: 800; line-height: 1; color: #fff; text-shadow: 0 4px 26px rgb(0 0 20 / .7); }
+h1 span { color: #64b5ff; }
+p { color: #dfe5f5; font-weight: 600; text-shadow: 0 2px 14px rgb(0 0 20 / .8); }
