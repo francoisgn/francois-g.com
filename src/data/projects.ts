@@ -1,4 +1,4 @@
-// Projects, by category of the page: the agentic harness (featured), the iOS app led (SwiftHFR), the ArtCraft
+// Projects, by category of the page: the agentic harness (featured) and the agentic tooling beside it, the iOS app led (SwiftHFR), the ArtCraft
 // Crafting Apps contributed to, the enterprise-grade projects, the personal wealth suite, the homelab-grade projects.
 // Facts and their sources are noted next to each entry.
 
@@ -69,6 +69,15 @@ export interface Lead extends Project {
   facts: Fact[];
   /** Short notes under the figures (licence, status). */
   notes: string[];
+  /** The story in numbered steps, shown before the figures; a step may link to its source. */
+  steps?: Step[];
+}
+
+/** One step of a lead's story. */
+export interface Step {
+  title: string;
+  text: string;
+  link?: { href: string; label: string };
 }
 
 /** One app of the ArtCraft Crafting Apps suite; adding the next one is one entry in `craft.apps`. */
@@ -115,38 +124,112 @@ export const belayline: Harness = {
   stars: 5,
 };
 
-// Figures measured on ezzz/HFRnow, branch dev-swift at dca2318b (2026-11-27): 151,934 lines in .swift files, 83,275
-// of them in test paths; 4,877 `@Test` functions; 638 of 676 commits by francoisgn; `gh search prs --author
-// francoisgn --repo ezzz/HFRnow --merged` → 577 (8 open). HFRKit products: HFRModels, HFRParsing, HFRNetwork,
-// HFRStorage, HFRClient. LICENSE: PolyForm Noncommercial 1.0.0. README: "No public build yet. M1 (MVP), M2 (read &
-// reply) and M3 (engine) are complete; M4 (legacy parity, App Store) is at 81 %".
-// Visual: docs/assets/hero.jpg of dev-swift at 3f0d65cb (README hero, #1380, 2026-11-27), 1600 px wide WebP.
+// Agentic engineering, under the harness: the Claude Code skills registry and the guarded Gmail toolkit (issue #47,
+// maintainer 2026-12-19). claude-skills: README and description at 146cb06 (2026-12-19), MIT, five plugins.
+// gcp-inbox-butler: README at 5ab503c (2026-12-19), Apache-2.0, "Status: v0.1 complete, not yet used on a real
+// mailbox" (hence "Alpha"), MCP server with 14 tools. Visuals: claude-skills' docs/assets/social-preview.png at
+// 146cb06; gcp-inbox-butler's GitHub social preview (repository settings, repository-images.githubusercontent.com/
+// 1502122072/…), downloaded 2026-12-20, newer than its docs/assets/social-preview.png. WebP.
+export const agentic: Project[] = [
+  {
+    name: 'claude-skills',
+    repo: 'francoisgn/claude-skills',
+    description:
+      'Reusable Claude Code skills in one plugin marketplace, one plugin per family: iOS App Store publishing end ' +
+      'to end, repository bootstrap and SEO, a README house style, secrets hand-off and legacy repository cleanup. ' +
+      'Every skill linted against the Agent Skills spec, with trigger evals in CI.',
+    tech: ['Claude Code', 'Agent Skills', 'Python'],
+    visual: {
+      src: '/projects/claude-skills.webp',
+      alt: 'claude-skills: a pixel mascot holding two books in front of a library. "Reusable Claude Code skills, one ' +
+        'plugin per family": add the marketplace, install only the plugins you need, call /plugin:skill.',
+      width: 1280,
+      height: 640,
+    },
+    stars: 0,
+  },
+  {
+    name: 'gcp-inbox-butler',
+    repo: 'francoisgn/gcp-inbox-butler',
+    description:
+      'A guarded Gmail toolkit for AI agents and humans, on your own Google Cloud OAuth client: search and read, ' +
+      'attachments, drafts, labels and filters as code, from a library, a CLI or an MCP server. It never sends and ' +
+      'never deletes, enforced by an endpoint allowlist.',
+    tech: ['Python', 'MCP', 'Gmail API'],
+    status: 'Alpha',
+    visual: {
+      src: '/projects/gcp-inbox-butler.webp',
+      alt: 'gcp-inbox-butler in a terminal window: a pixel butler sweeping envelopes answers "delete? never" next to ' +
+        'a shelf of labelled trays (bills, travel, work, family, receipts, later); guard-check refuses POST ' +
+        'messages/send.',
+      width: 1280,
+      height: 640,
+    },
+    stars: 0,
+  },
+];
+
+// HFR story in four steps (issue #49, maintainer 2026-12-19). Figures measured on ezzz/HFRnow, branch dev-swift at
+// 0c304ae2 (2026-12-17): 154,954 lines in .swift files, 88,914 of them in test paths; 5,091 `@Test` functions; `gh
+// search` merged PRs on ezzz/HFRnow → 869, 832 of them by francoisgn (2026-12-20). HFRKit products: HFRModels,
+// HFRParsing, HFRNetwork, HFRStorage, HFRClient. LICENSE: PolyForm Noncommercial 1.0.0. Progress from the README of
+// francoisgn/ios-app_swift_HFR at b356322e ("Progress on 2026-12-15": M1, M2, M3 100 %, M4 95 %, 35 of 37 lots).
+// Steps: README « Why » and ADR 0016/0017 of francoisgn/ios-app_swift_HFR (fork from dev-swift at tag `fork-base`,
+// 2026-12-11; « its own app, not a 1:1 port »). Step 3: no automatic sync, ports one by one (maintainer,
+// 2026-12-19); the ADR that writes the policy down is francoisgn/ios-app_swift_HFR#1097, not merged yet.
+// Visual: a collage (design/hfr-collage/index.html, rendered with Playwright at 2x, 1600 px WebP) of the SwiftHFR
+// hero (ezzz/HFRnow docs/assets/hero.jpg at 3f0d65cb, #1380) and the HFR β GitHub social preview of
+// francoisgn/ios-app_swift_HFR (repository-images.githubusercontent.com/1491461120/…, downloaded 2026-12-20).
 export const swiftHfr: Lead = {
-  name: 'SwiftHFR',
-  subtitle: 'HFRnow, the iPhone app of the hardware.fr forum, rewritten in Swift',
+  // Card title (maintainer, 2026-12-20); SwiftHFR stays the name of the code and of the visual.
+  name: 'Swift rewrite',
+  subtitle: 'The hardware.fr forum app, from a Swift rewrite to HFR β',
   role: 'Lead, Swift rewrite',
   repo: 'ezzz/HFRnow',
   href: 'https://github.com/ezzz/HFRnow/tree/dev-swift',
   description:
-    'I drive the full rewrite of the community HFR forum app from Objective-C to native Swift and SwiftUI: a ' +
-    'modular engine (HFRKit, five modules), differential parity tests against the legacy parsers, and a CI and ' +
-    'security pipeline (CI, CodeQL, dependency review, secret scanning, CodeRabbit).',
+    'I drive the rewrite of the community HFR forum app (Super HFR+ on the App Store) from Objective-C to native ' +
+    'Swift and SwiftUI, then carry it on as HFR β, a separate app. A CI and security pipeline on every change ' +
+    '(CodeQL, dependency review, secret scanning, CodeRabbit).',
+  steps: [
+    {
+      title: 'Engine rewrite, Objective-C to Swift',
+      text: 'HFRKit, a UI-free engine in five modules with enforced boundaries, checked by differential tests against ' +
+        'the legacy parsers.',
+    },
+    {
+      title: '1:1 port of the UI and UX',
+      text: 'A SwiftUI interface at parity with the legacy app, offered to Super HFR+ for its next, native version.',
+    },
+    {
+      title: 'Back-port and forward-port policy',
+      text: 'Both apps share the engine up to a common fork point. No automatic sync: each engine change crosses ' +
+        'from one app to the other on purpose, back-ported or forward-ported one by one.',
+      link: { href: 'https://github.com/francoisgn/ios-app_swift_HFR/issues/1097', label: 'Policy being written' },
+    },
+    {
+      title: 'HFR β, a separate app',
+      text: 'Its own App Store record, to try new UI and UX directions without touching Super HFR+.',
+      link: { href: '/hfr/', label: 'HFR β' },
+    },
+  ],
   facts: [
-    { value: '~150k', label: 'lines of Swift, over half of them tests' },
-    { value: '4,800+', label: 'Swift Testing tests' },
-    { value: '550+', label: 'merged pull requests' },
-    { value: '94 %', label: 'of the commits on the branch' },
+    { value: '~155k', label: 'lines of Swift, over half of them tests' },
+    { value: '5,000+', label: 'Swift Testing tests' },
+    { value: '830+', label: 'of my pull requests merged' },
+    { value: '96 %', label: "of the repository's merged pull requests" },
   ],
   notes: [
     'Free, non-commercial (PolyForm Noncommercial) and built by volunteers.',
-    'Not on the App Store yet: milestones M1 (MVP), M2 (read and reply) and M3 (engine) are complete, M4 (legacy ' +
-      'parity, App Store) is at 81 %; the first TestFlight build is next.',
+    'Milestones M1 (MVP), M2 (read and reply) and M3 (engine) are complete, M4 (final version, App Store) is at ' +
+      '95 %.',
   ],
   tech: ['Swift', 'SwiftUI', 'Swift Testing', 'iOS'],
   visual: {
-    src: '/projects/swifthfr.webp',
-    alt: 'SwiftHFR, "Same forum. Now native on iOS.": an iPhone lying on a printed page of the hardware.fr forum ' +
-      'shows the same categories as a native iOS list.',
+    src: '/projects/hfr-collage.webp',
+    alt: 'Two tilted cards on HFR orange. 1, The Swift rewrite, Super HFR+ (ezzz/HFRnow): "SwiftHFR, Same forum. ' +
+      'Now native on iOS.", an iPhone on a printed forum page. 2, HFR β, my app, where I maintain the engine: the ' +
+      'golden H icon, "Un forum de 1997. Une app prête pour 2027." (A forum from 1997. An app ready for 2027.)',
     width: 1600,
     height: 800,
   },
@@ -341,7 +424,8 @@ export const deprecated: Project[] = [
   },
 ];
 
-// Personal wealth suite: a self-hosted backend and the iPhone app that reads it (maintainer brief, 2026-12-07).
+// Personal wealth suite, « Wealth Manager SH » (ios-app_wealth-suite, docs/design/IDENTITY.md at 3dd200c): a
+// self-hosted backend and the iPhone app that reads it (maintainer brief, 2026-12-07).
 // Both repositories are public (maintainer, 2026-12-07): link and stars shown. Nothing of the maintainer's own
 // deployment (public hostname, network path, NAS) appears on the site. Visuals: each repository's GitHub social
 // preview, downloaded 2026-12-07 (WebP).

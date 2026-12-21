@@ -1,0 +1,94 @@
+---
+// Language switch of the home page: two flags, UK for English (/) and France for French (/fr/), drawn in SVG
+// (flag emoji show as letters on Windows). The current language is marked with aria-current (issue #54).
+import { homePath, ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const options = [
+  { lang: 'en' as const, label: 'English' },
+  { lang: 'fr' as const, label: 'Français' },
+];
+---
+<nav class="lang-switch" aria-label={ui[lang].language}>
+  {options.map((o) => (
+    <a
+      href={homePath[o.lang]}
+      hreflang={o.lang}
+      lang={o.lang}
+      aria-current={o.lang === lang ? 'page' : undefined}
+      title={o.label}
+    >
+      <span class="visually-hidden">{o.label}</span>
+      {o.lang === 'en' ? (
+        <svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <clipPath id="uk-flag-diagonals"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" /></clipPath>
+          <rect width="60" height="30" fill="#012169" />
+          <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6" />
+          <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-flag-diagonals)" stroke="#c8102e" stroke-width="4" />
+          <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10" />
+          <path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="1" height="2" fill="#002654" />
+          <rect x="1" width="1" height="2" fill="#fff" />
+          <rect x="2" width="1" height="2" fill="#ce1126" />
+        </svg>
+      )}
+    </a>
+  ))}
+</nav>
+
+<style>
+  .lang-switch {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 2;
+    display: flex;
+    gap: 6px;
+    padding: 5px;
+    border-radius: 999px;
+    background: var(--glass, rgb(255 255 255 / 0.55));
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+  }
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 28px;
+    border-radius: 999px;
+    opacity: 0.5;
+    filter: saturate(0.4);
+    transition: opacity 0.2s, filter 0.2s, box-shadow 0.2s;
+  }
+
+  a:hover,
+  a:focus-visible { opacity: 1; filter: none; }
+
+  a[aria-current='page'] {
+    opacity: 1;
+    filter: none;
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  svg {
+    width: 28px;
+    height: 20px;
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .lang-switch { background: rgb(255 255 255 / 0.08); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a { transition: none; }
+  }
+</style>

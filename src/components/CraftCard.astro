@@ -1,4 +1,5 @@
 ---
+import { ui, type Lang } from '../i18n/ui';
 // One Crafting App of ArtCraft: screenshot, name (links to the upstream repository; the whole card is the target),
 // the maintainer's part (badge + line), description, technologies.
 import GlassCard from './GlassCard.astro';
@@ -9,12 +10,14 @@ import type { CraftApp } from '../data/projects';
 
 interface Props {
   app: CraftApp;
+  lang?: Lang;
 }
 
-const { app } = Astro.props;
+const { app, lang = 'en' } = Astro.props;
+const t = ui[lang];
 const url = `https://github.com/${app.repo}`;
 const id = `craft-${app.name.toLowerCase()}`;
-const badge = app.status === 'contributor' ? 'Contributor' : 'In progress';
+const badge = app.status === 'contributor' ? t.craft.contributor : t.craft.inProgress;
 ---
 <GlassCard as="article" interactive class="craft-card" aria-labelledby={id}>
   {app.visual && <Shot visual={app.visual} />}
@@ -22,14 +25,14 @@ const badge = app.status === 'contributor' ? 'Contributor' : 'In progress';
     <h3 id={id}>
       <a class="stretched" href={url} target="_blank" rel="noopener">
         {app.name}
-        <span class="visually-hidden">on GitHub (opens in a new tab)</span>
+        <span class="visually-hidden">{t.onGitHubNewTab}</span>
       </a>
     </h3>
     <Chip label={badge} variant="accent" />
   </div>
   <p class="mine">{app.contribution}</p>
   <p class="desc">{app.description}</p>
-  <ul class="tech" aria-label="Technologies">
+  <ul class="tech" aria-label={t.technologies}>
     {app.tech.map((t) => <li><Chip label={t} variant="tech" /></li>)}
   </ul>
   <p class="repo" aria-hidden="true">

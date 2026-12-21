@@ -1,18 +1,21 @@
 ---
-// A project led in someone else's repository: image, name, role badge, subtitle, description, key figures as stat
-// tiles, notes (licence, status), technologies, link.
+// A project led in someone else's repository: image, name, role badge, subtitle, description, the story in numbered
+// steps when it has one, key figures as stat tiles, notes (licence, status), technologies, link.
 import GlassCard from './GlassCard.astro';
 import Chip from './Chip.astro';
 import Icon from './Icon.astro';
 import Shot from './Shot.astro';
 import type { Lead } from '../data/projects';
+import { ui, type Lang } from '../i18n/ui';
 
 interface Props {
   lead: Lead;
+  lang?: Lang;
 }
 
-const { lead } = Astro.props;
-const id = `lead-${lead.name.toLowerCase()}`;
+const { lead, lang = 'en' } = Astro.props;
+const t = ui[lang];
+const id = `lead-${lead.name.normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`;
 ---
 <GlassCard as="article" class="lead-card" aria-labelledby={id}>
   {lead.visual && <Shot visual={lead.visual} />}
@@ -23,7 +26,29 @@ const id = `lead-${lead.name.toLowerCase()}`;
     </div>
     <p class="subtitle">{lead.subtitle}</p>
     <p class="desc">{lead.description}</p>
-    <ul class="facts" aria-label="Key figures">
+    {lead.steps && (
+      <ol class="steps" aria-label={t.lead.story}>
+        {lead.steps.map((st) => (
+          <li>
+            <strong>{st.title}</strong>
+            <span>
+              {st.text}
+              {st.link && (
+                <>
+                  {' '}
+                  {st.link.href.startsWith('/') ? (
+                    <a href={st.link.href}>{st.link.label}</a>
+                  ) : (
+                    <a href={st.link.href} target="_blank" rel="noopener">{st.link.label}<span class="visually-hidden"> {t.newTab}</span></a>
+                  )}
+                </>
+              )}
+            </span>
+          </li>
+        ))}
+      </ol>
+    )}
+    <ul class="facts" aria-label={t.lead.figures}>
       {lead.facts.map((f) => (
         <li class="fact">
           <strong>{f.value}</strong>
@@ -34,14 +59,14 @@ const id = `lead-${lead.name.toLowerCase()}`;
     <ul class="notes">
       {lead.notes.map((n) => <li>{n}</li>)}
     </ul>
-    <ul class="chips" aria-label="Technologies">
+    <ul class="chips" aria-label={t.technologies}>
       {lead.tech.map((t) => <li><Chip label={t} variant="tech" /></li>)}
     </ul>
     <p class="actions">
       <a class="btn" href={lead.href} target="_blank" rel="noopener">
         <Icon name="branch" />
-        <span>Swift rewrite on GitHub</span>
-        <span class="visually-hidden">(opens in a new tab)</span>
+        <span>{t.lead.link}</span>
+        <span class="visually-hidden">{t.newTab}</span>
       </a>
     </p>
   </div>
@@ -70,6 +95,41 @@ const id = `lead-${lead.name.toLowerCase()}`;
   .subtitle { margin: 6px 0 0; font-weight: 600; }
 
   .desc { margin: 10px 0 18px; color: var(--text-2); }
+
+  /* Numbered steps: number in an accent disc, title, then the text. */
+  .steps {
+    counter-reset: step;
+    display: grid;
+    gap: 12px;
+    margin: 0 0 18px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  .steps strong { font-weight: 600; }
+
+  .steps span { color: var(--text-2); font-size: 0.95rem; }
 
   /* Stat tiles: figure, then its label; read in order ("94 % of the commits on the branch"). */
   .facts {

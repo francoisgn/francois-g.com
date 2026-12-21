@@ -9,7 +9,7 @@
 
 <p align="center">
   <strong>The personal showcase site of François G.: profile, App Store apps and open-source projects, as a fast static Astro site on GitHub Pages.</strong><br>
-  <sub>profile · agentic harness · GCP Backstage plugins · iOS apps · personal wealth suite · homelab tools · Liquid Glass design</sub>
+  <sub>profile · agentic engineering · GCP Backstage plugins · iOS apps · Wealth Manager SH · homelab tools · English and French · Liquid Glass design</sub>
 </p>
 
 <p align="center">
@@ -32,17 +32,18 @@
 ## TL;DR
 
 - 🟢 An Astro static site in the Liquid Glass spirit (Apple system fonts, glass cards, subtle gradients), built and deployed by CI from `main` to GitHub Pages.
-- 🟢 Status **v1**: one page (profile, agentic harness, enterprise grade, iOS apps, personal wealth suite, ArtCraft, homelab grade); see the [issues](https://github.com/francoisgn/francois-g.com/issues).
+- 🟢 Status **v1**: one page in English (`/`) and French (`/fr/`): profile, agentic engineering, enterprise grade, iOS apps, Wealth Manager SH, ArtCraft, homelab grade; see the [issues](https://github.com/francoisgn/francois-g.com/issues).
 - 🟢 Content is data in `src/data/`; star counts are fetched at build time and fall back to static values.
 - 🔴 Nothing runs on a home server, and no cookie, analytics or third-party script.
 
 ![The site in light mode, desktop width: header, then the projects by category](docs/screenshots/desktop-light.jpg)
 
-What the site shows: the profile (role, bio, "Get in touch" via LinkedIn, GitHub), then the projects by category: the
-Belayline agentic harness, the GCP Backstage Plugins suite (Apigee X, Gemini Code Assist, Looker, APIs, spend), iOS apps
-(the SwiftHFR rewrite, Crédit Immo, Kadbix), a self-hosted personal wealth suite (Powens backend and its iPhone app),
-his ArtCraft Crafting Apps contributions, homelab-grade tools (SoHo Monitor, seed-box, SoHo-agent-relay), and the
-deprecated GCA License Portal.
+What the site shows: the profile (role, bio, "Get in touch" via LinkedIn, GitHub), then the projects by category:
+agentic engineering (the Belayline harness every project is built with, the claude-skills registry and the
+gcp-inbox-butler Gmail toolkit), the GCP Backstage Plugins suite (Apigee X, Gemini Code Assist, Looker, APIs, spend),
+iOS apps (the SwiftHFR rewrite with HFR β, Crédit Immo, Kadbix), Wealth Manager SH (Powens aggregator backend and its
+iPhone app, both open source), his ArtCraft Crafting Apps contributions, homelab-grade tools (SoHo Monitor, seed-box,
+SoHo-agent-relay), and the deprecated GCA License Portal. A flag switch (UK / FR) serves the French version at `/fr/`.
 
 ## How it works
 
@@ -61,14 +62,15 @@ The files behind each part:
 | Path | Role |
 |---|---|
 | `src/pages/cv/index.astro` | Unlisted CV page (`noindex`, out of the sitemap, not linked unless `cv.linkedFromHome`), with print styles for the PDF |
-| `src/pages/index.astro` | The home page: header, then the projects by category: agentic harness (Belayline, featured), enterprise grade (the GCP Backstage Plugins suite), iOS apps (SwiftHFR, Crédit Immo, HFR β, Kadbix), personal wealth suite (Powens backend, iPhone app), ArtCraft Crafting Apps, homelab grade (SoHo Monitor, then the other tools), deprecated (GCA License Portal); footer |
+| `src/pages/index.astro`, `src/pages/fr/index.astro` | The home page in English (`/`) and French (`/fr/`), both rendered by `src/components/Home.astro`: header with the flag switch (UK / FR), then the projects by category: agentic engineering (Belayline featured, then claude-skills and gcp-inbox-butler), enterprise grade (the GCP Backstage Plugins suite), iOS apps (SwiftHFR with HFR β, Crédit Immo, Kadbix), Wealth Manager SH (Powens backend, iPhone app), ArtCraft Crafting Apps, homelab grade (SoHo Monitor, then the other tools), deprecated (GCA License Portal); footer |
+| `src/i18n/` | `ui.ts`: interface text in both languages; `fr.ts`: French text of the data, by item name, laid over the English (images and alt texts are not translated) |
 | `src/pages/credit-immo/` | The Crédit Immo app's public pages, in French: presentation, `assistance/`, `confidentialite/`; App Store Connect links to them (keep the paths) |
 | `src/pages/hfr/` | The HFR β app's public pages, in French, same layout: presentation, `assistance/`, `confidentialite/` (written from the app's code, sources in the page's comments); App Store Connect links to them (keep the paths) |
 | `src/layouts/Layout.astro` | Page shell: meta (Open Graph, Twitter), language, favicon, skip link |
 | `src/layouts/AppPage.astro` | Shell of an app's pages: page bar (`AppPageNav`), the app's colours, prose styles |
 | `src/components/` | `GlassCard`, `Chip`, `Header`, `FeaturedCard` (harness), `LeadCard` (project led, stat tiles), `CraftCard` (one Crafting App), `AppCard` (optional maturity chip, App Store renders and/or a mosaic of the app's tiles; `wide`: text left, visuals right), `AppStoreBadge`, `AppPageNav`, `ProjectCard` (maturity chip, private project without a link whose chip and bottom line come from `private`, e.g. "Open source soon", "coming next" line, "Join the TestFlight" button when `testflight` is set), `Shot` (sized, lazy image), `Stars`, `Footer`, `Icon` (inline SVG) |
 | `src/styles/global.css` | Liquid Glass tokens (colours, glass, shadows), light and dark |
-| `src/data/` | Typed content: `profile.ts`, `apps.ts`, `creditImmo.ts` and `hfr.ts` (each app's pages), `projects.ts` (`belayline`, `swiftHfr`, `craft`, `enterprise`, `wealth`, `homelab`, `deprecated`); `apps.ts` sorts each app into `ios` or `homelab`; the sources of every figure are noted next to it |
+| `src/data/` | Typed content: `profile.ts`, `apps.ts`, `creditImmo.ts` and `hfr.ts` (each app's pages), `projects.ts` (`belayline`, `agentic`, `swiftHfr`, `craft`, `enterprise`, `wealth`, `homelab`, `deprecated`); `apps.ts` sorts each app into `ios` or `homelab`; the sources of every figure are noted next to it |
 | `scripts/cv-pdf.sh` | Renders `/cv/` to `public/cv/francois-guillon-cv.pdf` (A4, headless Chrome); `--check` (pre-commit, CI) fails when the PDF is older than its inputs |
 | `src/lib/stars.ts` | GitHub stars fetched at build time; any API error keeps the static fallback |
 | `public/` | Static files: `CNAME` (custom domain), favicon, touch icon, `og.png`, app icons, App Store renders and app tiles (`apps/`), project images (`projects/`, WebP) |
@@ -153,10 +155,11 @@ page, set `linkedFromHome: true`.
 
 <!-- readme:begin sitemap -->
 ```text
-src/              — the site: pages (index, cv, credit-immo, hfr), layouts, components, typed content in src/data/, styles
+src/              — the site: pages (index, fr, cv, credit-immo, hfr), layouts, components, typed content in src/data/, i18n, styles
 public/           — static files: CNAME, favicon, og.png, app icons, App Store renders, project images (WebP)
 scripts/          — cv-pdf.sh (CV page to PDF), credit-immo-relay.sh and its tests, local-check.sh
 docs/             — screenshots of the site (desktop and mobile, light and dark)
+design/           — sources of composed images (HFR collage)
 .github/          — CI and deploy, Crédit Immo relay, CodeRabbit trigger, issue forms, labels
 .harness/         — vendored Belayline harness for the coding agents
 Dockerfile        — dev and test container (docker compose up dev)
@@ -196,7 +199,7 @@ pull request. Details in [CONTRIBUTING.md](CONTRIBUTING.md); agent rules in [`CL
 
 Code: [MIT](LICENSE). Personal content (texts, photo, logos and images of the projects) is not covered by the licence;
 the LightCraft and PdfCraft screenshots come from the storytold repositories (MIT OR Apache-2.0), the SoHo Monitor
-icon and tiles from francoisgn/soho-monitor (MIT); the GCA License Portal, seed-box and SoHo-agent-relay social
+icon and tiles from francoisgn/soho-monitor (MIT); the claude-skills, gcp-inbox-butler, GCA License Portal, seed-box and SoHo-agent-relay social
 previews from their repositories, the GCP Backstage Plugins' from github.com/gcp-backstage-plugins; the Kadbix icon and social preview from
 francoisgn/ios-app_kadbix_oss; the Personal wealth suite social previews from francoisgn/ios-app_wealth-suite_backend
 and francoisgn/ios-app_wealth-suite. The vendored
