@@ -1,6 +1,7 @@
 // HFR β pages (src/pages/hfr/), in French like the app and the forum (issue #40). Texts taken from the app's validated
 // App Store listing (fr-FR, francoisgn/ios-app_swift_HFR#622), except where the app's code at b356322e says otherwise
-// (maintainer, 2026-12-18: the site says what the code does; each such line is marked).
+// (maintainer, 2026-12-18: the site says what the code does; each such line is marked). « HFR β » is the app's name, on
+// TestFlight and on the App Store alike (maintainer, 2026-12-21): never present the app as a « version bêta ».
 // App Store Connect links to these pages (marketing, support and privacy URLs): changing a URL means changing it there
 // too.
 
@@ -27,7 +28,7 @@ export const hfr = {
     text:
       'HFR β est une app iOS pour lire et participer au forum HardWare.fr (HFR), réécrite de zéro en Swift et ' +
       'SwiftUI.',
-    facts: ['Bêta', 'iPhone et iPad', 'Sans publicité, sans traceur'],
+    facts: ['iPhone et iPad', 'Sans publicité, sans traceur'],
   },
   // Gradient of the app icon (ios-app_swift_HFR, App/SwiftHFR/Icon-GLASS-H.icon/icon.json: #FFCD00 → #F29E00) run
   // into the HFR orange of the App Store visuals (#F2691C, docs/assets/appstore/README.md), for decoration. Text in the
@@ -129,7 +130,7 @@ export const hfr = {
       {
         // ADR 0017 (docs/adr/0017-app-identity-and-direction.md:13-26): HFR β, com.francois-g.hfrbeta, TestFlight;
         // App/Config/Beta.xcconfig:1 (internal TestFlight); no public TestFlight link in the repository.
-        q: 'Qu’est-ce qu’une build bêta ? Comment rejoindre TestFlight ?',
+        q: 'Comment essayer les nouvelles versions avant leur sortie ?',
         a: 'HFR β évolue vite : les nouvelles versions sont d’abord distribuées par TestFlight, l’app de test d’Apple, ' +
           'et certaines fonctions restent en essai dans Réglages › Expérimental. Il n’y a pas de lien TestFlight ' +
           'public pour l’instant.',
@@ -152,8 +153,8 @@ export const hfr = {
     ],
   },
   // The last words link to the support page.
-  beta: {
-    text: 'HFR β est une version bêta : des fonctions évoluent encore et vos retours sont les bienvenus depuis la ',
+  feedback: {
+    text: 'HFR β évolue encore : vos retours sont les bienvenus depuis la ',
     link: 'page d’assistance',
   },
   disclaimer:
