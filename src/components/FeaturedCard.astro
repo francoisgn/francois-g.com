@@ -1,6 +1,6 @@
 ---
-// The harness, featured first: wide social preview (it carries the tagline), name and stars, the statement that
-// every project below is built with it, description, highlight chips, technologies, link to the repository.
+// The harness, featured first: wide social preview (it carries the tagline), name, version chip and stars, the statement
+// that every project below is built with it, description, highlight chips, technologies, link to the repository.
 import GlassCard from './GlassCard.astro';
 import Chip from './Chip.astro';
 import Icon from './Icon.astro';
@@ -24,6 +24,7 @@ const url = `https://github.com/${harness.repo}`;
   <div class="body">
     <div class="title-row">
       <h3 id="featured-name">{harness.name}</h3>
+      {harness.version && <Chip label={harness.version} variant="accent" />}
       <Stars count={stars} lang={lang} />
     </div>
     <p class="statement">{t.featured.statement}</p>

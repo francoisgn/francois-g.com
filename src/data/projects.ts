@@ -50,6 +50,8 @@ export type PrivateProject = Omit<Project, 'repo'> & { repo?: Repo; private: Pri
 
 /** The harness every other project is built with (featured, first section). */
 export interface Harness extends Project {
+  /** Latest release tag, shown as a chip next to the name; update it at each major release. */
+  version?: string;
   highlights: string[];
 }
 
@@ -98,9 +100,11 @@ export interface CraftSuite {
 
 // README and description of francoisgn/belayline-agentic-harness, read 2026-11-25. Social preview downloaded from
 // the repository settings (repository-images.githubusercontent.com/1449173316/…), converted to WebP.
+// Version: release v1.0.0, tag at 9bc8ff1, published 2026-12-21.
 export const belayline: Harness = {
   name: 'Belayline',
   repo: 'francoisgn/belayline-agentic-harness',
+  version: 'v1.0.0',
   description:
     'A versioned, open harness for building software with coding agents: the same method, guardrails, lessons and ' +
     'checks in every repository, for any agent (Claude Code, Codex, Cursor, Gemini CLI, Copilot, Aider). ' +
