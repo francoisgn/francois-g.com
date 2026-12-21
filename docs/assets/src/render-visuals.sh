@@ -19,10 +19,12 @@ profile=$(mktemp -d "${TMPDIR:-/tmp}/render-visuals.XXXXXX")
 trap 'rm -rf "$profile"' EXIT
 
 NOSANDBOX=""; [ "$(id -u)" = 0 ] && NOSANDBOX=--no-sandbox  # root in a container
-shot() { # shot <source> <png> <width> <height> <scale> [extra flag]
+shot() { # removes the old PNG first, so that a failed render cannot pass for a new one
+  # shot <source> <png> <width> <height> <scale> [extra flag]
+  rm -f "$assets/$2"
   "$CHROME" ${NOSANDBOX:+"$NOSANDBOX"} --headless --disable-gpu --hide-scrollbars --user-data-dir="$profile" \
     --force-device-scale-factor="$5" --window-size="$3,$4" --virtual-time-budget=5000 ${6:+"$6"} \
-    --screenshot="$assets/$2" "file://$assets/$1" >/dev/null 2>&1
+    --screenshot="$assets/$2" "file://$assets/$1" >/dev/null 2>&1 || true
   [ -s "$assets/$2" ] || { echo "ko: $2 not rendered" >&2; exit 1; }
   echo "ok: $2"
 }

@@ -61,7 +61,7 @@ SoHo-agent-relay, activity-cheatmap), and the deprecated GCA License Portal. A f
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/architecture-dark.svg">
-    <img src="docs/diagrams/architecture.svg" width="100%" alt="What the site is made of: typed content and star counts feed the Astro pages, the build adds public files and writes dist, GitHub Actions deploys it to GitHub Pages behind Gandi DNS, and a script relays Crédit Immo issues">
+    <img src="docs/diagrams/architecture.svg" width="100%" alt="What the site is made of: typed content and star counts feed the Astro pages, the build adds public files and writes dist, GitHub Actions deploys it to GitHub Pages behind Gandi DNS, and a workflow relays Crédit Immo issues">
   </picture>
 </p>
 

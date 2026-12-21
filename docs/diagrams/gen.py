@@ -165,7 +165,7 @@ def functional(dark):
     """How content reaches visitors, and how a support request reaches the app's maintainer."""
     s = Scene(dark)
     s.text(40, 20, "francois-g.com: how content reaches its visitors", size=30)
-    s.note(40, 64, "solid: in this repository · dashed: outside it")
+    s.note(40, 64, "boxes: solid = in this repository, dashed = outside it")
 
     s.frame(40, 110, 270, 220, "Who writes")
     who = s.box(60, 176, 230, 100, "maintainer and\ncoding agents", fill="claude", dashed=True)
@@ -184,7 +184,7 @@ def functional(dark):
     visitor = s.box(990, 450, 270, 90, "visitors", fill="blue", dashed=True)
     apppages = s.box(160, 570, 270, 80, "/<app>/ pages in French:\npresentation, support, privacy", fill="green", size=17)
     home = s.box(990, 570, 270, 80, "home page:\n/ in English, /fr/ in French", fill="green", size=17)
-    issue = s.box(520, 570, 270, 80, "public GitHub issue\n(form)", fill="yellow", size=17, dashed=True)
+    issue = s.box(520, 570, 270, 80, "public GitHub issue", fill="yellow", size=17, dashed=True)
     s.arrow([(1125, 276), (1125, 450)], start=pages, end=visitor)
     s.arrow([(1040, 276), (1040, 360), (295, 360), (295, 450)], start=pages, end=app)
     s.arrow([(295, 540), (295, 570)], start=app, end=apppages)
@@ -198,7 +198,7 @@ def architecture(dark):
     """What the repository is made of, and what it talks to."""
     s = Scene(dark)
     s.text(40, 20, "francois-g.com: what it is made of", size=30)
-    s.note(40, 64, "solid: in this repository · dashed: outside it")
+    s.note(40, 64, "boxes: solid = in this repository, dashed = outside it")
 
     s.frame(40, 110, 640, 520, "Repository")
     data = s.box(60, 160, 280, 90, "src/data/ + src/i18n/\ntyped content, EN and FR", fill="green", size=18)
@@ -206,21 +206,22 @@ def architecture(dark):
     stars = s.box(380, 160, 280, 90, "src/lib/stars.ts\nstars at build time,\nstatic fallback", fill="green", size=18)
     public = s.box(380, 290, 280, 90, "public/\nCNAME, images, CV PDF", fill="gray", size=18)
     build = s.box(60, 430, 600, 70, "astro build: dist/ (static HTML and CSS)", fill="blue")
-    relay = s.box(60, 540, 600, 70, "scripts/credit-immo-relay.sh\ncopies a support issue, once", fill="yellow", size=18)
+    relay = s.box(60, 540, 600, 70, "credit-immo-relay.yml runs scripts/credit-immo-relay.sh:\ncopies a support issue, once", fill="yellow", size=18)
     s.arrow([(200, 250), (200, 290)], start=data, end=ui)
     s.arrow([(380, 220), (340, 310)], start=stars, end=ui)
     s.arrow([(200, 380), (200, 430)], start=ui, end=build)
     s.arrow([(520, 380), (520, 430)], start=public, end=build)
 
-    s.frame(760, 110, 520, 110, "GitHub Actions")
-    ci = s.box(1020, 130, 240, 70, "ci.yml: checks,\nbuild, deploy", fill="teal", size=18)
+    s.frame(760, 110, 520, 125, "GitHub Actions")
+    ci = s.box(780, 155, 480, 60, "ci.yml: checks, build, deploy", fill="teal", size=18)
 
     s.frame(760, 260, 520, 370, "Outside", stroke="muted")
     api = s.box(780, 300, 220, 80, "GitHub REST API\n(public stars)", fill="violet", size=18, dashed=True)
     pages = s.box(1020, 300, 240, 80, "GitHub Pages\nwww.francois-g.com", fill="violet", size=18, dashed=True)
     dns = s.box(1020, 430, 240, 70, "Gandi DNS\n(apex and www)", fill="violet", size=18, dashed=True)
     priv = s.box(780, 540, 480, 70, "the app's private repository (issues)", fill="violet", size=18, dashed=True)
-    s.arrow([(1140, 200), (1140, 300)], start=ci, end=pages)
+    s.arrow([(660, 465), (740, 465), (740, 248), (860, 248), (860, 215)], start=build, end=ci)
+    s.arrow([(1140, 215), (1140, 300)], start=ci, end=pages)
     s.arrow([(1140, 430), (1140, 380)], start=dns, end=pages)
     s.arrow([(780, 330), (720, 330), (720, 205), (660, 205)], dashed=True, start=api, end=stars)
     s.arrow([(660, 575), (780, 575)], start=relay, end=priv)

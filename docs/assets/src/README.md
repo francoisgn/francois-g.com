@@ -24,4 +24,4 @@ python3 docs/diagrams/gen.py
 EXCALIDRAW_TOOLS=DIR python3 docs/diagrams/render.py docs/diagrams functional functional-dark architecture architecture-dark
 ```
 
-`PREVIEW=1` also writes PNGs to look at, never committed.
+Another browser: `CHROME=/path/to/chrome`. `PREVIEW=1` also writes PNGs to look at, never committed.
