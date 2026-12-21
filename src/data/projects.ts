@@ -50,7 +50,7 @@ export type PrivateProject = Omit<Project, 'repo'> & { repo?: Repo; private: Pri
 
 /** The harness every other project is built with (featured, first section). */
 export interface Harness extends Project {
-  /** Latest release tag, shown as a chip next to the name; update it at each major release. */
+  /** Release shown as a chip next to the name; set by hand at each major release, so it may trail the latest tag. */
   version?: string;
   highlights: string[];
 }
