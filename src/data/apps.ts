@@ -27,7 +27,7 @@ export interface App {
   /** Not shown as a card on the home page (its story is told elsewhere there); its own pages still use the entry. */
   hiddenFromHome?: boolean;
   platform: string;
-  /** Maturity shown as a chip next to the platform (e.g. "Early development"); unset = released. */
+  /** Maturity shown as a chip next to the platform (e.g. "Early development"); unset = no chip. */
   status?: string;
   tagline: string;
   features: string[];
@@ -114,7 +114,7 @@ export const apps: App[] = [
     // TARGETED_DEVICE_FAMILY = "1,2" (ios-app_swift_HFR, docs/assets/appstore/README.md at b356322e, « Sizes »).
     platform: 'iPhone · iPad',
     // App Store record « HFR β » (com.francois-g.hfrbeta), listing prepared in ios-app_swift_HFR#622; not live yet.
-    status: 'Bêta',
+    // No status: « β » is part of the name, not a maturity mark (maintainer, 2026-12-21).
     tagline:
       'An iOS app for the French HardWare.fr forum (HFR), rewritten from scratch in Swift and SwiftUI: read, reply, ' +
       'private messages. No ads, no tracking, no usage analytics.',
