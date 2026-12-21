@@ -123,13 +123,18 @@ def export(port, name):
     if os.environ.get("PREVIEW") != "1":  # PNG preview: PREVIEW=1, look at it, never committed
         print(f"{name}: {int(w)}x{int(h)}, svg {len(svg) // 1024} KiB")
         return
+    png = os.path.join(OUT, name + ".png")
+    if os.path.exists(png):  # a failed screenshot must not leave the previous one in place
+        os.remove(png)
     chrome(
         f"--window-size={int(w + 0.99)},{int(h + 0.99)}",
         "--force-device-scale-factor=2",
         "--virtual-time-budget=5000",
-        "--screenshot=" + os.path.join(OUT, name + ".png"),
+        "--screenshot=" + png,
         f"http://127.0.0.1:{port}/preview/{name}",
     )
+    if not os.path.exists(png) or os.path.getsize(png) == 0:
+        sys.exit(f"{name}: PNG preview not rendered")
     print(f"{name}: {int(w)}x{int(h)}, svg {len(svg) // 1024} KiB")
 
 
