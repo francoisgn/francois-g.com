@@ -5,7 +5,7 @@ repos:
     rev: v6.0.0
     hooks:
       - id: check-added-large-files
-        exclude: ^docs/assets/header\.png$   # README banner at 2x, about 750 KB; not part of the site
+        exclude: ^docs/assets/banner\.png$   # README banner at 2x, about 750 KB; not part of the site
       - id: check-executables-have-shebangs
       - id: check-json
       - id: check-merge-conflict

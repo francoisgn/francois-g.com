@@ -2,7 +2,7 @@
 
 | File | Gives |
 |---|---|
-| `header.html` | `docs/assets/header.png`, the README banner (2560×720) |
+| `banner.html` | `docs/assets/banner.png`, the README banner (2560×720) |
 | `social-preview.html` | `docs/assets/social-preview.png`, the repository's link preview (1280×640), uploaded by hand in Settings → General → Social preview |
 | `motif.css`, `motif.js` | The motif both share: a light window and a dark phone, in the site's Liquid Glass colours |
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Renders the README visuals with headless Chrome:
-#   docs/assets/src/header.html         -> docs/assets/header.png          (2560 x 720)
+#   docs/assets/src/banner.html         -> docs/assets/banner.png          (2560 x 720)
 #   docs/assets/src/social-preview.html -> docs/assets/social-preview.png  (1280 x 640)
 # No network needed: system fonts (San Francisco on a Mac), shared motif in motif.css and motif.js.
 # Usage: docs/assets/src/render-visuals.sh        (CHROME=/path/to/chrome for another browser)
@@ -29,5 +29,5 @@ shot() { # removes the old PNG first, so that a failed render cannot pass for a 
   echo "ok: $2"
 }
 
-shot src/header.html header.png 1280 360 2
+shot src/banner.html banner.png 1280 360 2
 shot src/social-preview.html social-preview.png 1280 640 1
