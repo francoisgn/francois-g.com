@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/header.png" width="100%" alt="francois-g.com banner: the name of the site next to a light glass browser window and a dark phone, both showing a profile card and project cards">
+  <img src="docs/assets/banner.png" width="100%" alt="francois-g.com banner: the name of the site next to a light glass browser window and a dark phone, both showing a profile card and project cards">
 </p>
 
 <h1 align="center">francois-g.com</h1>

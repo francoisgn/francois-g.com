@@ -1,4 +1,4 @@
-/* Shared motif of header.html and social-preview.html: the site as a light glass window and a dark phone, over the
+/* Shared motif of banner.html and social-preview.html: the site as a light glass window and a dark phone, over the
    colour blobs of src/styles/global.css (system blue, purple, pink, teal, orange). Abstract shapes only. */
 html, body { margin: 0; overflow: hidden; background: #0a0d1c; font-family: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
 .bg { position: absolute; inset: 0; background:
