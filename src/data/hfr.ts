@@ -49,7 +49,7 @@ export const hfr = {
         // Listing differs: third-party images always load by default; Wi-Fi / on-tap loading is an experimental
         // option (ios-app_swift_HFR, App/SwiftHFR/Experimental/ImageLoadingChoice/ImageLoadingChoice.swift:13-16,35-37 at
         // b356322e). Videos load on tap only (App/SwiftHFR/Reader/VideoPlayerSheet.swift:6-8).
-        'Vidéos chargées seulement à la demande ; en option (Réglages › Expérimental), images chargées seulement en Wi-Fi ou seulement au toucher.',
+        'Vidéos chargées seulement à la demande ; en option (Réglages › Sujets), images chargées seulement en Wi-Fi ou seulement au toucher.',
         'Mode compact pour les listes et taille du texte réglable de 70 % à 130 %.',
       ],
     },
@@ -125,17 +125,17 @@ export const hfr = {
         // SettingKey.swift:189, BlocklistSyncModel.swift:18 (MPStorage, opt-in, lists in a forum private message).
         q: 'Mes réglages sont-ils synchronisés par iCloud ?',
         a: 'Pas encore : dans la version actuelle, les réglages, brouillons et listes restent sur l’appareil (l’option ' +
-          'MPStorage garde certaines listes dans un message privé de votre compte, sur le forum). Seule ' +
-          'l’option « Synchro des comptes dans iCloud », désactivée par défaut, copie la session de vos comptes (jamais ' +
-          'le mot de passe) dans votre trousseau iCloud, pour ne pas vous reconnecter sur vos autres appareils.',
+          'MPStorage garde certaines listes dans un message privé de votre compte, sur le forum). ' +
+          'L’option « Synchro des comptes dans iCloud », désactivée par défaut, copie la session de vos comptes (jamais ' +
+          'le mot de passe) dans votre trousseau iCloud, pour ne pas vous reconnecter sur vos autres appareils. ' +
+          'Les liens de suppression de vos images envoyées y sont aussi gardés.',
       },
       {
         // ADR 0017 (docs/adr/0017-app-identity-and-direction.md:13-26): HFR β, com.francois-g.hfrbeta, TestFlight;
         // App/Config/Beta.xcconfig:1 (internal TestFlight); no public TestFlight link in the repository.
         q: 'Comment essayer les nouvelles versions avant leur sortie ?',
-        a: 'HFR β évolue vite : les nouvelles versions sont d’abord distribuées par TestFlight, l’app de test d’Apple, ' +
-          'et certaines fonctions restent en essai dans Réglages › Expérimental. Il n’y a pas de lien TestFlight ' +
-          'public pour l’instant.',
+        a: 'HFR β évolue vite : les nouvelles versions sont d’abord distribuées par TestFlight, l’app de test d’Apple. ' +
+          'Il n’y a pas de lien TestFlight public pour l’instant.',
       },
       {
         q: 'Comment signaler un bug ?',

@@ -50,14 +50,14 @@ const updated = '29 décembre 2026';
          YouTubeLinkDetector.swift:27 (i.ytimg.com); VideoPlayerSheet.swift:6-14,52-65,117 (players on tap, own
          non-persistent web view); ReaderWebController.swift:117-124 (content JavaScript off). */}
     <h2 class="app-rule">Images et vidéos des messages</h2>
-    <p>Les smileys et avatars viennent du forum (<code>forum-images.hardware.fr</code>). Les images insérées par les membres sont chargées <strong>directement depuis le site qui les héberge</strong>, comme le ferait un navigateur : ce site voit l’adresse IP de l’appareil. Aucun cookie ne leur est envoyé, et les adresses de réseau local ne sont jamais chargées. Pour l’hébergeur <code>reho.st</code>, l’app indique le forum comme page d’origine (en-tête Referer), comme le site. Par défaut ces images se chargent automatiquement ; l’option Réglages › Expérimental › « Chargement des images » permet de les charger seulement en Wi-Fi, ou seulement au toucher.</p>
+    <p>Les smileys et avatars viennent du forum (<code>forum-images.hardware.fr</code>). Les images insérées par les membres sont chargées <strong>directement depuis le site qui les héberge</strong>, comme le ferait un navigateur : ce site voit l’adresse IP de l’appareil. Aucun cookie ne leur est envoyé, et les adresses de réseau local ne sont jamais chargées. Pour l’hébergeur <code>reho.st</code>, l’app indique le forum comme page d’origine (en-tête Referer), comme le site. Par défaut ces images se chargent automatiquement ; le réglage Réglages › Sujets › « Images » permet de les charger seulement en Wi-Fi, ou seulement au toucher.</p>
     <p>Pour une vidéo YouTube, la miniature est chargée depuis <code>i.ytimg.com</code>. Le lecteur d’une vidéo (YouTube, Vimeo, Streamable) ne se charge <strong>qu’après un toucher</strong>, dans une vue séparée qui ne garde ni cookie ni historique ; le lecteur YouTube, qui refuse de jouer sans page d’origine, reçoit l’identifiant de l’app comme page d’origine (Referer). Le lecteur des messages n’exécute aucun script contenu dans les messages.</p>
 
     {/* ImagePreparer.swift:15,20-26,44-48 (JPEG without metadata), ImageUploadModel.swift:222 (every upload path);
          RehostConfiguration.swift:5,23-31, RehostClient.swift:51-58 (multipart upload, no cookie); host set at build time
          (Secrets.xcconfig.example:3), a Chevereto instance (RehostConfiguration.swift, API /api/1/upload/; maintainer, 2026-12-19); LOT-071:54 (uploaded images are public). */}
     <h2 class="app-rule">Envoi d’images</h2>
-    <p>Quand vous joignez une photo à un message, l’app la convertit en JPEG <strong>sans métadonnées</strong> (ni EXIF, ni position GPS), puis l’envoie, sans aucun identifiant de votre compte, à l’hébergeur d’images <strong>Chevereto</strong> utilisé par la communauté du forum. L’image devient <strong>publique</strong> : toute personne qui a son lien peut la voir. L’app garde sur l’appareil l’historique de vos envois.</p>
+    <p>Quand vous joignez une photo à un message, l’app la convertit en JPEG <strong>sans métadonnées</strong> (ni EXIF, ni position GPS), puis l’envoie, sans aucun identifiant de votre compte, à l’hébergeur d’images <strong>Chevereto</strong> utilisé par la communauté du forum. L’image devient <strong>publique</strong> : toute personne qui a son lien peut la voir. Vous choisissez combien de temps l’hébergeur la garde (sans limite par défaut) : cette durée lui est envoyée avec l’image. L’app garde sur l’appareil l’historique de vos envois et, dans votre trousseau iCloud, le lien qui permet de supprimer chaque image de l’hébergeur.</p>
     <p>L’accès à l’appareil photo ou à vos photos n’est demandé que lorsque vous choisissez de prendre ou de joindre une image, ou d’en enregistrer une dans Photos.</p>
 
     {/* GiphyClient.swift:7-8,28-41, GiphyConfiguration.swift:20-27 (search / trending, no cookie, no SDK);
@@ -83,12 +83,12 @@ const updated = '29 décembre 2026';
 
     {/* No .entitlements file, no CODE_SIGN_ENTITLEMENTS, NSUbiquitousKeyValueStore never created (UbiquitousKeyValueStore.swift:7-12
          unused); AccountsModel+Sync.swift:100-110, AccountSyncState.swift:9, SecureDataItem.swift:34 (account sync, off by
-         default); UploadDeleteLinks.swift:114, SettingKey.swift:278 (experimental uploader, off by default). No CloudKit. */}
+         default); UploadDeleteLinks.swift (delete links, for everyone since ios-app_swift_HFR#1171). No CloudKit. */}
     <h2 class="app-rule">iCloud</h2>
-    <p>Dans la version actuelle, l’app <strong>ne synchronise pas vos réglages</strong> par iCloud et n’utilise ni CloudKit ni iCloud Drive. Deux options, désactivées par défaut, utilisent votre <strong>trousseau iCloud</strong>, géré par Apple et auquel nous n’avons pas accès :</p>
+    <p>Dans la version actuelle, l’app <strong>ne synchronise pas vos réglages</strong> par iCloud et n’utilise ni CloudKit ni iCloud Drive. Elle utilise votre <strong>trousseau iCloud</strong>, géré par Apple et auquel nous n’avons pas accès, dans deux cas :</p>
     <ul>
-      <li>« Synchro des comptes dans iCloud » copie la session de vos comptes (jamais le mot de passe) sur vos autres appareils ;</li>
-      <li>le nouvel outil d’envoi d’images (Réglages › Expérimental) y garde les liens de suppression de vos images.</li>
+      <li>l’option « Synchro des comptes dans iCloud », désactivée par défaut, copie la session de vos comptes (jamais le mot de passe) sur vos autres appareils ;</li>
+      <li>l’envoi d’images y garde les liens de suppression de vos images.</li>
     </ul>
     <p>Voir la <a href="https://www.apple.com/fr/legal/privacy/fr-ww/" hreflang="fr">politique de confidentialité d’Apple</a>.</p>
 
@@ -104,7 +104,7 @@ const updated = '29 décembre 2026';
     {/* KeychainCredentialStore.swift:78-85,111 and ErasedAccountStore.swift:9 (Keychain items survive a reinstall);
          AccountsModel+Sync.swift:109,118-119; UploadHistoryEraser.swift:5-8,30; UploadDeleteLinks.swift:114. */}
     <h2 class="app-rule">Conservation et suppression</h2>
-    <p>Désinstaller l’app efface les données qu’elle garde sur l’appareil, <strong>sauf celles du trousseau</strong>, qu’iOS conserve : la session de vos comptes, effacée par « Déconnexion », et la liste des comptes que vous avez supprimés de l’app. L’écran de suppression d’un compte efface les données locales de ce compte, mais pas l’historique de vos envois d’images, effacé (avec ses liens de suppression) par « Effacer l’historique des uploads et ses liens ». Désactiver « Synchro des comptes dans iCloud » retire la copie iCloud de vos comptes. Vos messages sur le forum, vos images envoyées et vos alertes relèvent des services qui les hébergent.</p>
+    <p>Désinstaller l’app efface les données qu’elle garde sur l’appareil, <strong>sauf celles du trousseau</strong>, qu’iOS conserve : la session de vos comptes, effacée par « Déconnexion », la liste des comptes que vous avez supprimés de l’app, et les liens de suppression de vos images. L’écran de suppression d’un compte efface les données locales de ce compte, mais pas l’historique de vos envois d’images, effacé (avec ses liens de suppression) par « Effacer l’historique des uploads et ses liens » (Réglages › Rédaction). Désactiver « Synchro des comptes dans iCloud » retire la copie iCloud de vos comptes. Vos messages sur le forum, vos images envoyées et vos alertes relèvent des services qui les hébergent.</p>
 
     <h2 class="app-rule">Vos droits</h2>
     <p>L’app ne nous transmet aucune donnée personnelle vous concernant : nous ne pouvons ni y accéder ni les modifier. Si vous nous écrivez par e-mail, voir « Contact ». Pour votre compte et vos messages, adressez-vous à HardWare.fr ; pour les autres services, à leur exploitant ; pour iCloud, à Apple. Vous pouvez introduire une réclamation auprès de la <a href="https://www.cnil.fr/" hreflang="fr">CNIL</a>.</p>
