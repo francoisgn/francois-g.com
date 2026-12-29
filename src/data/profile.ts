@@ -44,7 +44,7 @@ export const profile: Profile = {
   // Memoji supplied by the maintainer (2026-11-25): square crop on the head and shoulders, WebP, metadata stripped.
   // Without a photo the avatar shows the initials.
   photo: { src: '/profile-256.webp', srcLarge: '/profile-512.webp', alt: 'Memoji of François G.' },
-  // "Get in touch" opens LinkedIn: no email address in clear on the site (CLAUDE.md, decision 2026-11-28).
+  // "Get in touch" opens LinkedIn: no email address in clear for the profile (CLAUDE.md, decision 2026-11-28).
   links: [
     { label: 'Get in touch', href: 'https://www.linkedin.com/in/francois-g', icon: 'chat', primary: true },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/francois-g', icon: 'linkedin' },

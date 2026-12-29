@@ -95,8 +95,10 @@ export const hfr = {
   ],
   support: {
     // Issue forms of this repository; the HFR β forms and their relay to the app repository come with #41 (maintainer's
-    // choice, 2026-12-18: relay, as Crédit Immo #19). No email address in clear (CLAUDE.md).
+    // choice, 2026-12-18: relay, as Crédit Immo #19).
     newIssue: 'https://github.com/francoisgn/francois-g.com/issues/new/choose',
+    // A contact without a GitHub account (maintainer, 2026-12-29): the one address the site shows in clear (CLAUDE.md).
+    email: 'hfr@francois-g.com',
     // Each answer checked against francoisgn/ios-app_swift_HFR at b356322e (sources next to each item).
     faq: [
       {
